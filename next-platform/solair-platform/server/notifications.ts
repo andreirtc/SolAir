@@ -1,6 +1,7 @@
 import type { Store } from "./db";
 import type { User } from "./auth";
 import type { ActivityNotification } from "../packages/notifications";
+import { computeBatteryEstimate } from "./research";
 
 export async function notifications(db: Store, user: User, mode: "demo" | "hardware"): Promise<ActivityNotification[]> {
   const driver = user.role === "driver";
@@ -38,6 +39,24 @@ export async function notifications(db: Store, user: User, mode: "demo" | "hardw
     const vehicle = fleet.find((v) => v.id === entry.target || v.device_id === entry.target);
     if (!vehicle && !(entry.action === "account_updated" && entry.target === user.id)) continue;
     items.push({ id: `system:${entry.id}`, revision: `system:${entry.id}`, category: "system", title: labels[entry.action], body: vehicle ? `${vehicle.id} · Recorded system activity` : "Your SOLAIR account was updated", created_at: entry.created_at, source: "system", vehicle_id: vehicle?.id || null, page: entry.action === "calibration_recorded" && ["engineer", "admin"].includes(user.role) ? "CPE Lab" : "Settings" });
+  }
+  for (const v of fleet) {
+    if (!v.device_id) continue;
+    const est = await computeBatteryEstimate(db, v.device_id, mode);
+    if (est.quality === "estimated" && est.battery_alert.triggered && est.soc_pct !== null) {
+      const id = `battery:${mode}:${v.device_id}:${est.battery_alert.level}`;
+      items.push({
+        id,
+        revision: `${id}:${Math.round(est.soc_pct)}`,
+        category: "alert",
+        title: est.battery_alert.level === "critical" ? "Critical battery level · recharge now" : "Low battery warning",
+        body: `${v.id} · ${est.battery_alert.message}`,
+        created_at: est.as_of || new Date().toISOString(),
+        source: mode,
+        vehicle_id: v.id,
+        page: "Energy",
+      });
+    }
   }
   return items.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || a.id.localeCompare(b.id)).slice(0, 50);
 }

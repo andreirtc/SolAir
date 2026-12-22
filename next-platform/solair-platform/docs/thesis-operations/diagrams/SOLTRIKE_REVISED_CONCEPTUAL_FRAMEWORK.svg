@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 1 5 L 10 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pv-bw" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#ffffff"/>
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#9ca3af" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+<rect width="1160" height="820" fill="#ffffff"/><text x="197.0" y="38" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">INPUT</text>
+  <rect x="34" y="58" width="326" height="594" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <text x="580.0" y="38" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">PROCESS</text>
+  <rect x="417" y="58" width="326" height="594" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <text x="963.0" y="38" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827">OUTPUT</text>
+  <rect x="800" y="58" width="326" height="594" rx="10" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="366,342 394,342 394,329 411,355 394,381 394,368 366,368" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="749,342 777,342 777,329 794,355 777,381 777,368 749,368" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <text x="54.0" y="92.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Knowledge Requirements:</text>
+  <text x="58.0" y="114.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Manila BEMAC 68VM field baseline</text>
+  <text x="68.0" y="134.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">(16 Manila drivers &amp; key informant)</text>
+  <text x="58.0" y="154.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Solar MPPT &amp; DC fusing standards</text>
+  <text x="58.0" y="174.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Coulomb SOC &amp; TTE analytics</text>
+  <text x="58.0" y="194.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Edge IMU anti-tamper &amp; IoT</text>
+  <text x="58.0" y="214.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  ISO/IEC 25010, EE &amp; LTO rules</text>
+  <text x="54.0" y="252.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Hardware Requirements:</text>
+  <text x="58.0" y="274.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  2× 200 W PV + MPT-7210A MPPT</text>
+  <text x="58.0" y="294.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  PZEM-017 + 50 A FL-2 shunt</text>
+  <text x="58.0" y="314.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  YHDC HSTS016L-100A Hall sensor</text>
+  <text x="58.0" y="334.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  ESP32, ADS1115, MPU6500, KW11</text>
+  <text x="58.0" y="354.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  NEO-6M GPS, A7670E LTE, Siren</text>
+  <text x="58.0" y="374.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4040 rack, custom J-clamps, IP65</text>
+  <text x="58.0" y="394.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Micro-VAWT (standalone test only)</text>
+  <text x="54.0" y="432.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Software Requirements:</text>
+  <text x="58.0" y="454.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  ESP32 C++ non-blocking 3-state FSM</text>
+  <text x="58.0" y="474.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Next.js 16 + Node 24 + PostgreSQL</text>
+  <text x="58.0" y="494.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Predictive SOC/TTE &amp; alert engine</text>
+  <text x="58.0" y="514.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Role-scoped PWA &amp; User Manual</text>
+  <text x="437.0" y="92.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Design &amp; Co-Development:</text>
+  <text x="441.0" y="114.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Solar-first architecture (≤₱50k cap)</text>
+  <text x="441.0" y="134.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Zero-drill BEMAC clamp fitment</text>
+  <text x="441.0" y="154.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Edge anti-tamper FSM &amp; offline log</text>
+  <text x="441.0" y="174.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Coulomb SOC, TTE &amp; low-SOC alerts</text>
+  <text x="441.0" y="194.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Clock-synced LTE HTTPS ingestion</text>
+  <text x="441.0" y="214.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Licensed EE &amp; Motorpool review</text>
+  <text x="437.0" y="256.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Technical Testing (SOP 4.1–4.5):</text>
+  <text x="441.0" y="278.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4.1 Weatherproofing (IP65 check)</text>
+  <text x="441.0" y="298.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4.2 Solar harvest &amp; standalone VAWT</text>
+  <text x="441.0" y="318.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4.3 Anti-tamper confusion matrix</text>
+  <text x="441.0" y="338.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4.4 TTE MAE/RMSE vs. 2-bar dash</text>
+  <text x="441.0" y="358.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  4.5 LTE latency &amp; offline uptime</text>
+  <text x="437.0" y="400.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">System Evaluation (SOP 3):</text>
+  <text x="441.0" y="422.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Alpha 48 V bench → Beta BEMAC</text>
+  <text x="441.0" y="442.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  LTO consultation after dry-fit</text>
+  <text x="441.0" y="462.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  IT-expert &amp; Manila TODA surveys</text>
+  <text x="451.0" y="482.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">(ISO/IEC 25010 acceptability)</text>
+  <text x="963" y="96" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#111827">SOLTRIKE: Solar Energy</text>
+  <text x="963" y="116" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#111827">Harvesting with Predictive</text>
+  <text x="963" y="136" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#111827">Battery Analytics and Edge</text>
+  <text x="963" y="156" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#111827">Anti-Tamper IoT Monitoring</text>
+  <text x="963" y="176" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#111827">for Manila Commuter E-Trikes</text>
+  <line x1="824" y1="194" x2="1102" y2="194" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="820.0" y="224.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827">Verified Deliverables:</text>
+  <text x="824.0" y="246.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Solar-first 400 Wp roof assembly</text>
+  <text x="834.0" y="270.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">(zero overhang, reversible clamps)</text>
+  <text x="824.0" y="294.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Calibrated charging status &amp; Wh</text>
+  <text x="824.0" y="318.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Predictive SOC %, TTE &amp; low-SOC</text>
+  <text x="834.0" y="342.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">alerts (vs. stock 2-bar dash)</text>
+  <text x="824.0" y="366.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Edge anti-tamper siren &amp; GPS alerts</text>
+  <text x="824.0" y="390.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Deployed SOLTRIKE PWA &amp; Manual</text>
+  <text x="824.0" y="414.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Standalone micro-VAWT findings</text>
+  <text x="824.0" y="438.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Backup-battery feasibility proof</text>
+  <text x="824.0" y="462.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  Signed EE &amp; LTO consultation docs</text>
+  <text x="824.0" y="486.0" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="12.2" fill="#1f2937">•  ISO/IEC 25010 &amp; SOP 4 findings</text>
+  <rect x="466" y="726" width="228" height="58" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <text x="580" y="761" text-anchor="middle" font-family="Arial, DejaVu Sans, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">Feedback</text>
+  <polygon points="572,718 572,684 559,684 580,661 601,684 588,684 588,718" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <path d="M 454 764 L 312 764 Q 290 764 290 742 L 290 692 L 276 692 L 298 666 L 320 692 L 306 692 L 306 738 Q 306 748 316 748 L 454 748 Z" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <path d="M 854 666 L 870 666 L 870 742 Q 870 764 848 764 L 732 764 L 732 778 L 706 756 L 732 734 L 732 748 L 844 748 Q 854 748 854 738 Z" fill="#ffffff" stroke="#111827" stroke-width="1.8"/></svg>

@@ -93,6 +93,7 @@ template<class Io> class LtePppTransport {
 public:
  const char* diagnostic="PPP_not_started";
  String tlsError,serverReply;
+ CpeClockSyncSource clockSyncSource=CpeClockSyncSource::None;
  explicit LtePppTransport(Io& channel):io(channel){}
  bool ownsUart()const{return owns;}
  bool connected()const{return owns&&PPP.hasIP();}
@@ -112,7 +113,7 @@ public:
    // An unset modem RTC must not block dialing: obtain ESP32 UTC over PPP
    // below before the certificate-verified HTTPS connection. Legacy modem
    // HTTPS still requires its own valid clock through LteHttps.
-   io.clockValid();
+   if(io.clockValid()&&clockSyncSource==CpeClockSyncSource::None)clockSyncSource=CpeClockSyncSource::ModemCclk;
    if(apn.empty()){
     if(!io.command("AT+CGDCONT?","OK",5000)){diagnostic="PPP_APN_query_failed";return -1;}
     apn=ltePdpApn(io.response.c_str());
@@ -146,6 +147,7 @@ public:
    configTime(0,0,"time.cloudflare.com","pool.ntp.org");
    uint32_t started=millis();while((!lteUtcUsable(time(nullptr)))&&uint32_t(millis()-started)<12000)vTaskDelay(pdMS_TO_TICKS(50));
    if(!lteUtcUsable(time(nullptr))){diagnostic="ESP32_clock_missing_use_website_LTE_button";return -1;}
+   clockSyncSource=CpeClockSyncSource::Ntp;
   }
   LteSecureClient tls;tls.setCACert(c.ca.c_str());tls.setHandshakeTimeout(30);
   HTTPClient http;http.setConnectTimeout(20000);http.setTimeout(20000);
@@ -157,7 +159,10 @@ public:
   if(status>0){
    const uint32_t serverEpoch=lteHttpDateEpoch(http.header("Date").c_str());
    const int64_t drift=int64_t(serverEpoch)-int64_t(time(nullptr));
-   if(serverEpoch&&(drift>2||drift< -2)){timeval tv={};tv.tv_sec=serverEpoch;settimeofday(&tv,nullptr);}
+   if(serverEpoch){
+    if(clockSyncSource<CpeClockSyncSource::HttpDate)clockSyncSource=CpeClockSyncSource::HttpDate;
+    if(drift>2||drift< -2){timeval tv={};tv.tv_sec=serverEpoch;settimeofday(&tv,nullptr);}
+   }
   }
   if(status>=200&&status<300&&http.getSize()<=1024){LteReplyBuffer capture;const int count=http.writeToStream(&capture);if(count>=0&&!capture.overflow)serverReply=capture.text;}
   const char* rejection=nullptr;

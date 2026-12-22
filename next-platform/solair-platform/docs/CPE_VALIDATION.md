@@ -1,3 +1,9 @@
+## 1 November — combined source published to GitHub main
+
+User explicitly authorized publishing the combined work to main. Ordinary fast-forward push succeeded: `7db97a3` → `dcb28ed924681afe17684aec64bcc3f036a913aa` on `https://github.com/andreirtc/SolAir`. Publication used a separate Orca checkout, retaining this dirty working branch and all private records. The commit contains the updated app/backend/SOC/TTE/migrations, current public firmware, tests and selected guides; historical CPE and approved artwork preserved. Private configs/tokens/databases/raw captures/generated workbench archives/account and tool caches excluded. No firmware upload or physical PASS.
+
+Current publication copy: Node24.22.0 typecheck,247/247 tests and production build PASS. Stale GPS test fixture corrected to a schema-valid legacy frame; missing browser-check script sources included. Staged-source credential scan PASS after four exact false positives in code/prose were manually reviewed. Private publication manifest/checks/receipt are in `.tools/publish-main-2026-11-01/`. Published source checkpoint guide: `docs/GITHUB_MAIN_PUBLICATION_2026-11-01.md`. Existing hardware/ACS/TTE/physical-output limitations remain unchanged.
+
 LTE memorypatch fullbuildPASS: ArduinoESP32core3.3.12,1,235,356bytesflash94%,53,248globals16%; existinghostsecurity/startup/command/TTLchecksPASS. Finalsketchpreparedtag /off-fix/mem. This validatescompilationonly; no upload/freeheapbefore-after/newLTEreceipt verified. Preserve pendingphysicalstatus.
 
 ## 29 October — actual LTE TLS allocation failure; immediate USB-to-phone path clarified

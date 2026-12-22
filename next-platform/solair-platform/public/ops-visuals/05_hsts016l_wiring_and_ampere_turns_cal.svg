@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="740" viewBox="0 0 1600 740">
+  
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-metal-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="g-breaker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="740" fill="#ffffff"/>
+  
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="38" height="38" rx="10" fill="#0f172a"/>
+  <text x="53.0" y="47.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#ffffff">5</text>
+  <text x="88.0" y="41.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22.0" font-weight="700" fill="#0f172a">YHDC HSTS016L-100A — ZERO-SOLDER ALPHA + BETA CURRENT SENSOR</text>
+  <text x="88.0" y="65.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">One hinged split-core DC Hall clamp works for BOTH Alpha (5-turn 12 AWG) and BEMAC Beta (1-turn clip) on your existing 2×10 kΩ ADS1115 input.</text>
+
+  <!-- Card 1: Drop-In 4-Wire Connection to Existing Perfboard -->
+  <rect x="34" y="106" width="354" height="596" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="211.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1 · Drop-In 4 Wires (Same Board!)</text>
+
+  <!-- Split-core sensor body -->
+  <g filter="url(#sh)">
+    <rect x="74" y="176" width="108" height="114" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="128" cy="233" r="30" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+    <line x1="74" y1="212" x2="182" y2="212" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="128.0" y="237.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">16 mm</text>
+    <text x="128.0" y="198.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#f8fafc">HSTS016L</text>
+    <text x="128.0" y="281.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#38bdf8">100A · 5V</text>
+  </g>
+
+  <!-- 4 Colored Signal Wires going right into clean target badges -->
+  <line x1="182" y1="200" x2="218" y2="200" stroke="#dc2626" stroke-width="3.5"/>
+  <rect x="218" y="184" width="150" height="32" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="293.0" y="204.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">RED → +5V (HCW)</text>
+
+  <line x1="182" y1="238" x2="218" y2="238" stroke="#0f172a" stroke-width="3.5"/>
+  <rect x="218" y="222" width="150" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="293.0" y="242.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">BLK → Logic GND</text>
+
+  <line x1="182" y1="276" x2="218" y2="276" stroke="#eab308" stroke-width="3.5"/>
+  <rect x="218" y="260" width="150" height="32" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1.3"/>
+  <text x="293.0" y="280.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#854d0e">YEL → OU1 (2×10kΩ)</text>
+
+  <line x1="182" y1="314" x2="218" y2="314" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="4 3"/>
+  <rect x="218" y="298" width="150" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="293.0" y="318.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#475569">WHT → Tape (2.5V Ref)</text>
+  <path d="M 150 290 L 150 314 L 182 314" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
+
+  <!-- Existing 2x10k divider box -->
+  <rect x="58" y="358" width="306" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="211.0" y="384.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">EXISTING CPE DIVIDER (UNCHANGED!)</text>
+  <rect x="76" y="406" width="60" height="28" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+  <text x="106.0" y="424.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#854d0e">OU1</text>
+  <line x1="136" y1="420" x2="156" y2="420" stroke="#475569" stroke-width="2.2"/>
+  <rect x="156" y="408" width="52" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="182.0" y="424.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0369a1">10 kΩ</text>
+  <line x1="208" y1="420" x2="262" y2="420" stroke="#475569" stroke-width="2.2"/>
+  <circle cx="234" cy="420" r="4" fill="#1d4ed8"/>
+  <line x1="234" y1="420" x2="234" y2="448" stroke="#475569" stroke-width="2.2"/>
+  <rect x="208" y="448" width="52" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="234.0" y="464.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0369a1">10 kΩ</text>
+  <line x1="234" y1="472" x2="234" y2="494" stroke="#475569" stroke-width="2.2"/>
+  <text x="234.0" y="507.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#475569">GND (+104 cap)</text>
+  <rect x="262" y="402" width="88" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="306.0" y="416.9" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#1e3a8a"><tspan x="306.0" dy="0">ADS1115</tspan><tspan x="306.0" dy="14.0">Pin A1</tspan></text>
+
+  <rect x="56" y="540" width="310" height="136" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text x="211.0" y="577.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#14532d"><tspan x="211.0" dy="0">✓ Zero PCB / GPIO redesign!</tspan><tspan x="211.0" dy="23.0">At 0 A: OU1 = 2.50 V → A1 = 1.25 V</tspan><tspan x="211.0" dy="23.0">Even at 200 A spike: A1 ≤ 2.50 V</tspan><tspan x="211.0" dy="23.0">(100% safe for 3.3 V ADS1115!)</tspan></text>
+
+  <line x1="393" y1="390" x2="421" y2="390" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 2: Alpha 5-Turn vs Beta 1-Turn Clip -->
+  <rect x="426" y="106" width="354" height="596" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="603.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2 · Alpha (5 Turns) vs. Beta (1 Clip)</text>
+
+  <!-- Top sub-box: Alpha 5 turns -->
+  <rect x="448" y="172" width="310" height="236" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="462" y="184" width="166" height="24" rx="12" fill="#dbeafe"/>
+  <text x="545.0" y="200.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#1d4ed8">ALPHA · 48 V / 12 AWG</text>
+  <!-- Sensor block + 5 loops of black 12 AWG wire -->
+  <rect x="556" y="232" width="94" height="90" rx="8" fill="#1e293b"/>
+  <circle cx="603" cy="277" r="24" fill="#ffffff"/>
+  <!-- 5 wire loops passing through center -->
+  <ellipse cx="603" cy="277" rx="58" ry="18" fill="none" stroke="#1e293b" stroke-width="4"/>
+  <ellipse cx="603" cy="277" rx="68" ry="26" fill="none" stroke="#334155" stroke-width="3.5"/>
+  <ellipse cx="603" cy="277" rx="78" ry="34" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="580" y="266" width="46" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="603.0" y="281.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">5×</text>
+  <text x="603.0" y="350.3" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a"><tspan x="603.0" dy="0">Loop insulated 12 AWG 5 TIMES</tspan><tspan x="603.0" dy="20.0">5× sharper! 31.25 mV/A · ±20 A</tspan><tspan x="603.0" dy="20.0">Zero cutting · Zero soldering!</tspan></text>
+
+  <!-- Bottom sub-box: Beta 1 turn clip -->
+  <rect x="448" y="424" width="310" height="252" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <rect x="462" y="436" width="188" height="24" rx="12" fill="#dcfce7"/>
+  <text x="556.0" y="452.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#15803d">BETA · BEMAC TRACTION BUS</text>
+  <!-- Hinged open/shut split core around thick BEMAC cable -->
+  <rect x="556" y="484" width="94" height="90" rx="8" fill="#1e293b"/>
+  <line x1="556" y1="514" x2="650" y2="514" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <circle cx="603" cy="529" r="24" fill="#ffffff"/>
+  <rect x="478" y="517" width="250" height="24" rx="6" fill="url(#g-blk)"/>
+  <text x="603.0" y="533.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#ffffff">BEMAC CABLE (1×)</text>
+  <text x="603.0" y="610.3" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#14532d"><tspan x="603.0" dy="0">Open hinged clasp &amp; SNAP around</tspan><tspan x="603.0" dy="20.0">intact thick BEMAC battery cable!</tspan><tspan x="603.0" dy="20.0">1× turn = 6.25 mV/A · Up to ±150 A</tspan></text>
+
+  <line x1="785" y1="390" x2="813" y2="390" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 3: Zero-Lab-Gear Calibration (DT830B 10A + Ampere-Turns) -->
+  <rect x="818" y="106" width="354" height="596" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2.2"/>
+  <text x="995.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#854d0e">3 · Calibrate w/ YOUR DT830B!</text>
+
+  <rect x="840" y="172" width="310" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="995.0" y="193.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#92400e">NO school lab gear · NO clamp meter!</text>
+
+  <!-- 12 V supply -> Load -> DT830B 10A -> 5 loops through sensor -->
+  <rect x="844" y="230" width="92" height="56" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="890.0" y="254.3" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0f172a"><tspan x="890.0" dy="0">12 V Supply</tspan><tspan x="890.0" dy="15.0">(Safe Bench)</tspan></text>
+
+  <rect x="844" y="328" width="92" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="890.0" y="352.4" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#9a3412"><tspan x="890.0" dy="0">1–2 A Load</tspan><tspan x="890.0" dy="15.0">(Bulb / R)</tspan></text>
+
+  
+    <g filter="url(#sh)">
+      <rect x="1022.0" y="224.0" width="128.0" height="206.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="1032.0" y="236.0" width="108.0" height="53.6" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="1086.0" y="273.1" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">1.50 A</text>
+      <circle cx="1086.0" cy="339.4" r="32.0" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="1086.0" cy="339.4" r="23.0" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="1086.0" y1="339.4" x2="1086.0" y2="312.4" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="1086.0" y="387.4" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">10A DC</text>
+      <circle cx="1057.8" cy="412.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="1093.7" cy="412.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="1124.4" cy="412.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="1057.8" y="401.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="1093.7" y="401.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="1124.4" y="401.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+
+  <!-- Wire loop from 12V -> Load -> DMM 10A -> Sensor (5 loops) -> 12V -->
+  <path d="M 890 286 L 890 328" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <path d="M 936 356 L 990 356 L 990 456 L 1124 456 L 1124 412" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <path d="M 1058 412 L 1058 486 L 966 486" fill="none" stroke="#0f172a" stroke-width="3"/>
+
+  <!-- Sensor with 5 loops at bottom of Card 3 -->
+  <rect x="874" y="446" width="84" height="72" rx="8" fill="#1e293b"/>
+  <circle cx="916" cy="482" r="20" fill="#ffffff"/>
+  <text x="916.0" y="486.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#1d4ed8">5×</text>
+  <path d="M 874 482 L 832 482 L 832 258 L 844 258" fill="none" stroke="#0f172a" stroke-width="3"/>
+
+  <rect x="840" y="540" width="310" height="136" rx="10" fill="#ffffff" stroke="#fde047" stroke-width="1.8"/>
+  <text x="995.0" y="577.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#713f12"><tspan x="995.0" dy="0">Ampere-Turns Trick: I_eff = N × I_dmm</tspan><tspan x="995.0" dy="23.0">• 1.50 A × 5 turns = +7.50 A ref!</tspan><tspan x="995.0" dy="23.0">• Flip wire direction = −7.50 A ref!</tspan><tspan x="995.0" dy="23.0">Record 0 A, +I, −I in CPE Lab</tspan></text>
+
+  <line x1="1177" y1="390" x2="1205" y2="390" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 4: Buying & Clasp Check (CORRECT vs WRONG) -->
+  <rect x="1210" y="106" width="356" height="596" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1388.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">4 · Buy &amp; Inspect Check</text>
+
+  <!-- CORRECT box -->
+  <rect x="1232" y="174" width="312" height="238" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="1388.0" y="206.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#15803d">✓ CORRECT TO BUY &amp; INSTALL</text>
+  <text x="1388.0" y="247.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#14532d"><tspan x="1388.0" dy="0">• Exact model: YHDC HSTS016L-100A</tspan><tspan x="1388.0" dy="25.0">• Must say: DC/AC Hall · +5 V supply</tspan><tspan x="1388.0" dy="25.0">• Output: 2.5 V ± 0.625 V (4 wires)</tspan><tspan x="1388.0" dy="25.0">• Split-core hinge snaps FLUSH shut</tspan><tspan x="1388.0" dy="25.0">• Arrow on body matches (+) charge</tspan><tspan x="1388.0" dy="25.0">• Est. price: ₱650 – ₱1,200</tspan></text>
+
+  <!-- WRONG box -->
+  <rect x="1232" y="432" width="312" height="244" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2.2"/>
+  <text x="1388.0" y="464.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#b91c1c">✗ DO NOT BUY / STOP IF SEEN</text>
+  <text x="1388.0" y="507.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#991b1b"><tspan x="1388.0" dy="0">• NEVER buy YHDC SCT-013 (AC ONLY!</tspan><tspan x="1388.0" dy="25.0">  reads 0.0 on DC batteries!)</tspan><tspan x="1388.0" dy="25.0">• NEVER leave hinged core half-open</tspan><tspan x="1388.0" dy="25.0">• NEVER skip the 2×10 kΩ divider</tspan><tspan x="1388.0" dy="25.0">• NEVER pass BOTH (+) and (−) wires</tspan><tspan x="1388.0" dy="25.0">  together (fields cancel to 0 A!)</tspan></text>
+</svg>

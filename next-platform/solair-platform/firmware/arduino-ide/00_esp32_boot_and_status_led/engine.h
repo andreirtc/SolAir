@@ -11,6 +11,7 @@
 #include "command_text.h"
 #include <esp_task_wdt.h>
 #include <time.h>
+#include <sys/time.h>
 #if __has_include("solair_config.h")
 #include "solair_config.h"
 #else
@@ -74,7 +75,24 @@ bool motionAbove=false;uint32_t motionAboveSince=0,motionLongestMs=0;
 std::atomic<const char*> lteDiagnostic{"not_started"};
 LteCommissioning lteCommissioning(LTE_TEST_ONLY);
 std::atomic<uint32_t> lteClockPending{0};
+std::atomic<uint8_t> clockSyncState{0};
 std::atomic<int> lteHttpStatus{-1};
+void promoteClockSync(CpeClockSyncSource src){
+ uint8_t cur=clockSyncState.load(),next=uint8_t(src);
+ while(next>cur&&!clockSyncState.compare_exchange_weak(cur,next)){}
+}
+void stampSendTiming(JsonDocument& d){
+ if(!LTE_TEST_ONLY&&WiFi.status()==WL_CONNECTED&&lteUtcUsable(time(nullptr)))promoteClockSync(CpeClockSyncSource::Ntp);
+ timeval tv={};gettimeofday(&tv,nullptr);
+ const auto src=static_cast<CpeClockSyncSource>(clockSyncState.load());
+ const bool synced=cpeClockSyncedForLatency(src,int64_t(tv.tv_sec));
+ d["cpe"]["clock_synced"]=synced;
+ d["cpe"]["clock_sync_source"]=cpeClockSyncName(synced?src:CpeClockSyncSource::None);
+ if(synced){
+  const std::string iso=lteFormatUtcMillis(int64_t(tv.tv_sec),uint32_t(tv.tv_usec));
+  d["cpe"]["send_started_at"]=iso.c_str();
+ }else d["cpe"]["send_started_at"]=nullptr;
+}
 String lteClockReport,lteRevisionReport,lteTlsError,lteAtReport;
 String ingestDestination=INGEST_URL,lteEndpointReport;
 bool lteEndpointSaved=false;
@@ -158,7 +176,10 @@ void emitFrame(const char* event){
  String s;serializeJson(d,s);Serial.println(s);d["transport"]="wifi";s="";serializeJson(d,s);enqueue(s,event!=nullptr);
 }
 bool privateBenchURL(){String u=ingestDestination;if(!ALLOW_PRIVATE_BENCH_HTTP||!u.startsWith("http://"))return false;int end=u.indexOf('/',7);String host=u.substring(7,end<0?u.length():end);int colon=host.indexOf(':');if(colon>=0)host=host.substring(0,colon);IPAddress ip;if(!ip.fromString(host))return false;return ip[0]==10||(ip[0]==192&&ip[1]==168)||(ip[0]==172&&ip[1]>=16&&ip[1]<=31);}
-int wifiPost(const String& frame){HTTPClient http;http.setConnectTimeout(1500);http.setTimeout(2500);WiFiClient plain;WiFiClientSecure tls;String url=ingestDestination;bool opened=false;if(url.startsWith("https://")&&strlen(ROOT_CA)){tls.setCACert(ROOT_CA);opened=http.begin(tls,url);}else if(privateBenchURL())opened=http.begin(plain,url);if(!opened)return -1;http.addHeader("Content-Type","application/json");http.addHeader("Authorization",String("Bearer ")+DEVICE_TOKEN);int status=http.POST(frame);http.end();return status;}
+int wifiPost(String frame){
+ {JsonDocument d;if(!deserializeJson(d,frame)){stampSendTiming(d);frame="";serializeJson(d,frame);}}
+ HTTPClient http;http.setConnectTimeout(1500);http.setTimeout(2500);WiFiClient plain;WiFiClientSecure tls;String url=ingestDestination;bool opened=false;if(url.startsWith("https://")&&strlen(ROOT_CA)){tls.setCACert(ROOT_CA);opened=http.begin(tls,url);}else if(privateBenchURL())opened=http.begin(plain,url);if(!opened)return -1;http.addHeader("Content-Type","application/json");http.addHeader("Authorization",String("Bearer ")+DEVICE_TOKEN);int status=http.POST(frame);http.end();return status;
+}
 // Modem command waits occur in transport task, never the security loop. Do not log tokens/HTTP frames.
 bool waitAT(const char* expected,uint32_t timeout){String response;uint32_t start=millis();while(uint32_t(millis()-start)<timeout){while(modules.modem.available()){char c=modules.modem.read();if(response.length()>1000)response.remove(0,500);response+=c;if(response.indexOf(expected)>=0)return true;if(response.indexOf("ERROR")>=0)return false;}vTaskDelay(pdMS_TO_TICKS(10));}return false;}
 bool atCommand(const String& s,const char* expected="OK",uint32_t timeout=2000){while(modules.modem.available())modules.modem.read();modules.modem.println(s);return waitAT(expected,timeout);}
@@ -237,6 +258,7 @@ struct LteChannel {
   const uint32_t epoch=lteClockEpoch(clock.c_str());
   if(!epoch)return false;
   if(!lteUtcUsable(time(nullptr))){timeval tv={};tv.tv_sec=epoch;if(settimeofday(&tv,nullptr)!=0)return false;}
+  promoteClockSync(CpeClockSyncSource::ModemCclk);
   return true;
  }
  bool installCa(const std::string& pem){
@@ -255,9 +277,11 @@ LtePppTransport<LteChannel> ltePpp(lteChannel);
 bool applyLteClock(uint32_t epoch){
 #if LTE_PPP_ENABLED
  if(!ltePpp.ownsUart()&&!lteChannel.setClock(epoch))return false;
- timeval tv={};tv.tv_sec=epoch;return settimeofday(&tv,nullptr)==0;
+ timeval tv={};tv.tv_sec=epoch;if(settimeofday(&tv,nullptr)!=0)return false;
+ promoteClockSync(CpeClockSyncSource::ManualUtc);return true;
 #else
- return lteChannel.setClock(epoch);
+ if(!lteChannel.setClock(epoch))return false;
+ promoteClockSync(CpeClockSyncSource::ManualUtc);return true;
 #endif
 }
 void receiveRemoteReply(const String& reply,uint32_t sequence){
@@ -288,17 +312,17 @@ int ltePost(String frame){
  if(ENABLE_LTE&&LTE_HTTPS_ENABLED){
   uint32_t postedSequence=0;
   // Destroy the parsed telemetry tree before TLS allocates its handshake buffers.
-  {JsonDocument d;if(deserializeJson(d,frame))return -1;postedSequence=d["sequence"].as<uint32_t>();d["transport"]="lte";frame="";serializeJson(d,frame);}
+  {JsonDocument d;if(deserializeJson(d,frame))return -1;postedSequence=d["sequence"].as<uint32_t>();d["transport"]="lte";stampSendTiming(d);frame="";serializeJson(d,frame);}
   LteHttpsSettings settings;settings.enabled=true;settings.url=ingestDestination.c_str();settings.token=DEVICE_TOKEN;settings.ca=ROOT_CA;settings.apn=LTE_APN;
 #if LTE_PPP_ENABLED
-  int status=ltePpp.post(settings,frame.c_str());lteDiagnostic.store(ltePpp.diagnostic);if(status>=200&&status<300)receiveRemoteReply(ltePpp.serverReply,postedSequence);
+  int status=ltePpp.post(settings,frame.c_str());promoteClockSync(ltePpp.clockSyncSource);lteDiagnostic.store(ltePpp.diagnostic);if(status>=200&&status<300)receiveRemoteReply(ltePpp.serverReply,postedSequence);
   xSemaphoreTake(moduleMutex,portMAX_DELAY);lteTlsError=ltePpp.tlsError.substring(0,160);xSemaphoreGive(moduleMutex);return status;
 #else
   int status=lteHttps.post(settings,frame.c_str());lteDiagnostic.store(lteHttps.diagnostic);return status;
 #endif
  }
  if(!ENABLE_LTE||!LTE_HTTP_BENCH_COMMISSIONED||!privateBenchURL())return -1;
- JsonDocument d;if(deserializeJson(d,frame))return -1;d["transport"]="lte";frame="";serializeJson(d,frame);
+ JsonDocument d;if(deserializeJson(d,frame))return -1;d["transport"]="lte";stampSendTiming(d);frame="";serializeJson(d,frame);
  // Carrier-specific HTTPS CA setup is intentionally not bypassed. This path is isolated HTTP bench only.
  atCommand("AT+HTTPTERM");if(!atCommand("AT+HTTPINIT"))return -1;
  bool ok=atCommand(String("AT+HTTPPARA=\"URL\",\"")+ingestDestination+"\"")&&atCommand("AT+HTTPPARA=\"CONTENT\",\"application/json\"")&&atCommand(String("AT+HTTPPARA=\"USERDATA\",\"Authorization: Bearer ")+DEVICE_TOKEN+"\"")&&atCommand(String("AT+HTTPDATA=")+frame.length()+",10000","DOWNLOAD");

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-xt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="700" fill="#ffffff"/>
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="42" height="38" rx="10" fill="#0f172a"/>
+  <text x="55" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">8</text>
+  <text x="92" y="41" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" fill="#0f172a">DIY CRIMPING WITH YOUR OWN PLIERS — EVERY TERMINATION TYPE</text>
+  <text x="92" y="65" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">No specialty crimper? Use your owned regular pliers, long-nose pliers, soldering iron &amp; lighter cleanly for every crimp part.</text>
+
+  <!-- CARD 1: HEAVY COPPER RING LUG (10-12 AWG) -->
+  <rect x="34" y="106" width="354" height="556" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="211" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#92400e">1 · Copper Ring Lug (Shunt)</text>
+  <rect x="66" y="164" width="290" height="28" rx="14" fill="#fef3c7"/>
+  <text x="211" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#92400e">10–12 AWG · SC4 / SC6 Copper Lug</text>
+
+  <!-- Illustration: Ring lug + 2 indent bites + solder peek + heat-shrink -->
+  <g filter="url(#sh)">
+    <!-- Wire -->
+    <rect x="58" y="264" width="84" height="24" rx="3" fill="url(#g-blk)"/>
+    <!-- Heat-shrink collar -->
+    <rect x="132" y="261" width="34" height="30" rx="3" fill="#dc2626" opacity="0.88"/>
+    <!-- Copper lug barrel -->
+    <rect x="164" y="263" width="86" height="26" rx="3" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.8"/>
+    <!-- Two deep crimp indents -->
+    <rect x="182" y="263" width="14" height="26" fill="#7c2d12" opacity="0.55"/>
+    <rect x="212" y="263" width="14" height="26" fill="#7c2d12" opacity="0.55"/>
+    <!-- Inspection peek window -->
+    <circle cx="242" cy="276" r="4.5" fill="#94a3b8" stroke="#475569" stroke-width="1"/>
+    <!-- Ring eye -->
+    <circle cx="294" cy="276" r="34" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.8"/>
+    <circle cx="294" cy="276" r="14" fill="#fffbeb" stroke="#7c2d12" stroke-width="1.8"/>
+  </g>
+  <!-- Plier squeeze arrows -->
+  <line x1="189" y1="226" x2="189" y2="258" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+  <line x1="219" y1="226" x2="219" y2="258" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+  <text x="204" y="218" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">2 Firm Plier Crushes</text>
+
+  <line x1="242" y1="316" x2="242" y2="286" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="266" y="330" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1d4ed8">Optional: flow solder</text>
+  <text x="266" y="344" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.4" fill="#1e40af">in peek hole after crimp</text>
+
+  <text x="112" y="330" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#b91c1c">Heat-shrink</text>
+  <text x="112" y="344" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.4" fill="#7f1d1d">(seal w/ lighter)</text>
+
+  <rect x="56" y="378" width="310" height="260" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="211" y="408" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#78350f">
+    <tspan x="211" dy="0">Step-by-Step (Regular Pliers + Iron):</tspan>
+    <tspan x="211" dy="25" font-weight="400" fill="#1e293b">1. Slide heat-shrink onto wire FIRST.</tspan>
+    <tspan x="211" dy="22" font-weight="400" fill="#1e293b">2. Strip 11 mm clean copper; push in</tspan>
+    <tspan x="211" dy="18" font-weight="400" fill="#1e293b">   until copper shows at peek hole.</tspan>
+    <tspan x="211" dy="22" font-weight="400" fill="#1e293b">3. Use regular pliers' inner serrated</tspan>
+    <tspan x="211" dy="18" font-weight="400" fill="#1e293b">   grip (or flat screwdriver + tap)</tspan>
+    <tspan x="211" dy="18" font-weight="400" fill="#1e293b">   to crush barrel hard in 2 spots.</tspan>
+    <tspan x="211" dy="22" font-weight="400" fill="#1e293b">4. Optional extra lock: touch hot iron</tspan>
+    <tspan x="211" dy="18" font-weight="400" fill="#1e293b">   + solder to peek hole (keep ring</tspan>
+    <tspan x="211" dy="18" font-weight="400" fill="#1e293b">   face clean!), then shrink sleeve.</tspan>
+    <tspan x="211" dy="24" fill="#15803d">5. Tug hard! Zero slip = PASS.</tspan>
+  </text>
+
+  <!-- CARD 2: BOOTLACE FERRULES (BREAKER & ISOLATOR) -->
+  <rect x="426" y="106" width="354" height="556" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="603" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#1d4ed8">2 · Bootlace Ferrule (Breaker)</text>
+  <rect x="458" y="164" width="290" height="28" rx="14" fill="#dbeafe"/>
+  <text x="603" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#1e40af">E4012 / E6012 · NEVER Solder-Tin!</text>
+
+  <!-- Illustration: Ferrule side view + 2-axis squeeze cross section -->
+  <g filter="url(#sh)">
+    <rect x="452" y="256" width="84" height="22" rx="3" fill="url(#g-red)"/>
+    <!-- Plastic funnel collar -->
+    <polygon points="534,250 568,255 568,279 534,284" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
+    <!-- Tinned copper ferrule tube -->
+    <rect x="568" y="258" width="96" height="18" rx="2" fill="url(#g-metal)" stroke="#475569" stroke-width="1.6"/>
+    <!-- Copper flush at tip -->
+    <rect x="664" y="260" width="4" height="14" fill="url(#g-copper)"/>
+  </g>
+  <!-- Cross-section square squeeze diagram -->
+  <rect x="698" y="246" width="46" height="46" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <rect x="711" y="259" width="20" height="20" rx="3" fill="url(#g-metal)" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="721" y1="234" x2="721" y2="254" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="756" y1="269" x2="736" y2="269" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="721" y="308" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1d4ed8">Squeeze 2 sides</text>
+  <text x="721" y="320" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.2" fill="#1e40af">(compact square!)</text>
+
+  <text x="580" y="236" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#1e3a8a">12 mm strip · copper flush at tip</text>
+  <rect x="462" y="330" width="280" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="602" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#b91c1c">NEVER put solder inside a breaker ferrule!</text>
+
+  <rect x="448" y="378" width="310" height="260" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="603" y="408" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">
+    <tspan x="603" dy="0">Step-by-Step (Long-Nose Pliers):</tspan>
+    <tspan x="603" dy="25" font-weight="400" fill="#1e293b">1. Strip 12 mm straight (do NOT twist</tspan>
+    <tspan x="603" dy="18" font-weight="400" fill="#1e293b">   copper strands into a fat ball).</tspan>
+    <tspan x="603" dy="22" font-weight="400" fill="#1e293b">2. Slide ferrule on until jacket seats</tspan>
+    <tspan x="603" dy="18" font-weight="400" fill="#1e293b">   inside collar &amp; copper reaches tip.</tspan>
+    <tspan x="603" dy="22" font-weight="400" fill="#1e293b">3. Use flat long-nose jaws to squeeze</tspan>
+    <tspan x="603" dy="18" font-weight="400" fill="#1e293b">   top-to-bottom, then rotate 90° and</tspan>
+    <tspan x="603" dy="18" font-weight="400" fill="#1e293b">   squeeze left-to-right (stays compact!).</tspan>
+    <tspan x="603" dy="22" font-weight="400" fill="#1e293b">4. Tug plastic collar → zero slip.</tspan>
+    <tspan x="603" dy="22" fill="#15803d">5. Breaker cage finishes final clamp!</tspan>
+  </text>
+
+  <!-- CARD 3: SMALL FORK / RING LUGS (22 AWG PZEM SENSE) -->
+  <rect x="818" y="106" width="354" height="556" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="995" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#15803d">3 · Small Lug (22 AWG PZEM)</text>
+  <rect x="850" y="164" width="290" height="28" rx="14" fill="#dcfce7"/>
+  <text x="995" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#166534">Red Insulated Fork/Ring · Fold Copper!</text>
+
+  <!-- Fold-in-half trick illustration -->
+  <rect x="854" y="210" width="282" height="54" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="995" y="228" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">22 AWG Diskarte: Strip 10 mm &amp; Fold Back 2×</text>
+  <rect x="876" y="240" width="76" height="10" rx="2" fill="#2563eb"/>
+  <path d="M 952 243 L 998 243 Q 1004 245 998 248 L 960 248" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <text x="1068" y="249" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#c2410c">Doubled = Tight Grip!</text>
+
+  <!-- Red insulated fork lug -->
+  <g filter="url(#sh)">
+    <rect x="860" y="298" width="78" height="10" rx="2" fill="#2563eb"/>
+    <rect x="936" y="291" width="66" height="24" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="1.6"/>
+    <!-- Two crush marks on red barrel -->
+    <rect x="954" y="291" width="10" height="24" fill="#991b1b" opacity="0.5"/>
+    <rect x="974" y="291" width="10" height="24" fill="#991b1b" opacity="0.5"/>
+    <!-- Fork spade end -->
+    <path d="M 1002 296 L 1034 296 Q 1044 282 1068 282 L 1084 282 L 1084 294 L 1054 294 Q 1048 303 1054 312 L 1084 312 L 1084 324 L 1068 324 Q 1044 324 1034 310 L 1002 310 Z"
+          fill="url(#g-metal)" stroke="#475569" stroke-width="1.6"/>
+  </g>
+  <text x="969" y="340" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#b91c1c">Crush metal barrel ONLY</text>
+  <text x="969" y="354" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.6" fill="#475569">(Use flat jaw, NOT cutter blade!)</text>
+
+  <rect x="840" y="378" width="310" height="260" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="995" y="408" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#14532d">
+    <tspan x="995" dy="0">Step-by-Step (Thin Sense Wires):</tspan>
+    <tspan x="995" dy="25" font-weight="400" fill="#1e293b">1. Strip 10 mm of thin 22 AWG wire</tspan>
+    <tspan x="995" dy="18" font-weight="400" fill="#1e293b">   and fold copper in half (2× thick!).</tspan>
+    <tspan x="995" dy="22" font-weight="400" fill="#1e293b">2. Push doubled copper all the way</tspan>
+    <tspan x="995" dy="18" font-weight="400" fill="#1e293b">   into the red metal inner barrel.</tspan>
+    <tspan x="995" dy="22" font-weight="400" fill="#1e293b">3. Squeeze firmly twice with flat</tspan>
+    <tspan x="995" dy="18" font-weight="400" fill="#1e293b">   plier jaws (avoid the cutter notch!).</tspan>
+    <tspan x="995" dy="22" font-weight="400" fill="#1e293b">4. Pull hard on wire — must not budge.</tspan>
+    <tspan x="995" dy="22" fill="#15803d">5. Slip fork under shunt Small Screw</tspan>
+    <tspan x="995" dy="18" fill="#15803d">   and tighten snug!</tspan>
+  </text>
+
+  <!-- CARD 4: PASS / FAIL INSPECTION -->
+  <rect x="1210" y="106" width="356" height="556" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="1388" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#0f172a">4 · Plier-Crimp Pass / Fail</text>
+
+  <rect x="1234" y="170" width="308" height="218" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1388" y="200" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#15803d">
+    <tspan x="1388" dy="0">✓ GOOD DIY CRIMP</tspan>
+    <tspan x="1388" dy="27" font-size="11.6" fill="#14532d">• Passes hard 2-hand tug test</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#14532d">• Copper reaches tip / peek hole</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#14532d">• Zero loose stray strands outside</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#14532d">• Barrel intact (not sliced open)</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#14532d">• Heat-shrink sealed over ring collar</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#14532d">• Ferrules kept 100% solder-free</tspan>
+  </text>
+
+  <rect x="1234" y="406" width="308" height="232" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="1388" y="436" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">
+    <tspan x="1388" dy="0">✗ BAD CRIMP (Cut &amp; Redo!)</tspan>
+    <tspan x="1388" dy="27" font-size="11.6" fill="#7f1d1d">• Wire slides even 1 mm on tug</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#7f1d1d">• Crimped onto plastic jacket instead</tspan>
+    <tspan x="1388" dy="20" font-size="11.6" fill="#7f1d1d">  of bare copper wire</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#7f1d1d">• Plier cutter blade nicked the barrel</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#7f1d1d">• Ferrule flattened too wide to fit</tspan>
+    <tspan x="1388" dy="24" font-size="11.6" fill="#7f1d1d">• Solder blob on flat ring contact</tspan>
+  </text>
+</svg>

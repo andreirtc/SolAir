@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-metal-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="g-breaker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="700" fill="#ffffff"/>
+  
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="38" height="38" rx="10" fill="#0f172a"/>
+  <text x="53.0" y="47.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#ffffff">1</text>
+  <text x="88.0" y="41.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22.0" font-weight="700" fill="#0f172a">FACTORY MC4 CABLE → 2-POINT TEST → TOMZN BREAKER</text>
+  <text x="88.0" y="65.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">No manual MC4 crimping — always test the bare cut tails FIRST before wiring into the breaker.</text>
+
+  <!-- Card 1: Buy & Cut Ready-Made MC4 -->
+  <rect x="34" y="106" width="354" height="560" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="211.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16.0" font-weight="700" fill="#0f172a">1 · Buy &amp; Cut MC4 Cable</text>
+
+  <rect x="54" y="178" width="142" height="30" rx="15" fill="#dcfce7"/>
+  <text x="125.0" y="198.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#15803d">KEEP FOR PANELS</text>
+  <rect x="234" y="178" width="134" height="30" rx="15" fill="#dbeafe"/>
+  <text x="301.0" y="198.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#1d4ed8">STRIP 12 mm</text>
+
+  
+    <g transform="translate(106.0,294.0) rotate(180.0)">
+      <rect x="-44" y="-11" width="22" height="22" rx="3" fill="#1e293b" stroke="#020617" stroke-width="1.5"/>
+      <rect x="-22" y="-14" width="38" height="28" rx="4" fill="#334155" stroke="#020617" stroke-width="1.6"/>
+      <rect x="16" y="-9" width="26" height="18" rx="2" fill="#0f172a" stroke="#020617" stroke-width="1.4"/>
+      <line x1="-14" y1="-14" x2="-14" y2="14" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="6" y1="-14" x2="6" y2="14" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="20" y="-13" width="12" height="4" rx="1" fill="#475569"/>
+      <rect x="20" y="9" width="12" height="4" rx="1" fill="#475569"/>
+    </g>
+  <rect x="148" y="287" width="66" height="14" rx="2" fill="url(#g-red)"/>
+  <rect x="246" y="287" width="114" height="14" rx="2" fill="url(#g-red)"/>
+  <circle cx="214" cy="294" r="4.5" fill="#fb923c"/><circle cx="246" cy="294" r="4.5" fill="#fb923c"/>
+  <text x="106.0" y="260.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#b91c1c">+ RED</text>
+
+  
+    <g transform="translate(106.0,408.0) rotate(180.0)">
+      <rect x="-44" y="-11" width="22" height="22" rx="3" fill="#1e293b" stroke="#020617" stroke-width="1.5"/>
+      <rect x="-22" y="-14" width="38" height="28" rx="4" fill="#334155" stroke="#020617" stroke-width="1.6"/>
+      <rect x="16" y="-9" width="26" height="18" rx="2" fill="#0f172a" stroke="#020617" stroke-width="1.4"/>
+      <line x1="-14" y1="-14" x2="-14" y2="14" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="6" y1="-14" x2="6" y2="14" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="20" y="-13" width="12" height="4" rx="1" fill="#475569"/>
+      <rect x="20" y="9" width="12" height="4" rx="1" fill="#475569"/>
+    </g>
+  <rect x="148" y="401" width="66" height="14" rx="2" fill="url(#g-blk)"/>
+  <rect x="246" y="401" width="114" height="14" rx="2" fill="url(#g-blk)"/>
+  <circle cx="214" cy="408" r="4.5" fill="#fb923c"/><circle cx="246" cy="408" r="4.5" fill="#fb923c"/>
+  <text x="106.0" y="452.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">− BLACK</text>
+
+  <line x1="230" y1="224" x2="230" y2="478" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="8 6"/>
+  <rect x="182" y="476" width="96" height="28" rx="14" fill="#fee2e2"/>
+  <text x="230.0" y="495.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">CUT HERE</text>
+
+  <rect x="56" y="544" width="310" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="211.0" y="575.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#334155"><tspan x="211.0" dy="0">Buy 4 mm² (12 AWG) or 6 mm² (10 AWG)</tspan><tspan x="211.0" dy="21.0">Cut while UNPLUGGED from panels</tspan><tspan x="211.0" dy="21.0">Strip 12 mm copper on both cut tails</tspan></text>
+
+  <line x1="393" y1="360" x2="421" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 2: TEST #1 — Probe Bare Cut Tails BEFORE Breaker! -->
+  <rect x="426" y="106" width="354" height="560" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2.2"/>
+  <rect x="448" y="122" width="72" height="24" rx="12" fill="#ca8a04"/>
+  <text x="484.0" y="138.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#ffffff">TEST #1</text>
+  <text x="644.0" y="139.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#854d0e">Probe Cut Tails FIRST!</text>
+
+  <!-- Factory MC4 plugged to sun/panels on left, bare tails separated -->
+  <rect x="448" y="174" width="310" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="603.0" y="195.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">Keep red &amp; black bare tips APART!</text>
+
+  <!-- Red cut tail with bare copper -->
+  <rect x="446" y="254" width="96" height="16" rx="3" fill="url(#g-red)"/>
+  <rect x="542" y="257" width="32" height="10" rx="2" fill="url(#g-copper)"/>
+  <text x="450.0" y="242.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#b91c1c">FROM + PV</text>
+
+  <!-- Black cut tail well separated below -->
+  <rect x="446" y="394" width="96" height="16" rx="3" fill="url(#g-blk)"/>
+  <rect x="542" y="397" width="32" height="10" rx="2" fill="url(#g-copper)"/>
+  <text x="450.0" y="430.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">FROM − PV</text>
+
+  <!-- Separation badge (cleanly left of probe wires) -->
+  <line x1="510" y1="276" x2="510" y2="388" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <rect x="454" y="318" width="112" height="26" rx="13" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="510.0" y="335.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">KEEP APART</text>
+
+  <!-- DMM on right of Card 2 -->
+  
+    <g filter="url(#sh)">
+      <rect x="632.0" y="232.0" width="130.0" height="212.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="642.0" y="244.0" width="110.0" height="55.1" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="697.0" y="282.2" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">+45.2</text>
+      <circle cx="697.0" cy="350.7" r="32.5" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="697.0" cy="350.7" r="23.4" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="697.0" y1="350.7" x2="681.2" y2="328.2" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="697.0" y="399.2" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">DCV 200</text>
+      <circle cx="668.4" cy="426.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="704.8" cy="426.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="736.0" cy="426.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="668.4" y="415.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="704.8" y="415.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="736.0" y="415.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+  <!-- Red probe from DMM VΩmA to red bare copper -->
+  <path d="M 705 426 C 705 486 604 486 604 262 L 574 262" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <circle cx="568" cy="262" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Black probe from DMM COM to black bare copper -->
+  <path d="M 668 426 C 668 466 592 466 592 402 L 574 402" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+  <circle cx="568" cy="402" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+
+  <rect x="448" y="544" width="310" height="96" rx="10" fill="#ffffff" stroke="#fde047" stroke-width="1.8"/>
+  <text x="603.0" y="575.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#713f12"><tspan x="603.0" dy="0">✓ Expect +42 to +48 VDC here FIRST</tspan><tspan x="603.0" dy="21.0">Proves panels + MC4 cable work!</tspan><tspan x="603.0" dy="21.0">0 V here? Fix panels before breaker</tspan></text>
+
+  <line x1="785" y1="360" x2="813" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 3: Unplug MC4 -> Land Into OFF Breaker -->
+  <rect x="818" y="106" width="354" height="560" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="995.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16.0" font-weight="700" fill="#0f172a">3 · Unplug → Wire Breaker</text>
+
+  <rect x="842" y="174" width="306" height="32" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="995.0" y="195.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">UNPLUG MC4 FIRST · BREAKER OFF</text>
+
+  <!-- Red & Black wires landing neatly into TOP IN+ / IN- -->
+  <rect x="954" y="226" width="16" height="62" rx="2" fill="url(#g-red)"/>
+  <rect x="1020" y="226" width="16" height="62" rx="2" fill="url(#g-blk)"/>
+  <text x="928.0" y="256.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#b91c1c">IN+</text>
+  <text x="1064.0" y="256.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">IN−</text>
+
+  <g filter="url(#sh)">
+    <rect x="928" y="288" width="134" height="222" rx="7" fill="url(#g-breaker)" stroke="#475569" stroke-width="2"/>
+    <line x1="995" y1="288" x2="995" y2="510" stroke="#94a3b8" stroke-width="1.4"/>
+    <circle cx="962" cy="312" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <circle cx="1028" cy="312" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <rect x="947" y="356" width="30" height="14" rx="2" fill="#16a34a"/>
+    <rect x="1013" y="356" width="30" height="14" rx="2" fill="#16a34a"/>
+    <rect x="938" y="390" width="114" height="36" rx="5" fill="#1e293b"/>
+    <text x="995.0" y="413.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">OFF (DOWN)</text>
+    <circle cx="962" cy="484" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <circle cx="1028" cy="484" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+  </g>
+  <text x="995.0" y="528.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b">Leave BOTTOM empty for Test #2</text>
+
+  <rect x="840" y="544" width="310" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="995.0" y="575.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#334155"><tspan x="995.0" dy="0">Open screw first → inside metal cage</tspan><tspan x="995.0" dy="21.0">Ferrule optional (E4012 / E6012)</tspan><tspan x="995.0" dy="21.0">Tighten hard + firm tug test</tspan></text>
+
+  <line x1="1177" y1="360" x2="1205" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- Card 4: TEST #2 — Replug & Probe Breaker (TOP OFF, then BOTTOM ON) -->
+  <rect x="1210" y="106" width="356" height="560" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2.2"/>
+  <rect x="1230" y="122" width="74" height="24" rx="12" fill="#15803d"/>
+  <text x="1267.0" y="138.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#ffffff">TEST #2</text>
+  <text x="1432.0" y="139.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#15803d">Replug &amp; Test Breaker</text>
+
+  <rect x="1264" y="176" width="14" height="74" rx="2" fill="#dc2626"/>
+  <rect x="1326" y="176" width="14" height="74" rx="2" fill="#1e293b"/>
+  <text x="1248.0" y="210.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#b91c1c">+</text>
+  <text x="1358.0" y="210.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#0f172a">−</text>
+
+  <g filter="url(#sh)">
+    <rect x="1238" y="250" width="128" height="232" rx="6" fill="url(#g-breaker)" stroke="#475569" stroke-width="2"/>
+    <line x1="1302" y1="250" x2="1302" y2="482" stroke="#94a3b8" stroke-width="1.4"/>
+    <circle cx="1271" cy="274" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <circle cx="1333" cy="274" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <rect x="1256" y="322" width="30" height="14" rx="2" fill="#16a34a"/>
+    <rect x="1318" y="322" width="30" height="14" rx="2" fill="#16a34a"/>
+    <rect x="1248" y="358" width="108" height="36" rx="5" fill="#1e293b"/>
+    <text x="1302.0" y="381.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">OFF → ON</text>
+    <circle cx="1271" cy="458" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+    <circle cx="1333" cy="458" r="11" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+  </g>
+
+  <!-- Point A badge at TOP, Point B badge at BOTTOM -->
+  <rect x="1218" y="262" width="22" height="22" rx="11" fill="#15803d"/>
+  <text x="1229.0" y="277.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">A</text>
+  <rect x="1218" y="447" width="22" height="22" rx="11" fill="#2563eb"/>
+  <text x="1229.0" y="462.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">B</text>
+
+  
+    <g filter="url(#sh)">
+      <rect x="1414.0" y="246.0" width="134.0" height="218.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="1424.0" y="258.0" width="114.0" height="56.7" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="1481.0" y="297.2" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">+45.2</text>
+      <circle cx="1481.0" cy="368.1" r="33.5" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="1481.0" cy="368.1" r="24.1" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="1481.0" y1="368.1" x2="1464.7" y2="344.7" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="1481.0" y="417.6" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">DCV 200</text>
+      <circle cx="1451.5" cy="446.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="1489.0" cy="446.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="1521.2" cy="446.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="1451.5" y="435.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="1489.0" y="435.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="1521.2" y="435.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+  <!-- Probes to TOP (A) -->
+  <path d="M 1489 446 C 1489 514 1400 514 1400 294 C 1400 222 1280 222 1271 262" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <circle cx="1271" cy="274" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M 1451 446 C 1451 498 1388 498 1388 274 L 1344 274" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+  <circle cx="1333" cy="274" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Dashed hint to BOTTOM (B) when ON -->
+  <path d="M 1388 458 L 1344 458" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5 4"/>
+  <circle cx="1333" cy="458" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+
+  <rect x="1232" y="544" width="312" height="96" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="1388.0" y="575.3" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="700" fill="#14532d"><tspan x="1388.0" dy="0">A · OFF → probe TOP = +42–48 V</tspan><tspan x="1388.0" dy="21.0">B · Flip ON (no MPT) → BOTTOM = +42–48 V</tspan><tspan x="1388.0" dy="21.0">TOP OK but BOTTOM 0 V = bad breaker!</tspan></text>
+</svg>

@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860">
+  
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-metal-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="g-breaker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="20%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="860" fill="#ffffff"/>
+  
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="38" height="38" rx="10" fill="#0f172a"/>
+  <text x="53.0" y="47.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#ffffff">4</text>
+  <text x="88.0" y="41.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22.0" font-weight="700" fill="#0f172a">STANDALONE WIND TURBINE (VAWT) — 4-STEP BENCH CHECK</text>
+  <text x="88.0" y="65.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">Keep 48 V battery DISCONNECTED. Test the 3 wires (A, B, C) step by step to find if it works or has a fault.</text>
+
+  <!-- Panel 1 -->
+  <rect x="34" y="106" width="754" height="352" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="411.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.0" font-weight="700" fill="#0f172a">1 · Check 3-Phase Ohms on 200 Ω (0 RPM · No Spin!)</text>
+  
+    <g filter="url(#sh)">
+      <rect x="146.0" y="180.0" width="12" height="102" fill="url(#g-metal)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="126.0" y="276.0" width="52" height="32" rx="5" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 152.0 184.0 C 102.0 204.0 102.0 252.0 152.0 274.0" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 152.0 184.0 C 202.0 204.0 202.0 252.0 152.0 274.0" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 152.0 184.0 C 126.0 210.0 126.0 248.0 152.0 274.0" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 152.0 184.0 C 178.0 210.0 178.0 248.0 152.0 274.0" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="152.0" cy="184.0" r="8" fill="#334155"/>
+    </g>
+    
+    <path d="M 140.0 308.0 L 140.0 336.0 L 192.0 336.0" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+    <path d="M 152.0 308.0 L 152.0 354.0 L 192.0 354.0" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M 164.0 308.0 L 164.0 372.0 L 192.0 372.0" fill="none" stroke="#d97706" stroke-width="3.5"/>
+    <text x="204.0" y="340.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">A</text>
+    <text x="204.0" y="358.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#1d4ed8">B</text>
+    <text x="204.0" y="376.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#b45309">C</text>
+  
+    <g filter="url(#sh)">
+      <rect x="310.0" y="174.0" width="134.0" height="210.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="320.0" y="186.0" width="114.0" height="54.6" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="377.0" y="223.8" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">1.8 Ω</text>
+      <circle cx="377.0" cy="291.6" r="33.5" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="377.0" cy="291.6" r="24.1" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="377.0" y1="291.6" x2="356.8" y2="311.8" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="377.0" y="341.1" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">Ω · 200</text>
+      <circle cx="347.5" cy="366.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="385.0" cy="366.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="417.2" cy="366.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="347.5" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="385.0" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="417.2" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+  <path d="M 385 366 C 385 408 238 408 216 336" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <path d="M 347 366 C 347 422 246 422 216 354" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+  <circle cx="216" cy="336" r="4.5" fill="#dc2626"/><circle cx="216" cy="354" r="4.5" fill="#0f172a"/>
+  <rect x="474" y="182" width="290" height="234" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="619.0" y="243.6" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="700" fill="#1e293b"><tspan x="619.0" dy="0">Touch probes first (~0.5 Ω)</tspan><tspan x="619.0" dy="24.0">✓ GOOD: A–B, B–C, C–A all read</tspan><tspan x="619.0" dy="24.0">   low &amp; equal (0.5–15 Ω)</tspan><tspan x="619.0" dy="24.0"></tspan><tspan x="619.0" dy="24.0">✗ FAULT: '1 .' (open) on 200 Ω</tspan><tspan x="619.0" dy="24.0">   = broken wire/coil (spin won't fix!)</tspan></text>
+
+  <!-- Panel 2 -->
+  <rect x="812" y="106" width="754" height="352" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1189.0" y="142.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.0" font-weight="700" fill="#0f172a">2 · Hand / Drill Spin → ACV 200 (No Fan Needed)</text>
+  
+    <g filter="url(#sh)">
+      <rect x="924.0" y="180.0" width="12" height="102" fill="url(#g-metal)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="904.0" y="276.0" width="52" height="32" rx="5" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 930.0 184.0 C 880.0 204.0 880.0 252.0 930.0 274.0" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 930.0 184.0 C 980.0 204.0 980.0 252.0 930.0 274.0" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 930.0 184.0 C 904.0 210.0 904.0 248.0 930.0 274.0" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 930.0 184.0 C 956.0 210.0 956.0 248.0 930.0 274.0" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="930.0" cy="184.0" r="8" fill="#334155"/>
+    </g>
+    
+        <path d="M 878.0 180.0 A 58 20 0 0 1 982.0 180.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        <path d="M 982.0 274.0 A 58 20 0 0 1 878.0 274.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        
+    <path d="M 918.0 308.0 L 918.0 336.0 L 970.0 336.0" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+    <path d="M 930.0 308.0 L 930.0 354.0 L 970.0 354.0" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M 942.0 308.0 L 942.0 372.0 L 970.0 372.0" fill="none" stroke="#d97706" stroke-width="3.5"/>
+    <text x="982.0" y="340.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">A</text>
+    <text x="982.0" y="358.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#1d4ed8">B</text>
+    <text x="982.0" y="376.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#b45309">C</text>
+  
+    <g filter="url(#sh)">
+      <rect x="1088.0" y="174.0" width="134.0" height="210.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="1098.0" y="186.0" width="114.0" height="54.6" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="1155.0" y="223.8" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">6.4 V~</text>
+      <circle cx="1155.0" cy="291.6" r="33.5" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="1155.0" cy="291.6" r="24.1" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="1155.0" y1="291.6" x2="1171.3" y2="268.3" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="1155.0" y="341.1" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">ACV 200</text>
+      <circle cx="1125.5" cy="366.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="1163.0" cy="366.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="1195.2" cy="366.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="1125.5" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="1163.0" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="1195.2" y="355.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+  <path d="M 1163 366 C 1163 408 1016 408 994 336" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <path d="M 1125 366 C 1125 422 1024 422 994 354" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+  <circle cx="994" cy="336" r="4.5" fill="#dc2626"/><circle cx="994" cy="354" r="4.5" fill="#0f172a"/>
+  <rect x="1252" y="182" width="290" height="234" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="1397.0" y="243.6" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="700" fill="#1e293b"><tspan x="1397.0" dy="0">Dial MUST be on ACV 200!</tspan><tspan x="1397.0" dy="24.0">Spin fast by hand or low-speed drill</tspan><tspan x="1397.0" dy="24.0"></tspan><tspan x="1397.0" dy="24.0">✓ GOOD: Jumps to 1–10+ VAC</tspan><tspan x="1397.0" dy="24.0">✗ FAULT: 00.0 VAC + '1 .' Ω</tspan><tspan x="1397.0" dy="24.0">   = dead/open generator unit</tspan></text>
+
+  <!-- Panel 3 -->
+  <rect x="34" y="482" width="754" height="352" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+  <text x="411.0" y="518.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.0" font-weight="700" fill="#92400e">3 · Test Controller / Bridge (NO 48 V Battery!)</text>
+  
+    <g filter="url(#sh)">
+      <rect x="124.0" y="562.0" width="12" height="102" fill="url(#g-metal)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="104.0" y="658.0" width="52" height="32" rx="5" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 130.0 566.0 C 80.0 586.0 80.0 634.0 130.0 656.0" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 130.0 566.0 C 180.0 586.0 180.0 634.0 130.0 656.0" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 130.0 566.0 C 104.0 592.0 104.0 630.0 130.0 656.0" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 130.0 566.0 C 156.0 592.0 156.0 630.0 130.0 656.0" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="130.0" cy="566.0" r="8" fill="#334155"/>
+    </g>
+    
+        <path d="M 78.0 562.0 A 58 20 0 0 1 182.0 562.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        <path d="M 182.0 656.0 A 58 20 0 0 1 78.0 656.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        
+    <path d="M 118.0 690.0 L 118.0 718.0 L 170.0 718.0" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+    <path d="M 130.0 690.0 L 130.0 736.0 L 170.0 736.0" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M 142.0 690.0 L 142.0 754.0 L 170.0 754.0" fill="none" stroke="#d97706" stroke-width="3.5"/>
+    <text x="182.0" y="722.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">A</text>
+    <text x="182.0" y="740.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#1d4ed8">B</text>
+    <text x="182.0" y="758.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#b45309">C</text>
+  <rect x="210" y="694" width="118" height="78" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="269.0" y="728.9" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a"><tspan x="269.0" dy="0">Controller /</tspan><tspan x="269.0" dy="17.0">3-Ph Bridge</tspan></text>
+  <line x1="328" y1="718" x2="386" y2="718" stroke="#dc2626" stroke-width="4"/>
+  <line x1="328" y1="748" x2="386" y2="748" stroke="#0f172a" stroke-width="4"/>
+  <rect x="210" y="556" width="218" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="319.0" y="580.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">✗ NO 48 V BATTERY!</text>
+  
+    <g filter="url(#sh)">
+      <rect x="404.0" y="594.0" width="126.0" height="198.0" rx="12" fill="url(#g-dmm)" stroke="#a16207" stroke-width="2"/>
+      <rect x="414.0" y="606.0" width="106.0" height="51.5" rx="5" fill="#d9e7cb" stroke="#475569" stroke-width="1.8"/>
+      <text x="467.0" y="641.6" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" fill="#0f172a">+8.1 V</text>
+      <circle cx="467.0" cy="704.9" r="31.5" fill="#fef08a" stroke="#713f12" stroke-width="1.8"/>
+      <circle cx="467.0" cy="704.9" r="22.7" fill="#ca8a04" stroke="#713f12" stroke-width="1.4"/>
+      <line x1="467.0" y1="704.9" x2="451.8" y2="683.2" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="467.0" y="752.4" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">DCV 20</text>
+      <circle cx="439.3" cy="774.0" r="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="474.6" cy="774.0" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="504.8" cy="774.0" r="7" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="439.3" y="763.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">COM</text>
+      <text x="474.6" y="763.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">VΩmA</text>
+      <text x="504.8" y="763.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">10A</text>
+    </g>
+  <path d="M 474 774 C 474 812 386 812 386 718" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <path d="M 439 774 C 439 800 386 800 386 748" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <rect x="548" y="556" width="218" height="252" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.6"/>
+  <text x="657.0" y="609.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.0" font-weight="700" fill="#78350f"><tspan x="657.0" dy="0">If Step 2 worked</tspan><tspan x="657.0" dy="22.0">but DC = 0 V or</tspan><tspan x="657.0" dy="22.0">rotor locks hard:</tspan><tspan x="657.0" dy="22.0"></tspan><tspan x="657.0" dy="22.0">Controller is dead</tspan><tspan x="657.0" dy="22.0">or needs 12V wake.</tspan><tspan x="657.0" dy="22.0">→ Use cheap ₱80</tspan><tspan x="657.0" dy="22.0">3-phase bridge!</tspan></text>
+
+  <!-- Panel 4 -->
+  <rect x="812" y="482" width="754" height="352" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="1189.0" y="518.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.0" font-weight="700" fill="#15803d">4 · Loaded Bench Test (No Fan / Anemometer Needed)</text>
+  <rect x="836" y="574" width="106" height="82" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="889.0" y="602.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8"><tspan x="889.0" dy="0">HAND /</tspan><tspan x="889.0" dy="17.0">DRILL SPIN</tspan><tspan x="889.0" dy="17.0">(or Breeze)</tspan></text>
+  <line x1="946" y1="615" x2="968" y2="615" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  
+    <g filter="url(#sh)">
+      <rect x="1018.0" y="562.0" width="12" height="102" fill="url(#g-metal)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="998.0" y="658.0" width="52" height="32" rx="5" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 1024.0 566.0 C 974.0 586.0 974.0 634.0 1024.0 656.0" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 1024.0 566.0 C 1074.0 586.0 1074.0 634.0 1024.0 656.0" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 1024.0 566.0 C 998.0 592.0 998.0 630.0 1024.0 656.0" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 1024.0 566.0 C 1050.0 592.0 1050.0 630.0 1024.0 656.0" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="1024.0" cy="566.0" r="8" fill="#334155"/>
+    </g>
+    
+        <path d="M 972.0 562.0 A 58 20 0 0 1 1076.0 562.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        <path d="M 1076.0 656.0 A 58 20 0 0 1 972.0 656.0" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+        
+    <path d="M 1012.0 690.0 L 1012.0 718.0 L 1064.0 718.0" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+    <path d="M 1024.0 690.0 L 1024.0 736.0 L 1064.0 736.0" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+    <path d="M 1036.0 690.0 L 1036.0 754.0 L 1064.0 754.0" fill="none" stroke="#d97706" stroke-width="3.5"/>
+    <text x="1076.0" y="722.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">A</text>
+    <text x="1076.0" y="740.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#1d4ed8">B</text>
+    <text x="1076.0" y="758.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.0" font-weight="700" fill="#b45309">C</text>
+  <rect x="1084" y="704" width="76" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="1122.0" y="732.4" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0f172a"><tspan x="1122.0" dy="0">3-Ph</tspan><tspan x="1122.0" dy="15.0">Bridge</tspan></text>
+  <line x1="1160" y1="722" x2="1194" y2="722" stroke="#dc2626" stroke-width="3.2"/>
+  <line x1="1160" y1="748" x2="1194" y2="748" stroke="#0f172a" stroke-width="3.2"/>
+  <rect x="1194" y="710" width="70" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="1229.0" y="731.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e"><tspan x="1229.0" dy="0">LOAD</tspan><tspan x="1229.0" dy="15.0">R (Ω)</tspan></text>
+  <rect x="1198" y="644" width="62" height="36" rx="6" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+  <text x="1229.0" y="667.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">DMM V</text>
+  <line x1="1212" y1="680" x2="1212" y2="710" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="1246" y1="680" x2="1246" y2="710" stroke="#0f172a" stroke-width="2.2"/>
+
+  <rect x="1286" y="556" width="258" height="252" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="1415.0" y="614.7" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#14532d"><tspan x="1415.0" dy="0">Compute Real Watts:</tspan><tspan x="1415.0" dy="24.0">P = V² / R</tspan><tspan x="1415.0" dy="24.0"></tspan><tspan x="1415.0" dy="24.0">Low output or open</tspan><tspan x="1415.0" dy="24.0">unit failure are BOTH</tspan><tspan x="1415.0" dy="24.0">valid Ch. 4 empirical</tspan><tspan x="1415.0" dy="24.0">findings!</tspan></text>
+</svg>

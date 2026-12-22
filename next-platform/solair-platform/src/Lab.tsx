@@ -36,6 +36,28 @@ const tests = [
   "PZEM USB / MAX3485 measurement",
   "Combined all-sensors soak",
 ];
+function lteFixHint(diag?: string, tlsErr?: string): string | null {
+  if (tlsErr && /-32512|Memory allocation/i.test(tlsErr)) {
+    return "ESP32 ran out of RAM during HTTPS TLS (-32512). Upload the prepared /off-fix/mem firmware build.";
+  }
+  if (!diag) return null;
+  if (diag === "paused_use_LTE_ONCE_or_LTE_ON") {
+    return "LTE uploads are paused on the ESP32. Click 'Update LTE address' (wait for saved), then 'Start LTE streaming' (saves auto-resume across reboots).";
+  }
+  if (/modem_not_responding|AT_not_responding/i.test(diag)) {
+    return "SIMCom LTE modem is not answering AT commands. Check 5 V modem power, common GND, and UART2 TX/RX (GPIO13/14).";
+  }
+  if (/waiting_for_network|waiting_for_packet/i.test(diag)) {
+    return "Modem detected, waiting for SIM cellular signal/data attachment. Check LTE antenna and active SIM data load/APN.";
+  }
+  if (/DNS_lookup_failed|TCP_connection_failed|HTTP_transfer_failed|502|530|1033/i.test(diag)) {
+    return "LTE link reached cellular internet, but the backend HTTPS URL did not respond (temporary tunnel may have expired). Click 'Update LTE address' or switch to permanent HTTPS hosting.";
+  }
+  if (/ESP32_clock_missing|clock_invalid/i.test(diag)) {
+    return "ESP32 UTC clock is not synced yet. Click 'Test LTE upload once' or 'Start LTE streaming' from this page so backend UTC time is sent over USB.";
+  }
+  return null;
+}
 export default function Lab({
   vehicle,
   mode,
@@ -343,6 +365,23 @@ export default function Lab({
         </div>
       </div>
       <p className="subtle">Phone monitoring updates automatically from LTE. Connect ESP32 is for desktop USB only.</p>
+      {mode !== "hardware" && (
+        <p className="safety" role="status">
+          <strong>Demo mode is active.</strong> Switch <strong>Data mode</strong> (top bar) to <strong>REAL HARDWARE</strong> to detect USB or view live LTE telemetry.
+        </p>
+      )}
+      {mode === "hardware" && !usbSupported && (
+        <p className="subtle" role="status">
+          {typeof window !== "undefined" && !window.isSecureContext
+            ? "Desktop USB Web Serial is blocked on plain HTTP LAN addresses. Open http://localhost:3000 (or HTTPS) on a desktop Chrome/Edge browser to connect USB."
+            : "USB Web Serial is unavailable in this browser (normal on phones). Live LTE telemetry and wireless controls below work automatically over the internet."}
+        </p>
+      )}
+      {lteFixHint(t?.cpe?.lte_diagnostic, t?.cpe?.lte_tls_error) && (
+        <p className="safety" role="status">
+          <strong>Wireless fix hint:</strong> {lteFixHint(t?.cpe?.lte_diagnostic, t?.cpe?.lte_tls_error)}
+        </p>
+      )}
       <RemoteControls vehicleId={vehicle.id} mode={mode}/>
       <label>
         <input
@@ -591,7 +630,7 @@ export default function Lab({
               <Wifi size={18} /> Transport & safe output
             </h3>
           </div>
-          <p>USB and Wi-Fi use validated v1/v2 telemetry. Remote commands are not connected; bench controls require USB.</p>
+          <p>USB, Wi-Fi, and LTE use validated v1/v2 telemetry. Opt-in LTE wireless commands are available above when fresh /remote LTE telemetry is active; local bench commands require desktop USB.</p>
           <a className="button" href={`/api/cpe-export/${vehicle.id}?mode=${mode}`}>Export CPE CSV (up to 5,000 rows)</a>
           <details><summary>Last payload / device provenance</summary><p>{useUsb?'Locally received USB payload; check storage acknowledgement separately.':'Last accepted server payload; retain its receipt and measurement times.'}</p><pre>{JSON.stringify(t,null,2)||"No payload reported"}</pre></details>
           {mode==='hardware'&&<CpeIngressErrors vehicleId={vehicle.id} />}
@@ -674,7 +713,7 @@ export default function Lab({
               try {
                 await api("/calibrations", "POST", {
                   device_id: vehicle.device_id,
-                  sensor: "ACS758",
+                  sensor: "HSTS016L-100A",
                   values_json: values,
                   evidence,
                 });

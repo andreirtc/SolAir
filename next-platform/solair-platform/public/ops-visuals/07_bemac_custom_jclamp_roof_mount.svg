@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="g-alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="g-bolt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="45%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-dark-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1 L 1 5 L 10 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1 L 1 5 L 10 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 1 5 L 10 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1600" height="700" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="38" height="38" rx="10" fill="#0f172a"/>
+  <text x="53.0" y="47.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18.0" font-weight="700" fill="#ffffff">7</text>
+  <text x="88.0" y="41.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22.0" font-weight="700" fill="#0f172a">BEMAC 68VM CUSTOM ROOF CLAMP — ZERO-DRILL MOUNT (ALL-IN-ONE BODY)</text>
+  <text x="88.0" y="65.0" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">No factory roof bolts to reuse on BEMAC (70–73 mm molded edge, varying underside lip). Pick Option A (Local Welding Shop) or Option B (DIY Bolted).</text>
+
+  <!-- ====================================================================== -->
+  <!-- CARD 1: BEMAC ROOF EDGE GEOMETRY & WHAT TO MEASURE FIRST               -->
+  <!-- ====================================================================== -->
+  <rect x="34" y="106" width="354" height="556" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="211.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1 · BEMAC Edge (Measure First!)</text>
+
+  <rect x="68" y="166" width="286" height="28" rx="14" fill="#e2e8f0"/>
+  <text x="211.0" y="184.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">All-in-One Canopy · 70–73 mm Lip</text>
+
+  <!-- 4040 Rail sitting above canopy (side cross section) -->
+  <g filter="url(#sh)">
+    <rect x="92" y="218" width="54" height="54" rx="5" fill="url(#g-alu)" stroke="#475569" stroke-width="2"/>
+    <!-- T-slot cross detail -->
+    <rect x="114" y="218" width="10" height="16" fill="#475569"/>
+    <rect x="114" y="256" width="10" height="16" fill="#475569"/>
+    <rect x="92" y="240" width="16" height="10" fill="#475569"/>
+    <rect x="130" y="240" width="16" height="10" fill="#475569"/>
+    <circle cx="119" cy="245" r="5" fill="#64748b"/>
+  </g>
+  <text x="158" y="241" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Owned 4040 Rail</text>
+  <text x="158" y="258" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#64748b">(uses M8 T-nuts)</text>
+
+  <!-- Molded BEMAC Canopy Side Cross-Section -->
+  <g filter="url(#sh)">
+    <path d="M 60 284 L 222 284 Q 246 284 246 308 L 246 376 Q 246 392 230 392 L 178 392 L 178 370 L 216 370 Q 222 370 222 362 L 222 316 Q 222 308 212 308 L 60 308 Z"
+          fill="url(#g-body)" stroke="#475569" stroke-width="2.2"/>
+  </g>
+  <text x="135" y="301" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#334155">BEMAC Molded Roof</text>
+  <text x="130" y="336" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">Inside roof cavity</text>
+  <text x="130" y="352" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="400" fill="#64748b">(steel tube or hollow?)</text>
+
+  <!-- Vertical dimension: 70-73 mm -->
+  <line x1="252" y1="284" x2="294" y2="284" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="252" y1="392" x2="294" y2="392" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="280" y1="289" x2="280" y2="387" stroke="#2563eb" stroke-width="2" marker-start="url(#arr-blue-start)" marker-end="url(#arr-blue)"/>
+  <rect x="288" y="320" width="84" height="36" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="330" y="335" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#1d4ed8">70–73 mm</text>
+  <text x="330" y="349" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#1e40af">Measured lip</text>
+
+  <!-- Horizontal dimension: Underside Ledge Depth? -->
+  <line x1="178" y1="398" x2="178" y2="424" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="246" y1="398" x2="246" y2="424" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="183" y1="414" x2="241" y2="414" stroke="#d97706" stroke-width="2"/>
+  <text x="212" y="438" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.0" font-weight="700" fill="#b45309">Ledge depth (mm)?</text>
+
+  <!-- Bottom info card -->
+  <rect x="56" y="458" width="310" height="182" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="211.0" y="492.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">
+    <tspan x="211.0" dy="0">Measure 2 things before fabricating:</tspan>
+    <tspan x="211.0" dy="24.0" font-weight="400" fill="#334155">1. Underside ledge depth (mm) at</tspan>
+    <tspan x="211.0" dy="19.0" font-weight="400" fill="#334155">all 4–6 clamp spots (varies!)</tspan>
+    <tspan x="211.0" dy="24.0" font-weight="400" fill="#334155">2. Tap edge: steel frame inside or</tspan>
+    <tspan x="211.0" dy="19.0" font-weight="400" fill="#334155">hollow fiberglass shell?</tspan>
+    <tspan x="211.0" dy="26.0" fill="#1d4ed8">→ Car roof clamps will NOT fit 73 mm!</tspan>
+  </text>
+
+  <line x1="393" y1="360" x2="421" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- ====================================================================== -->
+  <!-- CARD 2: OPTION A (BEST) — LOCAL WELDING SHOP 2-PIECE J-CLAMP           -->
+  <!-- ====================================================================== -->
+  <rect x="426" y="106" width="354" height="556" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="603.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#15803d">2 · Option A: Welding Shop J-Clamp</text>
+
+  <rect x="458" y="166" width="290" height="28" rx="14" fill="#dcfce7"/>
+  <text x="603.0" y="184.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">BEST · ₱600–₱1,500 for 4–6 pcs</text>
+
+  <!-- 4040 Rail on top -->
+  <g filter="url(#sh)">
+    <rect x="478" y="214" width="52" height="52" rx="4" fill="url(#g-alu)" stroke="#475569" stroke-width="2"/>
+    <rect x="499" y="214" width="10" height="14" fill="#475569"/>
+    <rect x="499" y="252" width="10" height="14" fill="#475569"/>
+    <rect x="478" y="235" width="14" height="10" fill="#475569"/>
+    <rect x="516" y="235" width="14" height="10" fill="#475569"/>
+  </g>
+  <!-- M8 Bolt going into 4040 T-nut -->
+  <rect x="500" y="254" width="8" height="28" rx="1" fill="url(#g-bolt)" stroke="#1e293b" stroke-width="1"/>
+  <rect x="495" y="250" width="18" height="8" rx="2" fill="#334155"/>
+  <text x="504" y="207" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#334155">4040 Rail + M8 T-Nut</text>
+
+  <!-- Top Rubber Grip Pad -->
+  <rect x="476" y="280" width="144" height="7" rx="2" fill="#0f766e"/>
+  <!-- Outer Rubber Grip Pad -->
+  <rect x="619" y="287" width="7" height="100" rx="2" fill="#0f766e"/>
+  <!-- Bottom Rubber Grip Pad -->
+  <rect x="556" y="388" width="66" height="7" rx="2" fill="#0f766e"/>
+
+  <!-- BEMAC Canopy Lip inside clamp -->
+  <path d="M 454 287 L 606 287 Q 619 287 619 302 L 619 374 Q 619 388 606 388 L 560 388 L 560 368 L 598 368 L 598 310 L 454 310 Z"
+        fill="url(#g-body)" stroke="#64748b" stroke-width="1.8"/>
+  <text x="524" y="302" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#475569">BEMAC Canopy</text>
+
+  <!-- Piece 1: Top Steel L-Bracket (3-4mm flat bar) -->
+  <g filter="url(#sh)">
+    <path d="M 472 268 L 638 268 L 638 398 L 626 398 L 626 280 L 472 280 Z"
+          fill="url(#g-steel)" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Piece 2: Sliding Bottom J-Hook Plate -->
+  <g filter="url(#sh)">
+    <path d="M 640 330 L 652 330 L 652 407 L 552 407 L 552 395 L 640 395 Z"
+          fill="#15803d" stroke="#14532d" stroke-width="1.6"/>
+  </g>
+  <!-- Vertical slot + 2x M8 Nyloc Bolts clamping Piece 1 & Piece 2 -->
+  <rect x="644" y="338" width="4" height="44" rx="2" fill="#dcfce7"/>
+  <!-- Bolt 1 -->
+  <rect x="622" y="346" width="38" height="7" rx="1.5" fill="url(#g-bolt)" stroke="#0f172a" stroke-width="1"/>
+  <rect x="655" y="344" width="9" height="11" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+  <!-- Bolt 2 -->
+  <rect x="622" y="368" width="38" height="7" rx="1.5" fill="url(#g-bolt)" stroke="#0f172a" stroke-width="1"/>
+  <rect x="655" y="366" width="9" height="11" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+
+  <!-- Callouts on Card 2 -->
+  <text x="644" y="256" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Piece 1: Top L-Bar</text>
+  <text x="644" y="270" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#475569">3–4 mm steel flat bar</text>
+
+  <line x1="670" y1="336" x2="670" y2="386" stroke="#15803d" stroke-width="2" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+  <text x="679" y="352" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#15803d">Piece 2: Slides</text>
+  <text x="679" y="366" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#166534">fits 65–85 mm</text>
+  <text x="679" y="381" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1d4ed8">+ 2× M8 Nyloc</text>
+
+  <!-- Rubber callout -->
+  <rect x="462" y="418" width="280" height="24" rx="6" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.2"/>
+  <text x="602" y="434" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Teal = 3–5 mm Rubber Strips (Zero Scratches!)</text>
+
+  <!-- Bottom info card -->
+  <rect x="448" y="458" width="310" height="182" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="603.0" y="492.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="700" fill="#14532d">
+    <tspan x="603.0" dy="0">Show Card 2 to any "bakal" shop:</tspan>
+    <tspan x="603.0" dy="25.0">✓ 3–4 mm × 40–50 mm steel flat bar</tspan>
+    <tspan x="603.0" dy="23.0">✓ Slotted bottom hook adjusts per spot</tspan>
+    <tspan x="603.0" dy="23.0">✓ Rubber strips grip tight + stop rattle</tspan>
+    <tspan x="603.0" dy="23.0">✓ Anti-rust primer + matte black paint</tspan>
+    <tspan x="603.0" dy="25.0" fill="#15803d">→ Looks factory-clean for LTO!</tspan>
+  </text>
+
+  <text x="799.0" y="365.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#64748b">OR</text>
+
+  <!-- ====================================================================== -->
+  <!-- CARD 3: OPTION B (DIY ZERO-WELDING) — BOLTED C-SANDWICH CLAMP          -->
+  <!-- ====================================================================== -->
+  <rect x="818" y="106" width="354" height="556" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="995.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#b45309">3 · Option B: Zero-Weld DIY Clamp</text>
+
+  <rect x="850" y="166" width="290" height="28" rx="14" fill="#fef3c7"/>
+  <text x="995.0" y="184.5" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Hardware Store DIY · ₱400–₱800</text>
+
+  <!-- 4040 Rail on top -->
+  <g filter="url(#sh)">
+    <rect x="870" y="214" width="52" height="52" rx="4" fill="url(#g-alu)" stroke="#475569" stroke-width="2"/>
+    <rect x="891" y="214" width="10" height="14" fill="#475569"/>
+    <rect x="891" y="252" width="10" height="14" fill="#475569"/>
+    <rect x="870" y="235" width="14" height="10" fill="#475569"/>
+    <rect x="908" y="235" width="14" height="10" fill="#475569"/>
+  </g>
+  <rect x="892" y="254" width="8" height="26" rx="1" fill="url(#g-bolt)" stroke="#1e293b" stroke-width="1"/>
+  <text x="896" y="207" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#334155">4040 Rail + M8</text>
+
+  <!-- Top Steel Bar / Mending Plate (extends past lip) -->
+  <g filter="url(#sh)">
+    <rect x="862" y="268" width="194" height="12" rx="2" fill="url(#g-steel)" stroke="#0f172a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Rubber pads top & bottom -->
+  <rect x="868" y="280" width="142" height="7" rx="2" fill="#0f766e"/>
+  <rect x="948" y="388" width="66" height="7" rx="2" fill="#0f766e"/>
+
+  <!-- BEMAC Canopy Lip inside sandwich -->
+  <path d="M 846 287 L 998 287 Q 1011 287 1011 302 L 1011 374 Q 1011 388 998 388 L 952 388 L 952 368 L 990 368 L 990 310 L 846 310 Z"
+        fill="url(#g-body)" stroke="#64748b" stroke-width="1.8"/>
+  <text x="916" y="302" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#475569">BEMAC Canopy</text>
+
+  <!-- Bottom Steel Bar / Angle hooked under lip -->
+  <g filter="url(#sh)">
+    <rect x="944" y="395" width="112" height="12" rx="2" fill="url(#g-steel)" stroke="#0f172a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Vertical M8 Stainless Threaded Rod outside the canopy lip -->
+  <rect x="1032" y="256" width="10" height="172" rx="2" fill="url(#g-bolt)" stroke="#1e293b" stroke-width="1.4"/>
+  <!-- Rubber sleeve on rod so it never scratches body -->
+  <rect x="1029" y="294" width="16" height="84" rx="4" fill="#0f766e" opacity="0.85"/>
+  <!-- Top nut -->
+  <rect x="1028" y="257" width="18" height="10" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.1"/>
+  <!-- Bottom Nyloc locknut + spring washer -->
+  <rect x="1026" y="408" width="22" height="4" rx="1" fill="#94a3b8"/>
+  <rect x="1028" y="413" width="18" height="11" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.1"/>
+
+  <!-- Callouts on Card 3 -->
+  <text x="1062" y="274" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1e293b">Top Heavy</text>
+  <text x="1062" y="287" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Steel Bar</text>
+
+  <text x="1056" y="330" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#0f766e">M8 Rod +</text>
+  <text x="1056" y="343" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#0f766e">rubber hose</text>
+  <text x="1056" y="356" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#0f766e">sleeve</text>
+
+  <text x="1062" y="416" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1d4ed8">Nyloc Nut</text>
+  <text x="1062" y="429" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#1e40af">+ washer</text>
+
+  <rect x="854" y="432" width="160" height="18" rx="4" fill="#fef3c7"/>
+  <text x="934" y="445" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#92400e">Tighten → squeezes lip!</text>
+
+  <!-- Bottom info card -->
+  <rect x="840" y="458" width="310" height="182" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="995.0" y="492.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="700" fill="#78350f">
+    <tspan x="995.0" dy="0">DIY with your drill &amp; wrench only:</tspan>
+    <tspan x="995.0" dy="25.0" font-weight="400" fill="#334155">• 3 mm heavy slotted angle / flat bar</tspan>
+    <tspan x="995.0" dy="23.0" font-weight="400" fill="#334155">• 2× M8 stainless rods per clamp</tspan>
+    <tspan x="995.0" dy="23.0" font-weight="400" fill="#334155">• Slip rubber hose on rod (no rub)</tspan>
+    <tspan x="995.0" dy="23.0" font-weight="400" fill="#334155">• Infinitely fits any 70–73 mm edge</tspan>
+    <tspan x="995.0" dy="25.0" fill="#b45309">→ MUST use nyloc locknuts!</tspan>
+  </text>
+
+  <line x1="1177" y1="360" x2="1205" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- ====================================================================== -->
+  <!-- CARD 4: ROAD & LTO SAFETY CHECK (CORRECT vs WRONG)                     -->
+  <!-- ====================================================================== -->
+  <rect x="1210" y="106" width="356" height="556" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="1388.0" y="144.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">4 · Road &amp; LTO Safety Check</text>
+
+  <!-- Mini Top-Down Roof Clamp Placement Map -->
+  <rect x="1234" y="164" width="308" height="122" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="1388.0" y="183.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">TOP VIEW: Place 4–6 Clamps Near Pillars</text>
+  <!-- BEMAC roof rectangle -->
+  <rect x="1276" y="196" width="224" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <!-- 2 solar panels inside -->
+  <rect x="1294" y="204" width="88" height="50" rx="3" fill="#1d4ed8" opacity="0.86"/>
+  <rect x="1394" y="204" width="88" height="50" rx="3" fill="#1d4ed8" opacity="0.86"/>
+  <text x="1338" y="226" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#ffffff">200 W PV</text>
+  <text x="1338" y="241" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="400" fill="#dbeafe">~10 kg</text>
+  <text x="1438" y="226" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#ffffff">200 W PV</text>
+  <text x="1438" y="241" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="400" fill="#dbeafe">~10 kg</text>
+  <!-- 6 green clamp markers along top & bottom edges -->
+  <circle cx="1302" cy="196" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="1388" cy="196" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="1474" cy="196" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="1302" cy="262" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="1388" cy="262" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="1474" cy="262" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1388" y="279" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#15803d">Green dots = 6 clamps (even load, zero overhang)</text>
+
+  <!-- CORRECT box -->
+  <rect x="1234" y="302" width="308" height="164" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1388.0" y="330.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#15803d">
+    <tspan x="1388.0" dy="0">✓ CORRECT (Road &amp; LTO Ready)</tspan>
+    <tspan x="1388.0" dy="25.0" font-size="11.6" fill="#14532d">• 4–6 clamps over strong corner zones</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#14532d">• Wide rubber pads on ALL steel faces</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#14532d">• M8 nyloc nuts + blue threadlocker</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#14532d">• Shake-test: trike rocks, rack stays rigid</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#14532d">• Re-check nut tightness after 1st test</tspan>
+  </text>
+
+  <!-- WRONG box -->
+  <rect x="1234" y="482" width="308" height="158" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="1388.0" y="510.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">
+    <tspan x="1388.0" dy="0">✗ WRONG (Unsafe / Cracks Roof)</tspan>
+    <tspan x="1388.0" dy="25.0" font-size="11.6" fill="#7f1d1d">• Bare steel biting into fiberglass paint</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#7f1d1d">• Crushing hollow lip (use wide pads!)</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#7f1d1d">• Plain nuts (shake loose on potholes)</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#7f1d1d">• Using only 2 clamps or clamping trim</tspan>
+    <tspan x="1388.0" dy="23.0" font-size="11.6" fill="#7f1d1d">• Drilling/welding the BEMAC canopy</tspan>
+  </text>
+</svg>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-xt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="700" fill="#ffffff"/>
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="42" height="38" rx="10" fill="#0f172a"/>
+  <text x="55" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">11</text>
+  <text x="92" y="41" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" fill="#0f172a">10×38 1000 VDC SOLAR FUSES &amp; MPT-7210A DAYLIGHT CHARGING SETUP</text>
+  <text x="92" y="65" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">Easy PH solar-shop fuse installation (2 A PZEM VB+ &amp; 5 A/6 A DC-DC IN+) + exact safe MPT-7210A PV-wake startup sequence.</text>
+
+  <!-- CARD 1: 10x38 1000VDC SOLAR FUSE HOLDERS -->
+  <rect x="34" y="106" width="354" height="556" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="211" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#1d4ed8">1 · Install 10×38 1000 VDC Fuses</text>
+  <rect x="64" y="164" width="294" height="28" rx="14" fill="#dbeafe"/>
+  <text x="211" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#1e40af">Easy PH Solar Stock · ₱130–₱200/set</text>
+
+  <!-- 2 DIN 1P Fuse Holder Drawings -->
+  <g filter="url(#sh)">
+    <!-- Holder 1: 2A PZEM VB+ -->
+    <rect x="64" y="216" width="128" height="126" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="128" y="240" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">FUSE 1 (PZEM)</text>
+    <rect x="92" y="252" width="72" height="54" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="116" y="258" width="24" height="42" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="116" y="258" width="24" height="9" rx="2" fill="url(#g-metal)"/>
+    <rect x="116" y="291" width="24" height="9" rx="2" fill="url(#g-metal)"/>
+    <text x="128" y="283" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1d4ed8">2 A</text>
+    <text x="128" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#475569">W1(+) → VB+</text>
+
+    <!-- Holder 2: 5A/6A DC-DC IN+ -->
+    <rect x="228" y="216" width="128" height="126" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="292" y="240" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">FUSE 2 (BUCK)</text>
+    <rect x="256" y="252" width="72" height="54" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="274" y="258" width="36" height="42" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="274" y="258" width="36" height="9" rx="2" fill="url(#g-metal)"/>
+    <rect x="274" y="291" width="36" height="9" rx="2" fill="url(#g-metal)"/>
+    <text x="292" y="283" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1d4ed8">5A/6A</text>
+    <text x="292" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#475569">W1(+) → IN+</text>
+  </g>
+
+  <rect x="56" y="370" width="310" height="268" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="211" y="400" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">
+    <tspan x="211" dy="0">Why 10×38 1000 VDC gPV Fuses:</tspan>
+    <tspan x="211" dy="26" font-weight="400" fill="#1e293b">• Ceramic sand-filled tube stops DC</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">  arcs cleanly at 54.6 V (rated 1000 V!).</tspan>
+    <tspan x="211" dy="24" font-weight="400" fill="#1e293b">• Pop drawer open → snap fuse in →</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">  close drawer only after wiring done.</tspan>
+    <tspan x="211" dy="24" font-weight="400" fill="#1e293b">• Wire BOTH on (+) branch right after</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">  WAGO W1 (+); never fuse (−) GND!</tspan>
+    <tspan x="211" dy="26" fill="#b91c1c">✗ Never use 250 VAC glass fuses!</tspan>
+  </text>
+
+  <line x1="393" y1="360" x2="421" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 2: PV-WAKE MPT WITH OUTPUT ISOLATOR OFF -->
+  <rect x="426" y="106" width="354" height="556" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="603" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#92400e">2 · Wake MPT (CNLONQ OFF!)</text>
+  <rect x="458" y="164" width="290" height="28" rx="14" fill="#fef3c7"/>
+  <text x="603" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#92400e">Set Voltage BEFORE Battery Connects</text>
+
+  <!-- Sequence diagram: PV ON -> MPT Screen -> CNLONQ OFF -->
+  <g filter="url(#sh)">
+    <rect x="458" y="218" width="90" height="54" rx="8" fill="#15803d"/>
+    <text x="503" y="241" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">TOMZN PV</text>
+    <text x="503" y="257" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#dcfce7">ON</text>
+
+    <rect x="568" y="212" width="110" height="66" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="578" y="222" width="90" height="32" rx="4" fill="#1e3a8a"/>
+    <text x="623" y="236" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#93c5fd">MPT-7210A</text>
+    <text x="623" y="249" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#4ade80">54.6V 2.0A</text>
+    <text x="623" y="270" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="8.5" fill="#cbd5e1">SAVE SETTINGS</text>
+
+    <rect x="698" y="218" width="66" height="54" rx="8" fill="#dc2626"/>
+    <text x="731" y="241" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">CNLONQ</text>
+    <text x="731" y="257" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fee2e2">OFF</text>
+  </g>
+  <line x1="548" y1="245" x2="564" y2="245" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <line x1="678" y1="245" x2="694" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+
+  <!-- Locked Alpha Setpoint Table -->
+  <rect x="448" y="302" width="310" height="336" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="603" y="330" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">Exact Alpha 48 V Setpoints</text>
+  <line x1="468" y1="344" x2="738" y2="344" stroke="#fde68a" stroke-width="1.4"/>
+  <text x="472" y="372" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PV Vmp Reference:</text>
+  <text x="734" y="372" text-anchor="end" font-family="monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">39.38 V</text>
+
+  <text x="472" y="406" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#334155">Max Charge Voltage:</text>
+  <text x="734" y="406" text-anchor="end" font-family="monospace" font-size="12.5" font-weight="700" fill="#15803d">54.60 V</text>
+
+  <text x="472" y="440" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#334155">Max Charge Current:</text>
+  <text x="734" y="440" text-anchor="end" font-family="monospace" font-size="12.5" font-weight="700" fill="#15803d">2.00 A</text>
+
+  <text x="472" y="474" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#334155">Pack Capacity / Mode:</text>
+  <text x="734" y="474" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#334155">10 Ah · MPPT</text>
+
+  <text x="472" y="508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#334155">Auto-Cutoff Timer:</text>
+  <text x="734" y="508" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#b45309">OFF (00:00)</text>
+
+  <line x1="468" y1="530" x2="738" y2="530" stroke="#fde68a" stroke-width="1.4"/>
+  <text x="603" y="558" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#92400e">
+    <tspan x="603" dy="0">Confirm MPT Output terminals read</tspan>
+    <tspan x="603" dy="20">≤ 54.60 V on DT830B BEFORE closing</tspan>
+    <tspan x="603" dy="20">CNLONQ onto your 48 V pack!</tspan>
+  </text>
+
+  <line x1="785" y1="360" x2="813" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 3: CHARGE & LOG ALL 4 METERS -->
+  <rect x="818" y="106" width="354" height="556" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="995" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#15803d">3 · Close CNLONQ &amp; Cross-Check</text>
+  <rect x="850" y="164" width="290" height="28" rx="14" fill="#dcfce7"/>
+  <text x="995" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#166534">Use Pack &lt; 52 V (Partially Discharged)</text>
+
+  <!-- 4 live meter comparison pills -->
+  <rect x="844" y="214" width="302" height="44" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="862" y="241" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">1. PV Input (MPT IN):</text>
+  <text x="1130" y="241" text-anchor="end" font-family="monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">~36–44 V</text>
+
+  <rect x="844" y="268" width="302" height="44" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="862" y="295" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">2. MPT Output:</text>
+  <text x="1130" y="295" text-anchor="end" font-family="monospace" font-size="11.5" font-weight="700" fill="#15803d">≤54.6 V · ≤2 A</text>
+
+  <rect x="844" y="322" width="302" height="44" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="862" y="349" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">3. PZEM-017 (Solar):</text>
+  <text x="1130" y="349" text-anchor="end" font-family="monospace" font-size="11.5" font-weight="700" fill="#15803d">Matches MPT!</text>
+
+  <rect x="844" y="376" width="302" height="44" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="862" y="403" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">4. HSTS016L (Net):</text>
+  <text x="1130" y="403" text-anchor="end" font-family="monospace" font-size="11.5" font-weight="700" fill="#15803d">+A Charging</text>
+
+  <rect x="840" y="440" width="310" height="198" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="995" y="472" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#14532d">
+    <tspan x="995" dy="0">Why Pack Must Be &lt; 52 V:</tspan>
+    <tspan x="995" dy="25" font-weight="400" fill="#1e293b">• A full 54.6 V pack draws ~0.0 A</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">  even in blazing midday sun!</tspan>
+    <tspan x="995" dy="24" font-weight="400" fill="#1e293b">• Keep MPT fan unblocked for cooling.</tspan>
+    <tspan x="995" dy="24" font-weight="400" fill="#1e293b">• Confirm SOLTRIKE app shows</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">  "Charging" status + rising Wh!</tspan>
+  </text>
+
+  <line x1="1177" y1="360" x2="1205" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 4: SAFE SHUTDOWN & STOP CRITERIA -->
+  <rect x="1210" y="106" width="356" height="556" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="1388" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#0f172a">4 · Safe Shutdown &amp; Stop Rules</text>
+
+  <rect x="1234" y="170" width="308" height="218" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1388" y="200" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#15803d">
+    <tspan x="1388" dy="0">✓ SAFE SHUTDOWN ORDER</tspan>
+    <tspan x="1388" dy="27" font-size="11.5" fill="#14532d">1. Turn CNLONQ output isolator OFF</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">2. Flip TOMZN PV breaker OFF</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">3. Flip 48 V Battery 2P breaker OFF</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">4. Export CSV from History &amp; Reports</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">5. Never pull MC4s while breaker ON!</tspan>
+  </text>
+
+  <rect x="1234" y="406" width="308" height="232" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="1388" y="436" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">
+    <tspan x="1388" dy="0">✗ STOP IMMEDIATELY IF:</tspan>
+    <tspan x="1388" dy="27" font-size="11.5" fill="#7f1d1d">• Pack voltage rises above 54.6 V</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Battery or MPT smells hot/burning</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Current jumps past 2.5 A unexpectedly</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Someone raises voltage &gt;54.6 V to</tspan>
+    <tspan x="1388" dy="20" font-size="11.5" fill="#7f1d1d">  "force" current into a full battery</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• MPT is sealed inside an airtight box</tspan>
+  </text>
+</svg>

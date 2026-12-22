@@ -17,6 +17,9 @@ export const cpeSchema = z.object({
   lte_endpoint: z.string().max(240).refine(v => v === "" || lteDestinationValid(v), "Invalid LTE destination").optional(),
   lte_endpoint_saved: z.boolean().optional(),
   lte_revision: z.string().max(100).optional(),
+  send_started_at: z.iso.datetime().nullable().optional(),
+  clock_synced: z.boolean().optional(),
+  clock_sync_source: z.enum(["ntp", "http_date", "manual_utc", "modem_cclk", "none"]).optional(),
   pzem_rx_bytes: z.number().int().min(0).max(64).optional(),
   pzem_shunt50_verified: z.boolean().optional(),
   meter_source: z.enum(["bench_supply","mppt_output","unknown"]),
@@ -66,6 +69,7 @@ export const cpeSchema = z.object({
   if(v.lte.registered && !v.lte.at_detected) c.addIssue({code:"custom",message:"LTE registration requires AT detection"});
   if(v.lte.attached && !v.lte.registered) c.addIssue({code:"custom",message:"LTE attachment requires registration"});
   if(v.lte_endpoint_saved && !v.lte_endpoint) c.addIssue({code:"custom",message:"Saved LTE destination requires its address"});
+  if(v.clock_synced === true && v.clock_sync_source === "none") c.addIssue({code:"custom",message:"Clock-synced telemetry cannot declare sync source none"});
 });
 export const telemetrySchema = z
   .object({

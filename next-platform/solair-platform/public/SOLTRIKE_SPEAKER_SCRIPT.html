@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOLTRIKE — Detailed Speaker Scripts (English &amp; Natural Tagalog · 13 Slides)</title>
+<style>
+  :root {
+    --blue: #0A4DA2;
+    --blue-dark: #073673;
+    --blue-soft: #EEF4FC;
+    --blue-line: #BDD4F4;
+    --gold: #F29100;
+    --gold-dark: #9A5B00;
+    --gold-soft: #FFF7EB;
+    --gold-line: #F8D296;
+    --ink: #132238;
+    --body: #334155;
+    --muted: #64748B;
+    --card: #F8FAFC;
+    --border: #D8E1EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #F1F5F9;
+    color: var(--ink);
+    line-height: 1.68;
+    padding-bottom: 60px;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 30;
+    background: #fff; border-bottom: 1.5px solid var(--border);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .bar-l { display: flex; align-items: center; gap: 12px; }
+  .bar img { height: 34px; }
+  .bar h1 { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .bar-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .mode-group {
+    display: inline-flex; background: #E2E8F0; padding: 3px; border-radius: 9px; gap: 3px;
+  }
+  .mode-btn {
+    padding: 7px 14px; border: 0; border-radius: 7px; background: transparent;
+    color: var(--body); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 6px rgba(10,77,162,0.25); }
+  .mode-btn.active.tl { background: var(--gold); color: var(--ink); box-shadow: 0 2px 6px rgba(242,145,0,0.25); }
+
+  .btn {
+    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; color: var(--ink); font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--card); }
+  .btn-b { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .wrap { max-width: 1120px; margin: 24px auto; padding: 0 18px; display: flex; flex-direction: column; gap: 18px; }
+  .hero {
+    background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--blue);
+    border-radius: 12px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .hero .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .hero h2 { font-size: 24px; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+  .hero p { font-size: 14.5px; color: var(--body); max-width: 740px; }
+  .pace-pill {
+    background: var(--blue-soft); border: 1.5px solid var(--blue-line); border-radius: 10px;
+    padding: 12px 18px; text-align: center;
+  }
+  .pace-pill .big { font-size: 20px; font-weight: 900; color: var(--blue); }
+  .pace-pill .sub { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+  .slide-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 22px 26px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sc-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .sc-left { display: flex; align-items: center; gap: 12px; }
+  .sc-num {
+    background: var(--blue); color: #fff; font-size: 13px; font-weight: 900;
+    padding: 4px 10px; border-radius: 7px; font-variant-numeric: tabular-nums;
+  }
+  .sc-title { font-size: 18.5px; font-weight: 900; color: var(--ink); }
+  .sc-time { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 3px 10px; border-radius: 99px; }
+
+  .cue {
+    font-size: 13.5px; color: var(--ink); background: var(--card); border-left: 4px solid var(--blue);
+    border-radius: 6px; padding: 8px 12px;
+  }
+  .cue strong { color: var(--blue); }
+
+  .script-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .script-box { border-radius: 10px; padding: 18px 20px; font-size: 15.2px; color: var(--ink); line-height: 1.72; }
+  .script-box p + p { margin-top: 10px; }
+  .script-en { background: var(--blue-soft); border: 1.5px solid var(--blue-line); }
+  .script-tl { background: var(--gold-soft); border: 1.5px solid var(--gold-line); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 2px 9px; border-radius: 99px; margin-bottom: 10px;
+  }
+  .badge-en { background: var(--blue); color: #fff; }
+  .badge-tl { background: var(--gold); color: var(--ink); }
+
+  body.mode-en .script-grid { grid-template-columns: 1fr; }
+  body.mode-en .script-tl { display: none; }
+  body.mode-tl .script-grid { grid-template-columns: 1fr; }
+  body.mode-tl .script-en { display: none; }
+  @media (max-width: 860px) { .script-grid { grid-template-columns: 1fr; } }
+
+  @media print {
+    .bar { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .slide-card, .hero { break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="mode-both">
+
+<div class="bar">
+  <div class="bar-l">
+    <img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" />
+    <h1>SOLTRIKE — Detailed Speaker Scripts (13 Slides)</h1>
+  </div>
+  <div class="bar-r">
+    <div class="mode-group" role="group" aria-label="Choose script language">
+      <button class="mode-btn" id="btnEn" onclick="setMode('en')">English Script</button>
+      <button class="mode-btn tl" id="btnTl" onclick="setMode('tl')">Natural Tagalog</button>
+      <button class="mode-btn active" id="btnBoth" onclick="setMode('both')">Side-by-Side</button>
+    </div>
+    <button class="btn btn-b" onclick="window.print()">Print / Save PDF</button>
+    <a class="btn" href="SOLTRIKE_ML_DIP_PRESENTATION.html">Back to Slides</a>
+    <a class="btn" href="SOLTRIKE_QNA_CHEATSHEET.html">Q&amp;A Guide</a>
+    <a class="btn" href="SOLAIR_OPS_HUB.html">Ops Hub</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Presenter Script · Level-Up Detail, Everyday Natural Delivery</div>
+      <h2>Full 13-Slide Speaking Script (English &amp; Everyday Conversational Tagalog)</h2>
+      <p>Explains the real <strong>how and why</strong> behind every slide in clear, natural language—no stiff textbook words, no deep Tagalog. Click above to view <strong>English only</strong>, <strong>Natural Tagalog only</strong>, or <strong>Side-by-Side</strong>.</p>
+    </div>
+    <div class="pace-pill">
+      <div class="big">~10–12 min</div>
+      <div class="sub">13 Slides · ~50 s / slide</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 01</span><div class="sc-title">Title Cover — SOLTRIKE</div></div><span class="sc-time">~40 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Main title, the 3 pillar cards below, and the Manila BEMAC 68VM tag.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Good day, Sir, and good day to our panelists. We are presenting our thesis project, <strong>SOLTRIKE</strong>: Solar Energy Harvesting with Predictive Battery Analytics and Edge-Computed Anti-Tamper IoT Monitoring for Manila Commuter E-Trikes."</p>
+        <p>"Instead of just building a basic solar charger, our goal is to make commuter e-trike operations smarter and safer using data. Today, we will walk you through our actual live platform and explain how three core parts work together: <strong>Predictive Battery Analytics</strong> to forecast remaining runtime, <strong>Real-Time Energy Monitoring</strong> to track solar input and pack draw, and an <strong>Edge Anti-Tamper Classifier</strong> running directly on our ESP32."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Good day po Sir, and good day po sa ating mga panelists. Ang ipe-present po namin ngayon ay ang aming thesis na <strong>SOLTRIKE</strong>—isang solar energy harvesting at IoT monitoring system na ginawa specifically para sa mga Manila BEMAC 68VM commuter e-trikes."</p>
+        <p>"Hindi lang po basta solar charger ang ginawa namin—ang main focus namin ngayon ay yung <strong>data at analytics side</strong> ng live platform namin. Ipapakita namin kung paano gumagana yung tatlong core features: una, yung <strong>Predictive Battery Analytics</strong> na nagpe-predict kung ilang minuto na lang ang battery; pangalawa, yung <strong>Real-Time Energy Monitoring</strong> para sa solar at battery; at pangatlo, yung <strong>Edge Anti-Tamper</strong> na direktang tumatakbo sa ESP32."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 2 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 02</span><div class="sc-title">Who Benefits &amp; What Problems SOLTRIKE Solves</div></div><span class="sc-time">~55 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> The 3 beneficiary cards first, then walk left-to-right across Problems 01, 02, and 03.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Before going into the technical design, we want to ground this in who actually benefits in Manila. Based on our fieldwork with <strong>16 Manila BEMAC 68VM drivers</strong>, <strong>Manila Central TODA operators</strong>, and the <strong>Manila Motorpool</strong>, three concrete everyday problems came up."</p>
+        <p>"First is the <strong>misleading 2-bar stock gauge</strong>. Drivers told us their dashboard still shows two bars right before the battery suddenly cuts off, leaving them stranded with passengers mid-route—that is why our predictive Time-to-Empty analytics directly helps drivers plan their shifts. Second, drivers and TODA operators currently have <strong>no visibility into how much solar energy is harvested</strong> or how fast the pack is draining, which our live charts solve. Third, parked e-trikes in public terminals face <strong>overnight battery tampering</strong>, which we address with a local siren and instant GPS alerts—all mounted with zero drilling so the Motorpool's public assets stay intact."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Bago po tayo pumunta sa technical side, gusto muna namin i-highlight kung sino talaga ang makikinabang dito sa Maynila. Base sa field interviews namin sa <strong>16 Manila BEMAC drivers</strong>, kasama ang <strong>Manila Central TODA</strong> at <strong>Manila Motorpool</strong>, tatlong totoong problema ang nakita namin."</p>
+        <p>"Una, yung <strong>nakakalitong 2-bar battery gauge</strong> ng BEMAC. Sabi ng mga drivers, madalas may dalawang bar pa sa dashboard pero bigla na lang namamatay yung e-trike sa gitna ng biyahe—kaya ginawa namin yung predictive Time-to-Empty para alam talaga nila kung ilang minuto na lang ang natitira. Pangalawa, <strong>blind sila sa charging at solar data</strong>—hindi nila alam kung gaano kalakas ang pasok ng solar o gaano kabilis maubos ang battery, kaya may live energy charts tayo. At pangatlo, yung <strong>nakawan o tampering ng battery sa terminal</strong> pag gabi—na sinasagot ng local siren at instant GPS alert, nang walang binubutas sa katawan ng e-trike para safe ang public unit ng Motorpool."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 3 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 03</span><div class="sc-title">System Architecture: Solar, Sensors &amp; Cloud Analytics</div></div><span class="sc-time">~55 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Trace left-to-right on the B&amp;W diagram: Solar PV → PZEM-017 → HSTS016L clamp → ESP32 → 4G LTE → Cloud App.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"This diagram shows how our hardware and software connect end to end. On the top power path, two 200-watt solar panels—400 watts total—feed our MPT-7210A boost MPPT controller with full DC breaker and solar fuse protection. Before the MPPT, a <strong>PZEM-017 DC power meter</strong> paired with a 50-amp shunt measures exact solar voltage, current, watts, and cumulative watt-hours over RS-485."</p>
+        <p>"On the battery line, we intentionally chose a <strong>YHDC HSTS016L-100A split-core Hall clamp sensor</strong> read by a 16-bit <strong>ADS1115 ADC</strong>. Because it clips right around the existing insulated battery cable, we read signed charging and discharging current without cutting any BEMAC wiring. All of these sensors—plus our MPU6500 IMU, KW11 lid switch, and NEO-6M GPS—feed into our <strong>ESP32</strong>, which handles offline security locally and uploads data over <strong>SIMCom A7670E 4G LTE</strong> to our Node.js cloud platform where predictive analytics runs."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Ito naman po ang buong system architecture namin—from solar panels hanggang sa web app. Sa taas, may dalawang 200-watt solar panels tayo—400 watts total—na dadaan sa DC breaker, solar fuses, at MPT-7210A boost MPPT para ma-charge ang battery. Bago pumasok sa MPPT, binabasa ng <strong>PZEM-017 DC power meter</strong> at 50-amp shunt ang eksaktong solar voltage, current, watts, at watt-hours."</p>
+        <p>"Sa battery line naman, ang ginamit namin ay <strong>YHDC HSTS016L-100A split-core Hall sensor</strong> na nakakabit sa 16-bit <strong>ADS1115 ADC</strong>. Maganda 'to kasi clamp-on lang siya sa wire ng battery—wala tayong pinuputol na factory wiring ng BEMAC, pero nababasa niya pareho ang pumapasok na charge (+) at lumalabas na konsumo (−). Lahat ng sensors na 'to—kasama ang MPU6500 vibration sensor, KW11 lid switch, at NEO-6M GPS—ay pumapasok sa <strong>ESP32</strong>. Dito na agad tumatakbo yung offline anti-tamper, tapos nag-a-upload siya over <strong>4G LTE</strong> papunta sa cloud backend namin kung saan kino-compute yung predictive battery analytics."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 4 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 04</span><div class="sc-title">How SOLTRIKE Predicts Remaining Battery Time (TTE Formula)</div></div><span class="sc-time">~70 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Walk through Steps 1 → 2 → 3 → 4 across the top, pause clearly on the Dark Navy TTE Formula box, then point to the Gold Worked Example!</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"This slide brings our entire <strong>Predictive Battery Analytics</strong> engine together so you can see exactly how we replace the misleading 2-bar gauge with real remaining operating minutes."</p>
+        <p>"In <strong>Step 1</strong>, our Hall clamp sensor measures signed net current every two seconds—positive amps when solar or grid is charging, negative amps when the motor is draining the pack. In <strong>Step 2</strong>, instead of guessing battery percentage from voltage—which stays flat under load and causes the 2-bar trap—we apply <strong>Coulomb Counting</strong>: starting from known full capacity Q-zero, we add every amp-hour coming in and subtract every amp-hour going out, just like a water flow meter."</p>
+        <p>"In <strong>Step 3</strong>, that real remaining charge feeds directly into our core <strong>Time-to-Empty formula</strong> in the center: <strong>TTE in hours equals remaining usable amp-hours divided by average net discharge current</strong>—meaning driving load minus solar harvest. To make that concrete, look at the worked example below: if a 60 Ah pack is at 60%, that is <strong>36 Ah left</strong>; if the e-trike draws 20 A while solar contributes 5 A, the net drain is <strong>15 A</strong>—so 36 divided by 15 predicts <strong>2.4 hours, or 144 minutes remaining</strong>. Finally, in <strong>Step 4</strong>, SOLTRIKE alerts drivers early at 25% and 15%, switches cleanly to 'Charging Status' when net power is positive, and never guesses if a sensor disconnects."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Dito naman sa slide na 'to, pinagsama-sama namin kung paano eksaktong gumagana ang <strong>Predictive Battery Analytics</strong> ng SOLTRIKE—para makita niyo kung paano namin pinapalitan yung stock 2-bar gauge ng totoong minutong natitira."</p>
+        <p>"Sa <strong>Step 1</strong>, bawat dalawang segundo, binabasa ng clamp sensor natin yung signed current—positive amps pag nagcha-charge sa solar o saksakan, at negative amps pag umaandar at kumokonsumo yung motor. Sa <strong>Step 2</strong>, imbes na hulaan lang ang battery percentage gamit ang boltahe—na siyang dahilan kung bakit nag-i-stuck sa 2 bars ang dashboard—gumagamit tayo ng <strong>Coulomb Counting</strong>. Parang metro lang siya ng tubig: mula sa alam nating full charge, dinadagdagan niya bawat amp-hour na pumapasok at binabawasan bawat amp-hour na lumalabas."</p>
+        <p>"Sa <strong>Step 3</strong>, dito na pumapasok yung main <strong>Time-to-Empty o TTE formula</strong> sa gitna: <strong>yung natitirang usable amp-hours, dini-divide lang sa net discharge current</strong>—ibig sabihin, lakas ng takbo minus yung binibigay ng solar. Tingnan natin yung simpleng example sa baba: kunwari 60% na lang ang 60 Ah battery, so may <strong>36 Ah</strong> pang natitira; kung 20 A ang konsumo ng motor pero nagbibigay ang solar ng 5 A, <strong>15 A</strong> lang ang net bawas—so 36 divided by 15, ang lalabas ay <strong>2.4 oras o 144 minutes</strong> pa ang kayang itakbo. Sa <strong>Step 4</strong>, nagpapadala agad ito ng warning sa 25% at critical alert sa 15%, nagpapalit sa 'Charging Status' pag nakasaksak o mas malakas ang solar, at hinding-hindi ito nanghuhula kapag naputol yung sensor."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 5 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 05</span><div class="sc-title">Live App 1/5 — Fleet Overview &amp; Safe Mode Isolation</div></div><span class="sc-time">~40 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Top Demonstration vs. Real Hardware banner and the left role-scoped workspace menu.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Now let us walk through five real screenshots from our live SOLTRIKE web platform. First is the <strong>Fleet Overview</strong> for Manila Central TODA."</p>
+        <p>"One engineering detail we want to highlight right away is the banner across the top: our platform strictly separates <strong>Demonstration mode</strong> from <strong>Real Hardware mode</strong> at both the UI and database levels. That means we can safely demonstrate fleet dashboards without ever contaminating our real thesis dataset. Everything is also role-scoped—drivers only see their assigned e-trike, Manila TODA operators manage the fleet, and engineers access diagnostics inside CPE Lab."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Ngayon, i-walkthrough po namin kayo sa limang totoong screenshots galing mismo sa live web app namin. Una itong <strong>Fleet Overview</strong> para sa Manila Central TODA."</p>
+        <p>"Isang mahalagang feature na mapapansin agad dito ay yung banner sa pinakataas: hiwalay na hiwalay po yung <strong>Demonstration mode</strong> sa <strong>Real Hardware mode</strong> hanggang sa database level. Ginawa namin 'yan para kapag nagde-demo kami tulad ngayon, siguradong hindi mahahaluan ng simulated data yung totoong thesis logs namin. Naka-role-based access din siya—iba ang view ng driver sa sarili niyang unit, iba ang sa TODA operator, at iba ang sa engineer."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 6 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 06</span><div class="sc-title">Live App 2/5 — Solar Energy Monitoring &amp; Trends</div></div><span class="sc-time">~45 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Left solar trend cards (`38.4 V`, `2.8 A`, `108.0 W`) and right Wind card showing `Not available`.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Moving to our <strong>Energy</strong> page, this is where live harvesting telemetry is visualized. On the left, you can see timestamped time-series trends for solar PV input voltage, current, and power—giving drivers and operators real proof of how much energy the roof array is contributing throughout the day."</p>
+        <p>"Notice two honesty guardrails built directly into the charts: first, if telemetry has a gap longer than 30 seconds, the chart breaks instead of drawing a fake straight line across missing data; second, on the right, wind energy explicitly shows <strong>'Not commissioned'</strong> because our build is solar-first while the wind turbine stays standalone for empirical findings only."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Dito naman sa <strong>Energy</strong> page makikita nang live yung nakokolektang solar power. Sa kaliwa, naka-plot yung real-time voltage, current, at watts ng dalawang solar panels—para kita agad ng driver at operator kung magkano talaga ang naiaambag ng solar sa maghapon."</p>
+        <p>"May dalawang honesty checks din kaming nilagay dito: una, pag naputol ang signal nang lampas 30 seconds, pinuputol ng graph yung linya imbes na gumuhit ng pekeng reading; pangalawa, kung titingnan niyo sa kanan, malinaw na walang pekeng reading sa Wind dahil solar-first na po ang primary system namin at hiwalay na standalone test lang yung wind turbine."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 7 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 07</span><div class="sc-title">Live App 3/5 — Manila GPS Tracking &amp; Route Analytics</div></div><span class="sc-time">~45 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Actual Manila streets (`España`, `Sampaloc`, `Divisoria`), unit pins (`ET-01..ET-05`), and the `1 · 5 min` stop badge.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Third is our <strong>Live Fleet Map</strong> running on OpenStreetMap, scoped strictly to Manila City—you can see Sampaloc, España, Divisoria, and Pasig River right on the live map."</p>
+        <p>"Beyond just dropping a pin, the platform computes route analytics from valid NEO-6M GPS fixes: it traces recorded trip paths without bridging across GPS dropouts, totals valid travel distance, and automatically detects stationary stops of 1, 2, 5, or 10 minutes. Just as importantly, whenever an anti-tamper alert triggers, the latest valid Manila GPS coordinate is linked directly to that incident so TODA operators can locate the e-trike immediately."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Pangatlo, ito yung <strong>Live Fleet Map</strong> namin na nakatutok mismo dito sa Maynila—kita niyo mismo sa live map yung España, Sampaloc, Divisoria, hanggang Pasig River."</p>
+        <p>"Hindi lang po basta pin ang pinapakita nito: kino-compute din ng app mula sa NEO-6M GPS yung buong dinaanang ruta, yung kabuuang distance, at awtomatiko niyang nade-detect kapag huminto ang e-trike nang 1, 2, 5, o 10 minutes—tulad nung 5-minute stop tag diyan sa ET-01. At pinaka-importante, pag may nag-tamper sa naka-park na e-trike, naka-attach agad yung eksaktong lokasyon sa mapa para alam agad ng TODA kung nasaan yung unit."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 8 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 08</span><div class="sc-title">Edge Anti-Tamper Logic &amp; Analytics Pipeline</div></div><span class="sc-time">~55 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Left flow (`DISARMED → ARMED → ALARM TRIGGERED`), right flow (`Read Sensors → Pause if invalid → Predict`), and the middle Gold card (`Dual-Sensor Trigger`).</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"This flowchart explains the two parallel loops running in SOLTRIKE. On the left is our <strong>local ESP32 Anti-Tamper state machine</strong>, built with three clean states: it always boots safely in <strong>DISARMED</strong> with the siren GPIO preloaded to 0 volts so power-up never causes a false alarm."</p>
+        <p>"Once the driver arms the unit in <strong>ARMED</strong> mode, the ESP32 uses a <strong>dual-sensor trigger</strong>: it monitors both the <strong>KW11 enclosure lid microswitch</strong> and sustained vibration from the <strong>MPU6500 6-axis IMU</strong>. Requiring sustained shaking for 0.2 seconds filters out quick vibration spikes from passing jeepneys while still catching real prying fast. If tampering occurs, it enters <strong>ALARM TRIGGERED</strong>, sounding the 5-second local siren <strong>100% offline</strong> and pushing a priority LTE alert once connected. On the right, electrical readings pass through a calibration gate—pausing TTE safely instead of guessing if a sensor is uncalibrated—before feeding our live dashboard and low-SOC alerts."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Sa flowchart na 'to, makikita natin yung dalawang magkasabay na proseso ng SOLTRIKE. Sa kaliwa, ito yung <strong>Anti-Tamper flow sa loob mismo ng ESP32</strong> na may tatlong simpleng states: laging nagsisimula sa ligtas na <strong>DISARMED</strong> kung saan naka-0 volts ang siren para hindi biglang tumunog pag nag-on o nag-restart yung device."</p>
+        <p>"Pag naka-park na at nag-<strong>ARM</strong> ang driver, gumagamit ang ESP32 ng <strong>dual-sensor trigger</strong>: binabantayan niya sabay yung <strong>KW11 switch sa takip ng box</strong> at yung <strong>MPU6500 vibration sensor</strong>. Kailangan tuloy-tuloy yung yugyog nang at least 0.2 seconds para hindi mag-false alarm sa mabilis na dumaan na jeep, pero mahuhuli pa rin agad pag may pilit na kumakalikot. Pag nag-<strong>ALARM TRIGGERED</strong>, tutunog agad yung 5-second local siren <strong>kahit walang signal o internet</strong>, tapos magpapadala ng alert sa app pag may LTE. Sa kanan naman yung energy pipeline: chine-check muna kung valid at calibrated ang sensors bago i-compute yung TTE—kasi pag hindi valid, naka-pause muna siya imbes na manghula."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 9 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 09</span><div class="sc-title">Live App 4/5 — Security Controls &amp; Incident Alerts</div></div><span class="sc-time">~40 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> `Arm via LTE`, `Disarm via LTE`, `Test siren via LTE (5s)`, and the `ARMED / secure` live cards below.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Fourth is how that edge security appears inside our live <strong>Security</strong> screen. Authorized operators can send <strong>Arm</strong>, <strong>Disarm</strong>, or <strong>5-second Siren Test</strong> commands remotely over 4G LTE, and each command expires safely after 60 seconds so stale queued commands never fire later by accident."</p>
+        <p>"Below that, operators see live security state, enclosure lid status, mount status, and full incident follow-up. To keep our engineering scope clear, SOLTRIKE focuses strictly on electronic detection, local siren deterrence, and remote GPS alerts—not mechanical wheel locking—and includes a downloadable 9-page Driver &amp; TODA User Manual right inside Help."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Pang-apat naman itong live <strong>Security</strong> screen sa web app. Dito, puwedeng mag-send ng <strong>Arm</strong>, <strong>Disarm</strong>, o <strong>5-second Siren Test</strong> commands ang operator over 4G LTE—at may 60-second expiry ang bawat command para hindi biglang mag-fire nang late kung nag-delay ang signal."</p>
+        <p>"Sa baba, kita agad kung naka-ARMED ang unit, kung sarado ba ang takip ng kahon, at yung full history ng mga alerts para ma-acknowledge ng TODA. Clear din po ang scope namin: electronic detection, 5-second local siren, at GPS alerting lang ito—hindi mechanical lock sa gulong para safe sa daan at LTO—at may built-in na 9-page Driver User Manual PDF sa loob mismo ng Help section."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 10 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 10</span><div class="sc-title">Live App 5/5 — CPE Lab &amp; ML-Ready CSV Export</div></div><span class="sc-time">~45 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Blue `REAL HARDWARE · NO SIMULATED READINGS` banner and `Connect ESP32` USB + LTE controls.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"Fifth is our <strong>CPE Engineering Lab</strong>, shown here in Real Hardware mode. This is the bridge between our physical hardware bench and our data validation pipeline."</p>
+        <p>"During testing, engineers connect the ESP32 directly over USB Web Serial or observe it remotely over 4G LTE. Inside CPE Lab, we can <strong>freeze a live TTE prediction</strong> right before starting a battery discharge test, log the actual cutoff time and what the stock BEMAC bars showed, record labeled Normal versus Tamper security runs, and export everything as clean <strong>1-click CSV files</strong>—giving us verified ground-truth datasets ready for both SOP 4 thesis analysis and lightweight ML."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Panglima, ito yung <strong>CPE Engineering Lab</strong> namin na naka-Real Hardware mode—ito talaga yung tulay ng hardware testing at data validation namin."</p>
+        <p>"Pag nagte-test kami sa bench, dito namin ikinokonekta ang ESP32 sa USB o mino-monitor over 4G LTE. Dito sa CPE Lab namin ginagawa yung mismong data collection: puwede naming <strong>i-freeze yung starting TTE forecast</strong> bago mag-discharge run tapos ilo-log yung totoong oras kung kailan bumagsak ang battery pati kung ilang bar ang nakita sa dashboard ng BEMAC. Dito rin nilo-log yung Normal vs. Tamper trials, at isang click lang ay may malinis na <strong>CSV export</strong> na puwedeng gamitin agad para sa SOP 4 tables at lightweight ML."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 11 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 11</span><div class="sc-title">How We Grade Accuracy: Confusion Matrix &amp; TTE Error</div></div><span class="sc-time">~55 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> 2×2 Confusion Matrix on left (`≥90% Acc`, `≤5% FAR`), Actual vs. Forecast bars on right (`≤10% MAPE`), and the Honesty Note at the bottom.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"So how do we prove objectively whether our analytics actually work? This slide shows our exact Chapter 3 grading metrics for both models."</p>
+        <p>"On the left, for <strong>Anti-Tamper Classification</strong>, we run 100 controlled trials—50 normal vibration events and 50 simulated tamper events—and tally them into a <strong>Confusion Matrix</strong>: True Positives are caught tampers, True Negatives are ignored bumps, False Positives are false alarms, and False Negatives are missed thefts. Our Chapter 3 targets are at least <strong>90% accuracy</strong> and at most <strong>5% false alarms</strong>, alongside Precision, Recall, and F1-score."</p>
+        <p>"On the right, for <strong>TTE Battery Forecasting</strong>, we compare each frozen prediction against actual elapsed runtime—for example, predicting 1.8 hours when actual runtime is 2.0 hours is a 12-minute miss, or 10% MAPE. We target <strong>MAPE ≤ 10%</strong> and report both <strong>MAE</strong> for average error and <strong>RMSE</strong> so any large dangerous miss cannot hide. And as noted at the bottom, these are our Chapter 3 targets—actual field counts will be filled directly from our upcoming Alpha and Beta CPE Lab runs."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Paano naman natin mapapatunayan nang may solid na numero kung accurate ba talaga yung analytics natin? Dito sa slide na 'to makikita yung exact grading metrics namin mula Chapter 3."</p>
+        <p>"Sa kaliwa, para sa <strong>Anti-Tamper</strong>, magpapatakbo kami ng 100 controlled trials—50 normal na yugyog at 50 tamper tests—tapos bibilangin sila sa <strong>Confusion Matrix</strong>: TP pag nahuli yung totoong nakaw, TN pag dedma lang sa normal bump, FP pag false alarm, at FN pag nakalusot. Ang target namin ay <strong>at least 90% accuracy</strong> at <strong>hindi lalampas sa 5% ang false alarms</strong>, kasama na rin ang Precision, Recall, at F1-score."</p>
+        <p>"Sa kanan naman, para sa <strong>TTE Battery Forecast</strong>, ikinukumpara namin yung na-freeze na hula sa totoong tinakbo ng battery—halimbawa, pag 2.0 hours ang totoong runtime at 1.8 hours ang hula natin, 12 minutes lang yung diperensya o 10% MAPE. Ang target namin ay <strong>MAPE ≤ 10%</strong>, at pareho naming pinapakita yung <strong>MAE</strong> para sa average miss at <strong>RMSE</strong> para siguradong walang malaking sablay na natatago. At tulad ng nakalagay sa baba, transparent po kami na Chapter 3 targets pa ito—ang totoong test numbers ay manggagaling mismo sa susunod naming Alpha at Beta bench runs."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 12 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 12</span><div class="sc-title">ML Task Alignment &amp; Lightweight CSV-to-ML Path</div></div><span class="sc-time">~55 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Top 3-row table first, then walk across the 5 blue steps (`01 Collect CSV → 05 Deploy`).</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"To connect this clearly to Machine Learning without overclaiming: SOLTRIKE already addresses two standard ML problem types—<strong>Binary Classification</strong> for tamper detection and <strong>Time-Series Forecasting</strong> for remaining battery runtime."</p>
+        <p>"Today, our live platform intentionally runs a <strong>rule-based edge classifier</strong> and a <strong>physics-based Coulomb + TTE model</strong>. Why? Because a physics baseline works safely and transparently from day one even before you have historical driving logs. Once our Alpha and Beta field runs export clean CSV datasets from CPE Lab, we follow the five-step upgrade path below: <strong>collect the CSVs</strong>, <strong>extract rolling drain, solar gain, and motion features</strong>, <strong>train a lightweight Linear Regression or Random Forest model</strong>, <strong>evaluate its MAE, RMSE, and F1 against our baseline</strong>, and <strong>deploy it only if it reliably beats physics</strong>—while always keeping the physics formula as a safe fallback."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"Pagdating naman sa <strong>Machine Learning</strong>, gusto po naming maging super clear at tapat: dalawang classic ML tasks na yung ginagawa ng SOLTRIKE—<strong>Binary Classification</strong> para sa anti-tamper, at <strong>Time-Series Forecasting</strong> para sa Time-to-Empty ng battery."</p>
+        <p>"Sa ngayon, sadya naming ginawang <strong>calibrated edge rules</strong> at <strong>physics-based Coulomb + TTE model</strong> yung live system namin. Bakit? Kasi gumagana na siya agad nang ligtas at transparent mula Day 1 kahit wala pa tayong lumang training data. Tapos, pag nakapag-export na tayo ng mga totoong CSV logs mula sa Alpha at Beta testing, dito na papasok yung 5-step lightweight ML upgrade sa baba: <strong>kokolektahin ang CSV</strong>, <strong>kukunin yung features tulad ng rolling drain at solar gain</strong>, <strong>ite-train sa Linear Regression o Random Forest</strong>, <strong>ikukumpara yung MAE, RMSE, at F1 sa physics baseline</strong>, at <strong>gagamitin lang kung talagang mas accurate siya</strong>—habang laging nakahanda yung physics formula bilang safety backup."</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SLIDE 13 -->
+  <article class="slide-card">
+    <div class="sc-head"><div class="sc-left"><span class="sc-num">SLIDE 13</span><div class="sc-title">Current Verified Progress &amp; Next Milestones</div></div><span class="sc-time">~45 sec</span></div>
+    <div class="cue"><strong>Point at:</strong> Green column (`Verified Today`), then Blue column (`Next Field Milestones`), then close warmly for Q&amp;A.</div>
+    <div class="script-grid">
+      <div class="script-box script-en">
+        <span class="badge badge-en">English Script</span>
+        <p>"To wrap everything up, here is an honest snapshot of where SOLTRIKE stands today. On the left in green is everything built and verified on the software and design side: our live web platform passing <strong>251 automated tests</strong>, our predictive Coulomb and TTE analytics engine, compiled ESP32 firmware with safe 0-volt boot and dual-sensor anti-tamper, and our Manila-scoped documentation including a 9-page User Manual and revised thesis diagrams."</p>
+        <p>"On the right in blue are our immediate physical milestones: first, off-vehicle <strong>Alpha bench commissioning</strong> on our 48-volt pack to calibrate the YHDC Hall clamp sensor and complete DC protection; second, collecting our full <strong>SOP 4 CSV datasets</strong>; third, supervised <strong>Manila BEMAC Beta testing</strong> with licensed Electrical Engineer review, signed Motorpool waivers, zero-drill J-clamps, and LTO consultation; and finally, benchmarking lightweight ML against our physics baseline. Thank you very much—we are now open for your questions and feedback."</p>
+      </div>
+      <div class="script-box script-tl">
+        <span class="badge badge-tl">Natural Tagalog (Conversational)</span>
+        <p>"So to wrap up, ito po yung tapat na status ng SOLTRIKE ngayon. Sa kaliwa sa green, ito lahat ng built at verified na sa software at design side: yung live web platform namin na pasado sa <strong>251 automated tests</strong>, yung predictive TTE engine, yung compiled ESP32 firmware na may safe 0-volt boot at dual-sensor anti-tamper, at yung Manila documentation namin kasama yung 9-page Driver User Manual at mga thesis diagrams."</p>
+        <p>"Sa kanan naman sa blue yung susunod naming physical steps: una, yung off-vehicle <strong>Alpha bench testing</strong> sa 48-volt pack para ma-calibrate yung YHDC clamp sensor at DC protection; pangalawa, pagkolekta ng kumpletong <strong>SOP 4 CSV data</strong>; pangatlo, yung <strong>Manila BEMAC Beta testing</strong> kasama ang licensed EE review, Motorpool waiver, zero-drill J-clamps, at LTO consultation; at pang-apat, pag-compare ng lightweight ML laban sa physics baseline namin. Maraming salamat po—open na po kami sa mga tanong at feedback niyo."</p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+  function setMode(m) {
+    document.body.className = 'mode-' + m;
+    document.getElementById('btnEn').classList.toggle('active', m === 'en');
+    document.getElementById('btnTl').classList.toggle('active', m === 'tl');
+    document.getElementById('btnBoth').classList.toggle('active', m === 'both');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOLTRIKE — Bilingual Defense Cheat Sheet (Tagalog + English)</title>
+<style>
+  :root {
+    --blue: #0A4DA2;
+    --blue-soft: #EEF4FC;
+    --blue-line: #BDD4F4;
+    --gold: #F29100;
+    --gold-dark: #9A5B00;
+    --gold-soft: #FFF7EB;
+    --gold-line: #F8D296;
+    --green: #15803D;
+    --green-soft: #F0FDF4;
+    --green-line: #B6F0C8;
+    --ink: #132238;
+    --body: #334155;
+    --muted: #64748B;
+    --card: #F8FAFC;
+    --border: #D8E1EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #F1F5F9;
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: 56px;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .bar-l { display: flex; align-items: center; gap: 12px; }
+  .bar img { height: 34px; }
+  .bar h1 { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .bar-r { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; color: var(--ink); font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--card); }
+  .btn-b { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .wrap { max-width: 1080px; margin: 24px auto; padding: 0 18px; display: flex; flex-direction: column; gap: 22px; }
+  .hero {
+    background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--blue);
+    border-radius: 12px; padding: 26px 30px;
+  }
+  .hero .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .hero h2 { font-size: 25px; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+  .pitch {
+    background: var(--blue-soft); border-left: 4px solid var(--blue); border-radius: 8px;
+    padding: 14px 18px; font-size: 14.8px; color: var(--ink); margin-top: 10px;
+  }
+
+  section.sec {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 26px 30px;
+  }
+  section.sec h3 {
+    font-size: 19px; font-weight: 800; color: var(--blue);
+    padding-bottom: 10px; border-bottom: 1.5px solid var(--border); margin-bottom: 18px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--blue); color: #fff; text-align: left; padding: 11px 13px; font-size: 13px; }
+  td { padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--body); }
+  tr:nth-child(even) td { background: var(--card); }
+  td:first-child { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  td:nth-child(2) { font-weight: 700; color: var(--blue); }
+
+  .concept-stack { display: flex; flex-direction: column; gap: 18px; }
+  .concept {
+    border-radius: 12px; padding: 20px 24px; border: 1.6px solid var(--border); background: #fff;
+  }
+  .concept-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .concept h4 { font-size: 18.5px; font-weight: 900; color: var(--ink); }
+  .formula {
+    background: var(--blue-soft); border: 1px solid var(--blue-line); border-radius: 6px;
+    padding: 4px 10px; font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12.5px; font-weight: 700; color: var(--blue);
+  }
+
+  .bilingual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 780px) { .bilingual { grid-template-columns: 1fr; } }
+  .lang-box { border-radius: 10px; padding: 15px 18px; font-size: 14.2px; color: var(--body); }
+  .lang-tl { background: var(--gold-soft); border: 1.5px solid var(--gold-line); }
+  .lang-en { background: var(--blue-soft); border: 1.5px solid var(--blue-line); }
+  .lang-badge {
+    display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .badge-tl { background: var(--gold); color: #132238; }
+  .badge-en { background: var(--blue); color: #fff; }
+  .lang-box p { margin-bottom: 8px; }
+  .lang-box p:last-child { margin-bottom: 0; }
+  .scen {
+    background: #fff; border-left: 3px solid var(--gold); border-radius: 6px;
+    padding: 8px 11px; margin-top: 8px; font-size: 13.6px; color: var(--ink);
+  }
+
+  .qa-list { display: flex; flex-direction: column; gap: 12px; }
+  .qa {
+    border: 1px solid var(--border); border-left: 4px solid var(--blue);
+    border-radius: 8px; padding: 15px 18px; background: #fff;
+  }
+  .qa .q { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .qa .a { font-size: 14.2px; color: var(--body); }
+  .qa .tl { font-size: 13px; color: var(--gold-dark); margin-top: 6px; font-weight: 700; }
+
+  @media print {
+    .bar { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    section.sec, .hero, .concept, .qa { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-l">
+    <img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" />
+    <h1>SOLTRIKE — Bilingual Defense Cheat Sheet (Tagalog + English)</h1>
+  </div>
+  <div class="bar-r">
+    <button class="btn btn-b" onclick="window.print()">Print / Save PDF</button>
+    <a class="btn" href="SOLTRIKE_ML_DIP_PRESENTATION.html">Back to Slides</a>
+    <a class="btn" href="SOLAIR_OPS_HUB.html">Ops Hub</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">Bilingual Defense Study Sheet · Natural Tagalog + Plain English</div>
+    <h2>Where Data Comes From, Analytics Concepts &amp; Panel Q&amp;A</h2>
+    <div class="pitch">
+      <strong>30-Second Elevator Pitch (What We Are Presenting):</strong> "We built SOLTRIKE for Manila BEMAC e-trike drivers, TODA operators, and the Motorpool. Because the stock 2-bar battery gauge leaves drivers stranded, our live platform uses solar and battery current sensors to predict real remaining operating minutes, classifies tampering locally on the ESP32, and exports clean CSV datasets so we can grade accuracy (MAE, RMSE, Confusion Matrix) and add lightweight Machine Learning refinement once Alpha and Beta field runs are collected."
+    </div>
+  </div>
+
+  <section class="sec">
+    <h3>1. Where Do the Numbers for Every Formula Come From?</h3>
+    <table>
+      <thead>
+        <tr><th style="width:20%;">Formula / Metric</th><th>Where the Inputs Actually Come From</th><th style="width:20%;">Who Calculates It</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Coulomb Counting (SOC %)</td><td><strong>Starting Charge (Q₀):</strong> Known full capacity entered once after full charge.<br/><strong>Live Current (+A / −A):</strong> Read automatically every 2 s by <strong>YHDC HSTS016L-100A → ADS1115 → ESP32</strong>.</td><td>SOLTRIKE Backend (auto, live)</td></tr>
+        <tr><td>Time-to-Empty (TTE)</td><td><strong>Remaining Usable Ah:</strong> Comes straight from Coulomb Counting above.<br/><strong>Current Drain (A):</strong> Live negative current (−A) right now from <strong>HSTS016L-100A</strong>.</td><td>SOLTRIKE Backend (auto, live)</td></tr>
+        <tr><td>MAE &amp; RMSE (Minutes)</td><td>Collected during <strong>SOP 4.4 discharge tests</strong>: click <em>Freeze Forecast</em> (Predicted min) → run battery to reserve (Actual min) → compare across trials.</td><td>CPE Lab / Exported CSV</td></tr>
+        <tr><td>Confusion Matrix</td><td>Collected during <strong>SOP 4.3 security tests</strong>: arm ESP32 → run ~20 Normal bumps (TN/FP) + ~20 Tamper attempts (TP/FN) → count 4 boxes.</td><td>CPE Lab / Exported CSV</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h3>2. Analytics &amp; Terms Guide — Labeled Natural Tagalog + Plain English</h3>
+    <div class="concept-stack">
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>A. Coulomb Counting (Battery State of Charge)</h4>
+          <span class="formula">Q(t) = Q₀ + ∫ I(t) dt</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Simpleng <strong>pagbibilang ng totoong kuryente na pumapasok at lumalabas sa battery</strong>—hindi lang hula sa boltahe. Nagsisimula sa alam nating laman (<code>Q₀</code>), dinadagdagan pag nagcha-charge (<code>+</code>), at binabawasan pag umaandar (<code>−</code>). <em>Physics formula</em> ito na may safety rules para hindi manghula pag may sira ang sensor.</p>
+            <div class="scen"><strong>Scenario:</strong> Parang <em>wallet na may ₱1,000</em>. Ang 2-bar gauge ay parang pagtingin lang sa kapal ng wallet; ang Coulomb Counting ay listahan ng bawat piso (+₱100 solar, −₱300 biyahe = siguradong ₱800 ang tira).</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p><strong>Coulomb Counting</strong> is a <strong>physics-based integration formula</strong> implemented as a live server algorithm. Starting from a known full capacity (<code>Q₀</code>), it adds Amp-hours during charging (<code>+I</code>) and subtracts Amp-hours during driving (<code>−I</code>).</p>
+            <p>Unlike voltage-only bars that freeze at 2 bars right before cutoff, it works like a <strong>flow meter on a water tank</strong>—with built-in guardrails that refuse to guess from voltage alone or across disconnects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>B. Time-to-Empty (TTE) Forecast</h4>
+          <span class="formula">TTE (min) = (Usable Ah ÷ Drain A) × 60</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Ito ang <strong>tantiya kung ilang minuto na lang ang itatagal ng battery</strong> bago umabot sa safety reserve. Dini-divide lang ang natitirang charge sa lakas ng konsumo ngayon. Kapag nagcha-charge, nagpapalit ito sa <strong>"Charging Status"</strong> imbes na pekeng countdown.</p>
+            <div class="scen"><strong>Scenario:</strong> Kung may 10 Ah pang natitira at 5 A ang konsumo ngayon, <code>10 ÷ 5 = 2 oras</code> (<strong>120 minuto</strong>). Bago mag-test, fini-freeze ang hula para maikumpara sa totoong oras.</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p><strong>Time-to-Empty (TTE)</strong> is a <strong>live predictive formula</strong> dividing remaining usable charge above reserve by the active discharge rate—telling drivers exact remaining operating minutes.</p>
+            <p>While charging, SOLTRIKE displays <strong>Charging Status</strong> instead of a misleading countdown; during SOP 4.4 trials, we <strong>freeze</strong> the starting TTE forecast and grade it against actual elapsed minutes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>C. MAE &amp; RMSE (Grading Error in Minutes)</h4>
+          <span class="formula">MAE = avg(|Pred − Act|) · RMSE = √avg((Pred − Act)²)</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Pareho itong <strong>pang-grade kung gaano kalayo ang hula nating minuto kumpara sa totoo</strong>. Ang <strong>MAE</strong> ay karaniwang (average) sablay; ang <strong>RMSE</strong> ay mas binibigatan ang malalaking sablay (ini-square muna) para hindi matago ang biglang palya.</p>
+            <div class="scen"><strong>Scenario:</strong> Sa 3 tests na sablay ng 2, 3, at 10 min: <strong>MAE = 5.0 min</strong> (average), pero <strong>RMSE = 6.1 min</strong> (mas mataas dahil nahuli ang 10-min sablay).</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p><strong>MAE</strong> and <strong>RMSE</strong> are standard <strong>statistical evaluation formulas</strong> (used in engineering and ML) that measure our TTE prediction error in <strong>minutes</strong>.</p>
+            <p>MAE shows the typical average miss, while RMSE penalizes large misses harder so a dangerous outlier cannot hide—e.g., misses of 2, 3, and 10 minutes yield <strong>MAE = 5.0 min</strong> and <strong>RMSE = 6.1 min</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>D. 3-State Anti-Tamper &amp; Why 200 ms (0.2 s) — Not 1–2 s?</h4>
+          <span class="formula">DISARMED (0 V) → ARMED → TRIGGERED (5 s Siren)</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Tatlong estado lang sa ESP32: <strong>DISARMED</strong> (ligtas, 0 V patay ang siren), <strong>ARMED</strong> (nagbabantay sa takip at vibration), at <strong>TRIGGERED</strong> (5 s siren kahit offline + LTE alert). <strong>Bakit 0.2 s (200 ms) at hindi 1–2 s?</strong> Ang dumaang jeep o sagi ay 0.01–0.08 s lang (kaya naiiwasan ang false alarm), pero ang totoong magnanakaw ay pumupwersa nang mabilis na 0.3–0.8 s (hila-tigil-hila)—pag ginawang 1–2 s, makakalusot ang nakaw!</p>
+            <div class="scen"><strong>Scenario:</strong> Dumaang jeep (0.05 s) → tahimik lang. Pilit na niyugyog o binuksan ang kahon (≥0.2 s) → <strong>ALARM TRIGGERED agad!</strong></div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p>The ESP32 runs a deterministic <strong>3-state offline flow</strong>: <code>DISARMED</code> (0 V safe boot), <code>ARMED</code> (polling MPU6500 &amp; KW11 lid switch), and <code>TRIGGERED</code> (5 s local siren + LTE GPS alert).</p>
+            <p><strong>Why 200 ms (0.2 s) instead of 1–2 s?</strong> Passing traffic creates brief 10–80 ms spikes that 200 ms rejects, whereas thieves pry covers in short 300–800 ms bursts—waiting 1–2 continuous seconds would cause missed detections (False Negatives).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>E. Confusion Matrix (TP, TN, FP, FN, Precision, Recall, F1)</h4>
+          <span class="formula">TP = Caught · TN = Quiet · FP = False Alarm · FN = Missed</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Simpleng <strong>4-na-kahon na scorecard</strong> ng anti-tamper: <strong>TP</strong> (nahuling nakaw), <strong>TN</strong> (dedma sa normal bump), <strong>FP</strong> (false alarm), <strong>FN</strong> (nakalusot na nakaw). Dito kinukuha ang <strong>Precision</strong> (mapagkakatiwalaan ba pag tumunog?), <strong>Recall</strong> (% ng totoong nakaw na nahuli), at <strong>F1-Score</strong> (balanse ng dalawa).</p>
+            <div class="scen"><strong>Scenario:</strong> Gagawa ng ~20 normal bumps at ~20 tamper attempts sa CPE Lab at bibilangin bawat kahon.</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p>A <strong>Confusion Matrix</strong> grades held-out Normal vs. Tamper bench trials across four counts: <strong>TP</strong> (tamper caught), <strong>TN</strong> (normal bump ignored), <strong>FP</strong> (false alarm), and <strong>FN</strong> (missed tamper).</p>
+            <p>These yield <strong>Accuracy</strong>, <strong>Precision</strong> (alert trustworthiness), <strong>Recall</strong> (% of real tampers caught), and <strong>F1-Score</strong> (balanced Precision &amp; Recall).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>F. Honest Connection to Machine Learning (ML)</h4>
+          <span class="formula">Physics Baseline (Live) → Lightweight ML on Exported CSVs (Next)</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Sa ngayon, <strong>physics formulas at ESP32 rules</strong> ang live para ligtas at hindi nanghuhula mula Day 1. Built-in na sa CPE Lab ang 1-click <strong>CSV exporter</strong>. Pag nakaipon na ng Alpha at Beta CSVs, puwedeng mag-train ng <strong>lightweight ML regression</strong> (Linear / Random Forest) para mas lumiit pa ang TTE error sa rush hour ng Maynila, habang backup pa rin ang physics formula!</p>
+            <div class="scen"><strong>Scenario:</strong> Natututo ang ML sa exported CSVs ng totoong Manila traffic at bigat ng pasahero nang walang bagong hardware.</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p>SOLTRIKE intentionally runs a <strong>physics-based baseline</strong> (Coulomb SOC + TTE) and deterministic <strong>edge classification</strong> today so it works reliably with zero training data, paired with a built-in <strong>1-click CSV data pipeline</strong>.</p>
+            <p>Once Alpha/Beta CSVs are collected, <strong>lightweight supervised regression</strong> (Linear or Random Forest) can learn residual Manila load/traffic effects to reduce TTE MAE/RMSE further while keeping physics as the safe fallback.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="concept-head">
+          <h4>G. DIP Parallel, Why Sensors Beat Camera AI (3.98 vs 2.45), SVM &amp; Targets</h4>
+          <span class="formula">Design B: 3.98 &gt; Camera AI: 2.45 · Acc ≥ 90% · FAR ≤ 5% · MAPE ≤ 10%</span>
+        </div>
+        <div class="bilingual">
+          <div class="lang-box lang-tl">
+            <span class="lang-badge badge-tl">Natural Tagalog · Para Madaling Ma-gets</span>
+            <p>Kahit walang camera, <strong>parehong 4 na hakbang ng DIP</strong> ang gamit natin (Acquire → Preprocess → Features → Decision) pero sa 1D sensor data imbes na 2D pixels. Sa Chapter 3 Decision Matrix, <strong>nanalo ang sensor processing (3.98 / 5.00)</strong> laban sa Camera AI (2.45) dahil mas matipid sa kuryente, budget, at walang privacy issue!</p>
+            <div class="scen"><strong>Importante:</strong> Ang <strong>SVM</strong> sa thesis natin ay <em>Signal Vector Magnitude</em> (lakas ng 3-axis vibration)—<strong>HINDI Support Vector Machine</strong>! Targets: Acc ≥ 90%, False Alarm ≤ 5%, MAPE ≤ 10%.</div>
+          </div>
+          <div class="lang-box lang-en">
+            <span class="lang-badge badge-en">Plain English · Ready for Panel</span>
+            <p>SOLTRIKE uses the exact same <strong>4-stage DIP pipeline</strong> applied to 1D electrical and motion signals instead of 2D camera pixels. Our Chapter 3 Multi-Criteria Decision Matrix proved <strong>Design B (ESP32 sensor processing: 3.98/5)</strong> beat Camera AI (<strong>2.45/5</strong>) on power, cost, and privacy.</p>
+            <p><strong>Note:</strong> <code>SVM</code> stands for <strong>Signal Vector Magnitude</strong> (not Support Vector Machine). Chapter 3 targets: <strong>Accuracy ≥ 90%</strong>, <strong>False Alarms ≤ 5%</strong>, and <strong>MAPE ≤ 10%</strong> alongside MAE &amp; RMSE.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>3. Exact Sensor &amp; Hardware Naming Table (English + Tagalog)</h3>
+    <table>
+      <thead>
+        <tr><th style="width:15%;">Short Name</th><th style="width:28%;">Exact Engineering Name</th><th style="width:28%;">Simple Tagalog Paliwanag</th><th>Plain English Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PZEM-017</td><td>DC Power / Energy Meter (RS-485 Modbus)</td><td>Metro ng V, A, W, at Wh galing sa 2 solar panels.</td><td>Measures solar DC V, A, W, and cumulative Wh.</td></tr>
+        <tr><td>50 A Shunt</td><td>50 A / 75 mV External Current Shunt (FL-2)</td><td>Bakal na katuwang ng PZEM-017 hanggang 50 A.</td><td>Precision shunt letting PZEM-017 sense up to 50 A.</td></tr>
+        <tr><td>HSTS016L-100A</td><td>YHDC Split-Core Hall-Effect Current Sensor</td><td>Clamp-on sensor (walang putol ng wire) para sa `+A`/`−A`.</td><td>Non-invasive clamp reading signed battery current.</td></tr>
+        <tr><td>ADS1115</td><td>16-Bit I²C Analog-to-Digital Converter</td><td>Nagpapalinaw sa analog signal ng Hall sensor.</td><td>High-resolution 16-bit ADC for accurate sensing.</td></tr>
+        <tr><td>MPU6500</td><td>6-Axis IMU (Accelerometer + Gyroscope)</td><td>Vibration at tilt sensor para sa anti-tamper.</td><td>Detects jolts, prying &amp; sustained tampering motion.</td></tr>
+        <tr><td>KW11</td><td>Mechanical Enclosure Lid Microswitch</td><td>Switch sa takip ng kahon—alarm pag binuksan.</td><td>Detects unauthorized enclosure lid opening.</td></tr>
+        <tr><td>NEO-6M</td><td>GPS Satellite Receiver Module (UART)</td><td>Lokasyon sa mapa ng Maynila, ruta, at stops.</td><td>Provides Manila GPS coordinates &amp; route history.</td></tr>
+        <tr><td>SIMCom A7670E</td><td>4G LTE Cat-1 Cellular Modem</td><td>Cellular data para sa live upload at remote commands.</td><td>Uploads telemetry &amp; receives ARM/DISARM/Siren.</td></tr>
+        <tr><td>ESP32-WROOM</td><td>Dual-Core 32-Bit Edge Microcontroller</td><td>Utak sa loob ng box—gumagana kahit walang internet.</td><td>Polls sensors, runs offline anti-tamper &amp; LTE.</td></tr>
+        <tr><td>MPT-7210A</td><td>Boost MPPT Solar Charge Controller</td><td>Nagpapataas ng solar voltage para sa 48 V / 60 V pack.</td><td>Boosts 400 Wp solar input to charge traction pack.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h3>4. Top 12 Panel Questions &amp; Ready Answers (English + Tagalog Reminder)</h3>
+    <div class="qa-list">
+      <div class="qa"><div class="q">1. Who are your exact beneficiaries and why do they need this?</div><div class="a">"Our primary beneficiaries are Manila commuter e-trike drivers (16 interviewed BEMAC 68VM drivers), Manila Central TODA operators, and the Manila City Motorpool and riders. Drivers deal with a misleading 2-bar gauge that drops suddenly—SOLTRIKE replaces guesswork with real operating minutes and early low-battery alerts."</div><div class="tl">Tagalog tip: Drivers (iwas stranded), TODA (fleet &amp; theft alerts), Motorpool/Pasahero (walang butas sa unit).</div></div>
+      <div class="qa"><div class="q">2. Where do the numbers for Coulomb counting, TTE, MAE/RMSE, and Confusion Matrix come from?</div><div class="a">"Coulomb counting and TTE run live using signed current read every 2 seconds from our YHDC HSTS016L-100A clamp sensor and known full pack capacity. MAE/RMSE and the Confusion Matrix come directly from physical SOP 4.3 and 4.4 test trials logged inside CPE Lab and exported to CSV."</div><div class="tl">Tagalog tip: Live current galing clamp sensor para sa SOC/TTE; actual Alpha/Beta tests sa CPE Lab para sa MAE/RMSE at Confusion Matrix.</div></div>
+      <div class="qa"><div class="q">3. Why 200 ms (0.2 s) for anti-tamper instead of 1 or 2 seconds?</div><div class="a">"Passing traffic or accidental bumps create brief 10–80 ms spikes that 200 ms reliably ignores, while real thieves pry or yank covers in short 300–800 ms bursts—waiting 1–2 continuous seconds would risk missing real tampering. It is also a tunable threshold validated in our Confusion Matrix tests."</div></div>
+      <div class="qa"><div class="q">4. Are Coulomb counting and TTE machine learning, or just formulas?</div><div class="a">"Today they are physics-based predictive algorithms with strict data-quality guardrails so the platform works reliably from day one with zero training data. Once Alpha and Beta CSV runs are collected, lightweight ML regression (Linear or Random Forest) refines TTE predictions further on those exported features to lower MAE/RMSE."</div></div>
+      <div class="qa"><div class="q">5. What specific sensor measures solar power, and what measures battery current?</div><div class="a">"Solar input is measured by a PZEM-017 DC power/energy meter with a 50 A / 75 mV FL-2 shunt over RS-485 Modbus. Signed battery current is measured non-invasively by a YHDC HSTS016L-100A split-core Hall-effect sensor read through a 16-bit ADS1115 ADC."</div></div>
+      <div class="qa"><div class="q">6. Why use a split-core Hall sensor instead of cutting into the BEMAC battery cable?</div><div class="a">"Cutting a government-owned BEMAC's traction cable creates safety and property-damage risks. The hinged YHDC HSTS016L-100A clips directly around the insulated cable with electrical isolation—reading signed current with zero wire cutting."</div></div>
+      <div class="qa"><div class="q">7. Why does the Energy screen show Wind as 'Not commissioned'?</div><div class="a">"Based on viability analysis and DP1 feedback, SOLTRIKE is solar-first (400 Wp dual panels) while the 3-phase VAWT is evaluated standalone for empirical findings only. Showing 'Not commissioned' keeps the live UI honest."</div></div>
+      <div class="qa"><div class="q">8. Why didn't you add a second backup battery with automatic switching?</div><div class="a">"Our whole-thesis budget ceiling is ₱50,000 PHP with ~₱40,000 spent by DP1, leaving under ₱10,000. A second traction pack and heavy DC transfer switch are quantitatively documented as non-feasible due to cost, weight, voltage mismatch, and OEM control-board risks documented in prior TSU BEMAC research."</div></div>
+      <div class="qa"><div class="q">9. Does your anti-tamper system mechanically lock the wheels or steering?</div><div class="a">"No—our security scope is explicitly bounded to electronic tamper detection, a 5-second local siren deterrent, and instant remote GPS alerting. Mechanical locking is excluded to protect road safety and LTO compliance."</div></div>
+      <div class="qa"><div class="q">10. What if there is no cellular internet signal during a tamper attempt?</div><div class="a">"Edge detection runs locally on the ESP32, so the 0.2-second IMU check, tamper latch, and 5-second local siren work 100% offline. Events are buffered and sent once the SIMCom A7670E reconnects."</div></div>
+      <div class="qa"><div class="q">11. Why does the app have 'Demonstration' mode versus 'Real Hardware' mode?</div><div class="a">"It is a strict data-integrity barrier so presentation demos never contaminate live study records. All SOP 4 thesis measurements and CSV exports run strictly in Real Hardware mode."</div></div>
+      <div class="qa"><div class="q">12. What is verified today versus what still needs physical testing?</div><div class="a">"Software (251 passing automated tests), predictive analytics code, compiled ESP32 firmware, 9-page Driver User Manual, and compact B&amp;W thesis diagrams are verified today. Off-vehicle Alpha bench commissioning (48 V pack, YHDC calibration, SOP 4.1–4.5 CSV runs) and Manila BEMAC Beta testing + LTO consultation are our next physical milestones."</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

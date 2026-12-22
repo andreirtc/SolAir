@@ -25,9 +25,9 @@ export const guides: Record<string, string[]> = {
     "Repeat at several safe inputs and record gain, error, reference instrument and wiring.",
   ],
   "ACS758 zero-current calibration": [
-    "Verify sensor supply and a conditioned output below the ADS1115 supply rails. Do not connect unconditioned 5 V output.",
-    "With zero current, measure offset and enter coefficients in ignored solair_config.h only after verification.",
-    "Compare several independently measured currents. Record sensor location and evidence; do not equate it with pack current.",
+    "Retired ACS758 stays unpowered. Wire the replacement YHDC HSTS016L-100A (+5 V, GND, Vout -> OU1 upstream of the 2x10 kΩ divider + 104 cap -> ADS1115 A1) so A1 stays <= 2.50 V.",
+    "With zero current, record resting A1 voltage (~1.25 V) and enter verified offset/sensitivity in ignored solair_config.h only after measured checks pass.",
+    "Calibrate with DT830B 10 A jack + safe low-current 12 V load using multi-turn Ampere-turns (N x I); use 5 turns in Alpha (31.25 mV/A) and 1 non-invasive clip turn on BEMAC in Beta (6.25 mV/A).",
   ],
   "GPS reception and fix": [
     "Enable GPS after validating supply and UART logic levels. Receive on GPIO32.",

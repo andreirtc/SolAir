@@ -1,3 +1,23 @@
+## 8 December 2026 — replacement current sensor selected: YHDC HSTS016L-100A (Alpha + Beta unified, zero perfboard redesign)
+
+To replace the retired ACS758 breakout (retired 24 November 2026) with ONE non-invasive, zero-primary-soldering sensor that works across both **Alpha (48 V / 10 Ah, 12 AWG, ≤20 A)** and **BEMAC 68VM Beta (55.2 V / 80 Ah, 5 kW motor ~90–150 A peaks, thick 325 A traction cable)**, the team selected **`YHDC HSTS016L-100A`** (open-loop split-core bidirectional DC/AC Hall transducer, `Φ 16 mm` hinged window, `+5 V ±5%` supply `<15 mA`, `2.500 V ± 0.625 V` rated output, linear overload up to `±150 A`).
+
+- **Drop-in compatibility with existing reviewed CPE carrier (ZERO GPIO/PCB changes):**
+  - `Red (+5 V)` → existing `5 V` sensor supply pad (`HCW` regulated 5 V rail, `470 µF` bulk cap).
+  - `Black (0 V)` → existing `common logic GND` pad.
+  - `Yellow (Vout)` → existing `OU1` pad (upstream of the existing `2 × 10 kΩ` divider + `104` midpoint cap feeding `ADS1115 A1`, `GAIN_ONE ±4.096 V`). Even under an extreme `+200 A` overload (`Vout ≤ 5.0 V`), `ADS1115 A1` stays strictly `≤ 2.50 V` (zero over-voltage risk to `3.3 V` ADS1115 VDD).
+  - `White (Vref = 2.500 V)` → insulated/heat-shrunk (available as DMM test point).
+- **Dual-phase turn scaling (zero heavy-wire soldering or BEMAC lug unbolting):**
+  - **Alpha (12 AWG):** Loop insulated 12 AWG battery negative **5 turns** through the 16 mm window → effective sensitivity `5 × 6.25 mV/A = 31.25 mV/A` (`15.625 mV/A` at `A1` after 2:1 divider → `~8 mA/LSB` on ADS1115 across `±20 A`).
+  - **Beta (BEMAC 68VM):** Open hinged split-core clasp and snap **1 turn** non-invasively around the intact BEMAC main traction cable → `6.25 mV/A` (`3.125 mV/A` at `A1` → `~40 mA/LSB` across `±150 A`).
+- **Mandatory acceptance gate unchanged:** Keep `ACS_CALIBRATED = false` and canonical `battery_current_a = null` until physical `HSTS016L-100A` installation passes stable zero-offset verification (`~2.50 V` at `OU1` / `~1.25 V` at `A1`) and independent known-current reference calibration (DT830B `10A` jack + multi-turn Ampere-turns check) alongside PZEM-017. This entry records component selection and interface design only; physical calibration and acceptance remain pending.
+
+## 24 November 2026 — current-sensor replacement decision
+
+The user retired the existing ACS758 breakout after reporting a spark and questioning its operation. The team may use a suitable ACS758 assembly or a different current sensor. This supersedes the October requirement to retain ACS758 specifically. The selected assembly must accept the intended conductors and terminations and suit the required measurement range and CPE interface. Review the as-built electrical power and CPE signal wiring against the revised design before the battery-powered alpha.
+
+Current measurement still requires an independent stability, zero and known-current reference check alongside the existing PZEM measurement. Keep the replacement channel invalid until measured acceptance. This entry records a design decision. Part selection, wiring changes and physical validation are pending.
+
 ## 25 October — short assembler USB check
 
 Use the existing2.0.19firmware with `public/SOLAIR_ASSEMBLY_MONITOR.html`: close other serial clients, open the file in desktop Chrome/Edge, connect ESP32 at115200. The file displays labelled module rows and one physical check beside each; optional Save USB report returns a bounded observation record. No login/internet/replacement firmware required. This is a reader for the same contract, not another website or assembly-release approval. Refer to current validation entry for software fixture evidence and unresolved physical gates. Do not replace ACS calibration or LTE server-receipt acceptance with displayed status. No long solderer manual is required by this addition.
@@ -214,7 +234,7 @@ Next one physicaltest: keepLTEstreaming andUSBmonitor-onlyrunning; obtain a fres
 
 **20 October review:** [consolidated final acceptance and release register](CPE_FINAL_ACCEPTANCE_2026-10-20.md) reconciles the latest visual guide/session, remaining electrical evidence, ACS/PZEM measurements, actual SOLAIR transport and mechanical preparation. Preserve the architecture below; use that register before declaring the CPE or its schematic final.
 
-**Latest19October user override:** ACS758 must be used successfully for validated current measurement in the finalCPE, alongsidePZEM. The proposedDP1exception below permitting diagnostic-only/uncalibratedACS is historical and explicitly withdrawn by the user. Do not release a “finalCPE” on that exception. Measured ACS input stability, zero and known-current/reference validation are still required; keep current invalid until passed. Deferring its troubleshooting to progress other tests is scheduling only. No new hardware result or firmware/calibration change is implied by this scope correction.
+**Historical 19 October user override (superseded by the 24 November decision above):** ACS758 must be used successfully for validated current measurement in the finalCPE, alongsidePZEM. The proposedDP1exception below permitting diagnostic-only/uncalibratedACS is historical and explicitly withdrawn by the user. Do not release a “finalCPE” on that exception. Measured ACS input stability, zero and known-current/reference validation are still required; keep current invalid until passed. Deferring its troubleshooting to progress other tests is scheduling only. No new hardware result or firmware/calibration change is implied by this scope correction.
 
 18 October 2026 · This is the CPE for the whole SOLAIR system. The breadboard, perfboard and eventual PCB are successive physical implementations of the same firmware, device identity, telemetry contract and premium application. DP1 does not create a reduced CPE or a second website.
 

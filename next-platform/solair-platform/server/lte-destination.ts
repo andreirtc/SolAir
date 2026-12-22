@@ -23,6 +23,9 @@ function destinationReader(
       return { url, reachable: true, temporary, checked_at: new Date().toISOString() };
     })();
     cached = { expires: Date.now() + 10000, result };
+    // Never cache a transient reachability failure for 10 s — immediate retries
+    // after bringing up a tunnel or permanent cloud backend must re-probe live.
+    void result.catch(() => { if (cached?.result === result) cached = undefined; });
     return result;
   };
 }

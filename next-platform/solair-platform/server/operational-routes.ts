@@ -141,10 +141,16 @@ export function operationalRoutes(app:Express,db:Store,auth:RequestHandler,ident
     const exported=new Date().toISOString();
     const rows=records.map(r=>{
       const t=JSON.parse(r.payload),eventTime=t.event_id?(t.event_timestamp===undefined?t.device_timestamp:t.event_timestamp):null;
-      return {vehicle_id:v.id,telemetry_id:r.id,device_id:r.device_id,source:r.mode,mode:r.mode,boot_id:r.boot_id,sequence:r.sequence,exported_at:exported,
-        received_at:r.received_at,measured_at:r.measured_at,device_capture_at:t.device_timestamp,device_event_at:eventTime,time_quality:t.device_timestamp?'device_utc':'receipt_only',event_time_quality:eventTime?'device_utc':'unknown',
-        capture_to_receipt_ms:elapsed(t.device_timestamp,Date.parse(r.received_at)),event_to_receipt_ms:elapsed(eventTime,Date.parse(r.received_at)),
-        historical:r.historical||!!r.archived_reason?1:0,event_id:t.event_id,alarm_id:t.alarm_id,causes:JSON.stringify(t.alarm_causes),alarm_reported:t.alarm_active,siren_feedback:t.cpe?.alarm.feedback??null,
+      const isHistorical=r.historical||!!r.archived_reason;
+      const sendStartedAt=t.cpe?.send_started_at??null;
+      const clockSynced=t.cpe?.clock_synced===true;
+      const rawSendMs=!isHistorical&&clockSynced&&sendStartedAt?Date.parse(r.received_at)-Date.parse(sendStartedAt):null;
+      const sendToReceiptMs=rawSendMs!==null&&Number.isFinite(rawSendMs)&&rawSendMs>=0&&rawSendMs<=600000?rawSendMs:null;
+      return {vehicle_id:v.id,telemetry_id:r.id,device_id:r.device_id,source:r.mode,mode:r.mode,transport:t.transport??null,boot_id:r.boot_id,sequence:r.sequence,exported_at:exported,
+        received_at:r.received_at,measured_at:r.measured_at,device_capture_at:t.device_timestamp,device_event_at:eventTime,send_started_at:sendStartedAt,clock_synced:clockSynced?1:0,clock_sync_source:t.cpe?.clock_sync_source??null,
+        time_quality:t.device_timestamp?'device_utc':'receipt_only',event_time_quality:eventTime?'device_utc':'unknown',
+        capture_to_receipt_ms:elapsed(t.device_timestamp,Date.parse(r.received_at)),event_to_receipt_ms:elapsed(eventTime,Date.parse(r.received_at)),send_to_receipt_ms:sendToReceiptMs,
+        historical:isHistorical?1:0,event_id:t.event_id,alarm_id:t.alarm_id,causes:JSON.stringify(t.alarm_causes),alarm_reported:t.alarm_active,siren_feedback:t.cpe?.alarm.feedback??null,
         gps_fix:t.gps_fix,gps_fix_age_at_capture_ms:t.gps_fix_age_ms,latitude:t.latitude,longitude:t.longitude,sensor_health:JSON.stringify(t.sensor_health),sensor_age_at_capture_ms:JSON.stringify(t.sensor_age_ms),
         battery_voltage_v:t.battery_voltage_v,battery_current_a:t.battery_current_a,calibration_status:t.calibration_status,solar_voltage_v:t.solar_voltage_v,solar_current_a:t.solar_current_a,
         meter_source:t.cpe?.meter_source,load_mode:t.cpe?.load_mode,queue_dropped:t.cpe?.queue_dropped,payload:r.payload};

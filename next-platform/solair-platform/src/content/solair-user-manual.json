@@ -1,9 +1,9 @@
 {
-  "title": "SOLAIR user manual",
-  "subtitle": "A practical guide for drivers and TODA users",
-  "version": "1.0",
-  "updated": "25 October 2026",
-  "introduction": "Use SOLAIR to review your assigned e-trike, recorded location, energy readings, alerts and assistance requests. This guide follows the current app menus. Available controls depend on your account role and assignments.",
+  "title": "SOLTRIKE user manual",
+  "subtitle": "A practical guide for Manila commuter e-trike drivers and TODA users",
+  "version": "1.1",
+  "updated": "9 December 2026",
+  "introduction": "Use SOLTRIKE (formerly SOLAIR) to review your assigned e-trike, recorded location, solar energy readings, battery charging status, alerts and assistance requests. This guide follows the current app menus. Available controls depend on your account role and assignments.",
   "sections": [
     {
       "id": "getting-started",
@@ -11,7 +11,7 @@
       "summary": "Create your account, sign in and confirm the workspace you are using.",
       "steps": [
         {
-          "title": "Open SOLAIR",
+          "title": "Open SOLTRIKE",
           "text": "On a phone, select Get started on the welcome screen. On a laptop, use the sign-in page. You can keep using the app in a supported browser."
         },
         {
@@ -75,7 +75,7 @@
         },
         {
           "title": "Battery information",
-          "text": "Voltage is not a remaining-battery percentage or driving range. Battery current is signed: positive indicates charging and negative indicates discharging when correctly calibrated."
+          "text": "Voltage alone is not a remaining-battery percentage or driving range. Once calibrated, battery current is signed (positive while charging, negative while discharging) and drives charging status, remaining time-to-empty (TTE), and critical low-battery alerts."
         }
       ]
     },
@@ -86,7 +86,7 @@
       "steps": [
         {
           "title": "Open Location",
-          "text": "Use the Location bottom tab or hamburger item. A vehicle marker needs valid reported GPS coordinates. Manila, Malabon or Metro Manila can appear as a reference when there is no valid fix."
+          "text": "Use the Location bottom tab or hamburger item. A vehicle marker needs valid reported GPS coordinates. Manila or Metro Manila can appear as a reference when there is no valid fix."
         },
         {
           "title": "Review the selected vehicle",
@@ -131,7 +131,7 @@
         },
         {
           "title": "Read wind measurements",
-          "text": "Wind cards show output voltage (V), output current (A), power (W) and energy yield (Wh). A Not commissioned label remains until commissioning has been established."
+          "text": "Solar harvesting is the primary installed energy source. Wind cards reflect standalone empirical micro-wind testing and retain a Not commissioned label whenever no active wind harvester is installed."
         },
         {
           "title": "Use the line graphs",
@@ -223,7 +223,7 @@
       "notes": [
         {
           "title": "Assistance delivery",
-          "text": "SOLAIR requests go through the configured TODA workflow. The app does not confirm that outside emergency services have been contacted."
+          "text": "SOLTRIKE requests go through the configured Manila TODA workflow. The app does not confirm that outside emergency services have been contacted."
         },
         {
           "title": "Keyboard use",

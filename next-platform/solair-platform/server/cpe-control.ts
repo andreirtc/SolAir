@@ -6,14 +6,24 @@ export class CpeControlError extends Error {constructor(public status:number,mes
 export class CpeControls {
  constructor(private db:Store){}
  async status(device:string){
-  const [row]=await this.db.query("SELECT payload,received_at FROM telemetry WHERE device_id=? AND mode='hardware' AND id NOT IN (SELECT telemetry_id FROM archived_frames) ORDER BY received_at DESC LIMIT 1",[device]);
-  const t:Telemetry|null=row?JSON.parse(row.payload):null;
-  const capable=t?.cpe?.remote_control?.enabled===true&&t.transport==='lte';
-  const age=row?Date.now()-Date.parse(row.received_at):Infinity;
-  const fresh=age>=0&&age<30000&&t?.cpe?.historical===false;
+  // Inspect recent non-archived hardware rows so simultaneous USB forwarding on
+  // the same boot never hides an active LTE link, while a rebooted boot still
+  // blocks stale commands until the new boot reports over LTE.
+  const rows=await this.db.query("SELECT payload,received_at FROM telemetry WHERE device_id=? AND mode='hardware' AND id NOT IN (SELECT telemetry_id FROM archived_frames) ORDER BY received_at DESC LIMIT 25",[device]);
+  let latestBoot:string|null=null;
+  let lteRow:any=null,lteTelemetry:Telemetry|null=null;
+  for(const row of rows){
+   let parsed:Telemetry;try{parsed=JSON.parse(row.payload);}catch{continue;}
+   if(!latestBoot)latestBoot=parsed.boot_id;
+   if(parsed.boot_id!==latestBoot)break;
+   if(parsed.transport==='lte'){lteRow=row;lteTelemetry=parsed;break;}
+  }
+  const capable=lteTelemetry?.cpe?.remote_control?.enabled===true&&lteTelemetry.transport==='lte';
+  const age=lteRow?Date.now()-Date.parse(lteRow.received_at):Infinity;
+  const fresh=age>=0&&age<30000&&lteTelemetry?.cpe?.historical===false;
   await this.db.run("UPDATE cpe_commands SET status='expired',completed_at=? WHERE device_id=? AND status='pending' AND expires_at<=?",[new Date().toISOString(),device,new Date().toISOString()]);
   const [command]=await this.db.query('SELECT id,command,status,created_at,expires_at,completed_at FROM cpe_commands WHERE device_id=? ORDER BY created_at DESC LIMIT 1',[device]);
-  return {capable,fresh,boot_id:t?.boot_id??null,command:command??null};
+  return {capable,fresh,boot_id:lteTelemetry?.boot_id??null,command:command??null};
  }
  async enqueue(device:string,actor:string,action:RemoteAction,id:string=randomUUID()){
   return this.db.transaction(async tx=>{

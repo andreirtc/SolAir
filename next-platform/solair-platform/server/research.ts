@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { Store } from './db';
 import type { User } from './auth';
 import { telemetrySchema,sourcePower } from '../packages/telemetry-contract';
-import { batteryReferenceSchema,estimateBattery,researchRecordSchema,researchMetrics,type BatterySample,type StudyRecord } from '../packages/research';
+import { batteryReferenceSchema,estimateBattery,researchRecordSchema,researchMetrics,summarizeObservedLatency,type BatterySample,type ObservedLatencySample,type StudyRecord } from '../packages/research';
 
 type Context={auth:RequestHandler;write:RequestHandler;vehicle:(u:User,id:string)=>Promise<any>;notify:(org:string)=>void;audit:(u:User,action:string,target:string)=>Promise<unknown>};
 const user=(r:Request)=>(r as Request&{user:User}).user;
@@ -18,17 +18,18 @@ function sample(row:any):BatterySample {
     current_valid:qualified&&t.battery_current_a!==null&&(!t.cpe||t.cpe.measurements?.battery_current_validated===true),
     voltage_valid:qualified&&t.battery_voltage_v!==null&&(!t.cpe||t.cpe.measurements?.battery_voltage_validated===true),historical:t.cpe?.historical===true};
 }
+export async function computeBatteryEstimate(db:Store,deviceId:string,selectedMode:string){
+  const [row]=await db.query('SELECT * FROM battery_references WHERE device_id=? AND mode=? ORDER BY created_at DESC,id DESC LIMIT 1',[deviceId,selectedMode]);
+  const ref=row?batteryReferenceSchema.parse(JSON.parse(row.profile_json)):null;
+  if(!ref)return {...estimateBattery(null,[]),reference_id:null,source_type:selectedMode};
+  const rows=await db.query('SELECT * FROM telemetry WHERE device_id=? AND mode=? AND id NOT IN (SELECT telemetry_id FROM archived_frames) AND measured_at>=? ORDER BY measured_at ASC,sequence ASC LIMIT 20001',
+    [deviceId,selectedMode,new Date(Date.parse(ref.reference_at)-10000).toISOString()]);
+  if(rows.length>20000)return {...estimateBattery(null,[]),reason:'Reference history exceeds the bounded sample window; establish a new reference',reference_id:row.id,source_type:selectedMode};
+  return {...estimateBattery(ref,rows.map(sample)),reference_id:row.id,source_type:selectedMode};
+}
 export function registerResearch(app:Express,db:Store,c:Context){
   const resolve=async(req:Request)=>c.vehicle(user(req),String(req.params.id));
-  const battery=async(v:any,selectedMode:string)=>{
-    const [row]=await db.query('SELECT * FROM battery_references WHERE device_id=? AND mode=? ORDER BY created_at DESC,id DESC LIMIT 1',[v.device_id,selectedMode]);
-    const ref=row?batteryReferenceSchema.parse(JSON.parse(row.profile_json)):null;
-    if(!ref)return {...estimateBattery(null,[]),reference_id:null,source_type:selectedMode};
-    const rows=await db.query('SELECT * FROM telemetry WHERE device_id=? AND mode=? AND id NOT IN (SELECT telemetry_id FROM archived_frames) AND measured_at>=? ORDER BY measured_at ASC,sequence ASC LIMIT 20001',
-      [v.device_id,selectedMode,new Date(Date.parse(ref.reference_at)-10000).toISOString()]);
-    if(rows.length>20000)return {...estimateBattery(null,[]),reason:'Reference history exceeds the bounded sample window; establish a new reference',reference_id:row.id,source_type:selectedMode};
-    return {...estimateBattery(ref,rows.map(sample)),reference_id:row.id,source_type:selectedMode};
-  };
+  const battery=async(v:any,selectedMode:string)=>computeBatteryEstimate(db,v.device_id,selectedMode);
   const records=async(v:any,m:string):Promise<StudyRecord[]> => (await db.query('SELECT * FROM research_records WHERE device_id=? AND mode=? ORDER BY created_at ASC,id ASC LIMIT 5001',[v.device_id,m]))
     .map(r=>({...r,payload:JSON.parse(r.payload)}));
   const put=async(v:any,req:Request,kind:string,payload:unknown,evidence:string,predictionId?:string)=>{
@@ -57,7 +58,18 @@ export function registerResearch(app:Express,db:Store,c:Context){
     const v=await resolve(req);if(!v)return res.status(403).json({error:'Vehicle access denied'});
     const all=await records(v,mode(req));if(all.length>5000)return res.status(409).json({error:'Study record limit reached; export before starting another study'});
     const measured=await db.query('SELECT * FROM telemetry WHERE device_id=? AND mode=? AND id NOT IN (SELECT telemetry_id FROM archived_frames) ORDER BY measured_at DESC LIMIT 5001',[v.device_id,mode(req)]);
-    const rows=measured.slice(0,5000).reverse(),energy:Record<string,any>={};
+    const rows=measured.slice(0,5000).reverse(),energy:Record<string,any>={},observedLatencyRows:ObservedLatencySample[]=[];
+    for(const r of rows){
+      try{
+        const t=telemetrySchema.parse(JSON.parse(r.payload));
+        observedLatencyRows.push({
+          id:r.id,boot_id:t.boot_id,sequence:t.sequence,transport:t.transport,
+          historical:t.cpe?.historical===true,event_type:t.event_type??null,
+          send_started_at:t.cpe?.send_started_at??null,clock_synced:t.cpe?.clock_synced===true,
+          clock_sync_source:t.cpe?.clock_sync_source??null,received_at:r.received_at,
+        });
+      }catch{/* Invalid stored payloads cannot contribute latency evidence. */}
+    }
     for(const channel of ['solar','wind','battery'] as const){let wh=0,seconds=0,excluded=0,previous:{time:number;power:number;boot:string}|null=null;
       for(const r of rows){const s=sample(r);let p:number|null=null;
         if(channel==='battery')p=s.current_valid&&s.voltage_valid?s.current_a!*s.voltage_v!:null;
@@ -70,7 +82,7 @@ export function registerResearch(app:Express,db:Store,c:Context){
       const window=rows.length>1?(Date.parse(rows.at(-1).measured_at)-Date.parse(rows[0].measured_at))/1000:0;
       energy[channel]={wh:seconds?wh:null,covered_seconds:seconds,excluded_gap_seconds:excluded,excluded_total_seconds:Math.max(0,window-seconds)};
     }
-    res.json({source_type:mode(req),generated_at:now(),battery:await battery(v,mode(req)),metrics:researchMetrics(all),records:all,
+    res.json({source_type:mode(req),generated_at:now(),battery:await battery(v,mode(req)),metrics:researchMetrics(all),observed_wireless_latency:summarizeObservedLatency(observedLatencyRows),records:all,
       recorded_energy:{channels:energy,sample_count:rows.length,truncated:measured.length>5000,boundary:'Latest accepted sample window; solar uses validated MPPT output when commissioned. Battery is signed net terminal energy.',warning:'Wind missing is not zero; coverage differs by channel. No automatic on-vehicle net-benefit or IP65 certification.'},
       implementation:{fsm_states:['DISARMED','ARMED','TRIGGERED'],wireless_remote_security_commands:false,physical_acceptance:false}});
   });

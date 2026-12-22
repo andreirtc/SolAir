@@ -5,6 +5,43 @@
 
 inline bool lteUtcUsable(int64_t epoch){return epoch>=1704067200LL&&epoch<3155760000LL;}
 
+enum class CpeClockSyncSource : uint8_t { None=0, ModemCclk=1, ManualUtc=2, HttpDate=3, Ntp=4 };
+inline const char* cpeClockSyncName(CpeClockSyncSource s){
+ switch(s){
+  case CpeClockSyncSource::ModemCclk:return "modem_cclk";
+  case CpeClockSyncSource::ManualUtc:return "manual_utc";
+  case CpeClockSyncSource::HttpDate:return "http_date";
+  case CpeClockSyncSource::Ntp:return "ntp";
+  default:return "none";
+ }
+}
+inline bool cpeClockSyncedForLatency(CpeClockSyncSource s,int64_t epoch){
+ return s!=CpeClockSyncSource::None&&lteUtcUsable(epoch);
+}
+inline std::string lteFormatUtcMillis(int64_t epoch,uint32_t usec){
+ if(!lteUtcUsable(epoch)||usec>=1000000u)return "";
+ int64_t days=epoch/86400;
+ const int64_t secOfDay=epoch%86400;
+ unsigned year=1970;
+ while(true){
+  const int64_t yd=365+(year%4==0&&(year%100!=0||year%400==0));
+  if(days<yd)break;
+  days-=yd;year++;
+ }
+ const bool leap=year%4==0&&(year%100!=0||year%400==0);
+ const unsigned months[]={31,28,31,30,31,30,31,31,30,31,30,31};
+ unsigned month=1;
+ while(month<=12){
+  const int64_t md=months[month-1]+(month==2&&leap?1:0);
+  if(days<md)break;
+  days-=md;month++;
+ }
+ char out[32];
+ std::snprintf(out,sizeof(out),"%04u-%02u-%02uT%02u:%02u:%02u.%03uZ",
+  year,month,unsigned(days+1),unsigned(secOfDay/3600),unsigned((secOfDay%3600)/60),unsigned(secOfDay%60),unsigned(usec/1000u));
+ return out;
+}
+
 inline bool lteQueryExpired(bool pending,uint32_t now,uint32_t sent){return pending&&uint32_t(now-sent)>=5000;}
 inline bool lteHasReplyLine(const std::string& text,const std::string& expected){
  size_t start=0;

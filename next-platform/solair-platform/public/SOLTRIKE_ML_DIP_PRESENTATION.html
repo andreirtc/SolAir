@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOLTRIKE — Predictive Battery Analytics &amp; Edge IoT Defense Deck (13 Slides)</title>
+<style>
+  :root {
+    --blue: #0A4DA2;
+    --blue-soft: #EEF4FC;
+    --blue-line: #BDD4F4;
+    --gold: #F29100;
+    --gold-dark: #9A5B00;
+    --gold-soft: #FFF7EB;
+    --gold-line: #F8D296;
+    --green: #15803D;
+    --green-soft: #F0FDF4;
+    --green-line: #B6F0C8;
+    --red: #B91C1C;
+    --red-soft: #FEF2F2;
+    --red-line: #FECACA;
+    --ink: #132238;
+    --body: #334155;
+    --muted: #64748B;
+    --card: #F8FAFC;
+    --border: #D8E1EB;
+    --bg: #0F172A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 20px; background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #F8FAFC; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-logo { height: 28px; width: auto; background: #fff; border-radius: 6px; padding: 2px 6px; }
+  .topbar-title { font-size: 14px; font-weight: 700; }
+  .topbar-sub { font-size: 12px; color: #94A3B8; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: rgba(255,255,255,0.16); }
+  .btn-primary { background: var(--blue); border-color: #2563EB; }
+  .btn-gold { background: var(--gold); border-color: #D97706; color: #132238; }
+  .counter { font-size: 13px; font-weight: 700; color: #E2E8F0; padding: 0 6px; font-variant-numeric: tabular-nums; }
+
+  .stage { max-width: 1320px; margin: 22px auto 40px; padding: 0 18px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .slide { display: none; position: relative; width: 1280px; max-width: 100%; aspect-ratio: 16 / 9; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); flex-direction: column; }
+  .slide.active { display: flex; }
+
+  .top-stripe { display: flex; height: 10px; width: 100%; flex-shrink: 0; }
+  .top-stripe .b { width: 75%; background: var(--blue); }
+  .top-stripe .g { width: 25%; background: var(--gold); }
+  .s-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 46px 11px; border-bottom: 1.5px solid var(--border); flex-shrink: 0; }
+  .s-kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+  .s-title { font-size: 29px; font-weight: 900; color: var(--ink); line-height: 1.12; }
+  .s-logo { height: 54px; width: auto; object-fit: contain; flex-shrink: 0; }
+  .s-body { flex: 1; padding: 18px 46px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; overflow: hidden; }
+  .s-footer { display: flex; align-items: center; justify-content: space-between; padding: 9px 46px 11px; border-top: 1.5px solid var(--border); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+  .s-num { font-weight: 800; color: var(--blue); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+  .cover-wrap { flex: 1; display: flex; }
+  .cover-bar-b { width: 38px; background: var(--blue); flex-shrink: 0; }
+  .cover-bar-g { width: 12px; background: var(--gold); flex-shrink: 0; }
+  .cover-main { flex: 1; padding: 34px 54px 28px; display: flex; flex-direction: column; justify-content: space-between; border-top: 10px solid var(--blue); }
+  .cover-top { display: flex; justify-content: space-between; align-items: center; }
+  .cover-logo { height: 90px; width: auto; object-fit: contain; }
+  .cover-dept { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; color: var(--blue); }
+  .cover-h1 { font-size: 62px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); line-height: 1.02; }
+  .cover-fulltitle { font-size: 25px; font-weight: 800; color: var(--blue); line-height: 1.3; margin-top: 10px; max-width: 1080px; }
+  .cover-sub { font-size: 18px; color: var(--body); margin-top: 12px; line-height: 1.4; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .pillar { padding: 18px 20px; border-radius: 10px; border: 1.8px solid var(--border); }
+  .pillar h4 { font-size: 18px; font-weight: 800; margin-bottom: 5px; }
+  .pillar p { font-size: 15px; color: var(--body); }
+  .cover-foot { border-top: 1.5px solid var(--border); padding-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 15.5px; }
+  .cover-authors { font-weight: 700; color: var(--ink); }
+  .cover-tag { font-weight: 800; color: var(--gold); }
+
+  .c-blue { background: var(--blue-soft); border: 1.8px solid var(--blue-line); }
+  .c-gold { background: var(--gold-soft); border: 1.8px solid var(--gold-line); }
+  .c-green { background: var(--green-soft); border: 1.8px solid var(--green-line); }
+  .c-red { background: var(--red-soft); border: 1.8px solid var(--red-line); }
+  .c-gray { background: var(--card); border: 1.8px solid var(--border); }
+  .t-blue { color: var(--blue); }
+  .t-gold { color: var(--gold-dark); }
+  .t-green { color: var(--green); }
+  .t-red { color: var(--red); }
+  .t-ink { color: var(--ink); }
+
+  /* Slide 2 */
+  .ben-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 0.9; }
+  .ben-card { border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; }
+  .ben-card h3 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .ben-card .sub { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+  .ben-card p { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .gap-banner { background: var(--blue); color: #fff; border-radius: 9px; padding: 10px 20px; font-size: 15px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+  .gap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1.1; }
+  .gap-card { border-radius: 10px; background: var(--card); border: 1.8px solid var(--border); border-left-width: 8px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .gap-card.b-blue { border-left-color: var(--blue); }
+  .gap-card.b-gold { border-left-color: var(--gold); }
+  .gap-card.b-green { border-left-color: var(--green); }
+  .gap-head { display: flex; align-items: baseline; gap: 10px; }
+  .gap-num { font-size: 24px; font-weight: 900; }
+  .gap-card h4 { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .gap-card p { font-size: 16px; color: var(--body); line-height: 1.4; text-align: justify; }
+  .gap-fix { font-size: 16.5px; font-weight: 800; padding-top: 6px; border-top: 1px solid var(--border); }
+
+  /* Slide 4: BIGGER 4 Steps + Emphasized TTE Formula */
+  .step4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1.2; }
+  .step4-card { border-radius: 12px; padding: 20px 20px; display: flex; flex-direction: column; justify-content: center; gap: 9px; }
+  .step4-card .tag { font-size: 14px; font-weight: 900; letter-spacing: 0.08em; }
+  .step4-card h3 { font-size: 23px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  .step4-card p { font-size: 16.5px; color: var(--body); line-height: 1.38; }
+  .tte-hero {
+    background: var(--ink); color: #fff; border-radius: 12px; padding: 17px 26px;
+    text-align: center; display: flex; flex-direction: column; gap: 5px;
+  }
+  .tte-hero .k { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: var(--gold); }
+  .tte-hero .eq { font-size: 22.5px; font-weight: 900; color: #fff; letter-spacing: 0.01em; }
+  .tte-hero .sub { font-size: 14px; color: #CBD5E1; }
+  .worked-bar { border-radius: 10px; padding: 12px 20px; font-size: 16.5px; color: var(--body); text-align: center; }
+  .guardrail-bar { background: var(--blue); color: #fff; border-radius: 10px; padding: 11px 20px; font-size: 15px; font-weight: 800; text-align: center; }
+
+  /* Split layouts */
+  .split-diag { display: grid; grid-template-columns: 1fr 365px; gap: 22px; height: 100%; align-items: stretch; }
+  .split-shot { display: grid; grid-template-columns: 365px 1fr; gap: 22px; height: 100%; align-items: stretch; }
+  .media-frame { height: 100%; max-height: 525px; background: #fff; border: 1.8px solid var(--border); border-radius: 10px; padding: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .media-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .side-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; height: 100%; }
+  .side-card { flex: 1; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .side-card h4 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+  .side-card p { font-size: 16px; color: var(--body); line-height: 1.4; }
+  .shot-notes { height: 100%; border-radius: 10px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .shot-notes h3 { font-size: 21px; font-weight: 900; }
+  .shot-pt h4 { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .shot-pt p { font-size: 16px; color: var(--body); line-height: 1.42; }
+
+  /* Slide 11: Visual Confusion Matrix + Forecast Bars */
+  .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; }
+  .panel-box { border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .panel-box h3 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .panel-sub { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .cm-grid { display: grid; grid-template-columns: 88px 1fr 1fr; gap: 10px; align-items: center; margin: 10px 0; }
+  .cm-head { text-align: center; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .cm-rowlbl { text-align: right; font-size: 13.5px; font-weight: 800; color: var(--ink); padding-right: 6px; line-height: 1.25; }
+  .cm-cell { border-radius: 8px; padding: 16px 10px; text-align: center; }
+  .cm-cell .big { font-size: 24px; font-weight: 900; line-height: 1.1; }
+  .cm-cell .lbl { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 3px; }
+  .target-box { border-radius: 8px; padding: 13px 16px; text-align: center; }
+  .target-box .t-main { font-size: 17.5px; font-weight: 900; margin-bottom: 3px; }
+  .target-box .t-sub { font-size: 14px; color: var(--body); }
+  .fc-block { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; }
+  .fc-lbl { font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+  .fc-bar { height: 34px; border-radius: 8px; }
+  .honest-bar { background: var(--ink); color: #fff; border-radius: 8px; padding: 11px 18px; font-size: 14.5px; font-weight: 800; text-align: center; }
+
+  /* Slide 12: Clean ML Alignment (Full Canvas, Zero Dead Gap!) */
+  table.ml-tbl { width: 100%; border-collapse: collapse; font-size: 17.5px; border: 1.8px solid var(--border); }
+  table.ml-tbl th { background: var(--blue); color: #fff; text-align: left; padding: 13px 16px; font-size: 16.5px; font-weight: 800; }
+  table.ml-tbl td { padding: 14px 16px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); color: var(--body); }
+  table.ml-tbl tr:nth-child(even) td { background: var(--card); }
+  table.ml-tbl td:first-child { font-weight: 800; color: var(--ink); }
+  table.ml-tbl td:last-child { font-weight: 800; color: var(--blue); }
+  .ml-banner { border-radius: 9px; padding: 10px 18px; font-size: 15px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ml-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; flex: 1; }
+  .ml-card { border-radius: 10px; padding: 20px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .ml-card .n { font-size: 24px; font-weight: 900; color: var(--blue); margin-bottom: 6px; }
+  .ml-card h5 { font-size: 20px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+  .ml-card p { font-size: 16px; color: var(--body); line-height: 1.38; }
+
+  /* Slide 13: Ultra-Clean Card-Stack Summary */
+  .sum-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; flex: 1; }
+  .sum-col { border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 11px; }
+  .sum-col h3 { font-size: 21px; font-weight: 900; margin-bottom: 2px; }
+  .m-item { background: #fff; border-radius: 9px; padding: 12px 16px; border: 1.4px solid var(--border); }
+  .m-item.g { border-color: var(--green-line); }
+  .m-item.b { border-color: var(--blue-line); }
+  .m-item .mt { font-size: 17px; font-weight: 800; margin-bottom: 2px; }
+  .m-item .ms { font-size: 14.5px; color: var(--body); }
+  .qa-banner { background: var(--blue); color: #fff; border-radius: 10px; padding: 17px 24px; text-align: center; font-size: 24px; font-weight: 900; }
+
+  .notes-panel { width: 1280px; max-width: 100%; background: #1E293B; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 16px 22px; color: #E2E8F0; display: none; }
+  .notes-panel.open { display: block; }
+  .notes-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .notes-text { font-size: 15px; line-height: 1.6; color: #F1F5F9; }
+
+  @page { size: 13.333in 7.5in; margin: 0; }
+  @media print {
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .topbar, .notes-panel { display: none !important; }
+    .stage { max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+    .slide { display: flex !important; width: 13.333in !important; height: 7.5in !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; page-break-after: always; break-after: page; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="topbar-logo" />
+    <div>
+      <div class="topbar-title">SOLTRIKE — Defense Presentation Deck (13 Slides)</div>
+      <div class="topbar-sub">Predictive Battery Analytics · Energy Monitoring · Edge Anti-Tamper IoT</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="prevBtn">← Prev</button>
+    <span class="counter" id="counter">01 / 13</span>
+    <button class="btn" id="nextBtn">Next →</button>
+    <button class="btn" id="notesBtn">Speaker Script (N)</button>
+    <a class="btn btn-gold" href="downloads/SOLTRIKE_Predictive_Analytics_Defense.pptx" download>Download .pptx</a>
+    <a class="btn btn-primary" href="downloads/SOLTRIKE_Predictive_Analytics_Defense.pdf" target="_blank">Open 16:9 PDF</a>
+    <a class="btn" href="SOLTRIKE_SPEAKER_SCRIPT.html" target="_blank">Speaker Scripts (EN/TL)</a>
+    <a class="btn" href="SOLTRIKE_QNA_CHEATSHEET.html" target="_blank">Bilingual Q&amp;A Guide</a>
+    <a class="btn" href="SOLAIR_OPS_HUB.html">Ops Hub</a>
+  </div>
+</div>
+
+<main class="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active" data-note="Good day, honorable panelists and professor. We are presenting SOLTRIKE—our solar-assisted IoT platform for Manila BEMAC 68VM commuter e-trikes. Today we walk through our live platform and focus on its analytical core: Predictive Battery Analytics (Time-to-Empty forecasting), Solar Energy Monitoring, Edge Anti-Tamper Classification, and our CSV-to-ML upgrade path.">
+    <div class="cover-wrap">
+      <div class="cover-bar-b"></div><div class="cover-bar-g"></div>
+      <div class="cover-main">
+        <div class="cover-top"><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="cover-logo" /><div class="cover-dept">PUP BS COMPUTER ENGINEERING · MANILA</div></div>
+        <div>
+          <h1 class="cover-h1">SOLTRIKE</h1>
+          <div class="cover-fulltitle">Solar Energy Harvesting with Predictive Battery Analytics and Edge-Computed Anti-Tamper IoT Monitoring for Manila Commuter E-Trikes</div>
+          <p class="cover-sub">Live Platform Walkthrough: Predictive Time-to-Empty Forecasting, Energy Telemetry &amp; Edge Signal Classification</p>
+          <div class="pillar-grid">
+            <div class="pillar c-blue"><h4 class="t-blue">Predictive Battery Analytics</h4><p>Coulomb SOC · Time-to-Empty · Alerts</p></div>
+            <div class="pillar c-gold"><h4 class="t-gold">Real-Time Energy Monitoring</h4><p>400 Wp Solar · PZEM-017 · Clamp Sensor</p></div>
+            <div class="pillar c-gray"><h4 class="t-ink">Edge Anti-Tamper Classifier</h4><p>ESP32 · Dual Trigger · Confusion Matrix</p></div>
+          </div>
+        </div>
+        <div class="cover-foot"><div class="cover-authors">Castillo, Ralph Andrei T. · Esquillo, John Carlo F. · Jacobe, Diana Mae G. · Villalino, Diane Jasmine S.</div><div class="cover-tag">Manila BEMAC 68VM Study</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: BENEFICIARIES -->
+  <section class="slide" data-note="Here is who directly benefits from SOLTRIKE in Manila: 16 interviewed BEMAC 68VM drivers, Manila Central TODA operators, and the Manila City Motorpool and daily riders. Below are the three verified operational gaps we solve—starting with the misleading stock 2-bar gauge that cuts off mid-route.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Beneficiaries &amp; Operational Gaps</div><h2 class="s-title">Who Benefits &amp; What Problems SOLTRIKE Solves</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="ben-grid">
+        <div class="ben-card c-blue"><h3 class="t-blue">Manila E-Trike Drivers</h3><div class="sub">16 BEMAC 68VM Drivers</div><p>See exact minutes left instead of guessing on 2 bars.</p></div>
+        <div class="ben-card c-gold"><h3 class="t-gold">Manila Central TODA</h3><div class="sub">Fleet Operators &amp; Dispatchers</div><p>Track live energy, GPS routes &amp; tamper alerts in one app.</p></div>
+        <div class="ben-card c-green"><h3 class="t-green">Motorpool &amp; Commuters</h3><div class="sub">Public Fleet &amp; Daily Riders</div><p>Zero-drill mounting &amp; fewer sudden mid-route stops.</p></div>
+      </div>
+      <div class="gap-banner">3 Verified Field Problems → SOLTRIKE Analytics Fix</div>
+      <div class="gap-grid">
+        <div class="gap-card b-blue"><div class="gap-head"><span class="gap-num t-blue">01</span><h4>Misleading 2-Bar Gauge</h4></div><p>Stock bars stay at 2 right before battery cutoff, stranding drivers mid-route.</p><div class="gap-fix t-blue">Fix: Live Charge % &amp; Time-to-Empty</div></div>
+        <div class="gap-card b-gold"><div class="gap-head"><span class="gap-num t-gold">02</span><h4>Blind Solar &amp; Charging</h4></div><p>Drivers cannot see harvested solar watts, charging time, or real battery drain.</p><div class="gap-fix t-gold">Fix: Live Solar &amp; Battery Charts</div></div>
+        <div class="gap-card b-green"><div class="gap-head"><span class="gap-num t-green">03</span><h4>Terminal Battery Theft</h4></div><p>Parked e-trikes in public terminals face overnight battery tampering risks.</p><div class="gap-fix t-green">Fix: Local Siren &amp; Instant GPS Alert</div></div>
+      </div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">02 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 3: ARCHITECTURE -->
+  <section class="slide" data-note="Here is our end-to-end SOLTRIKE architecture. Solar power is measured by the PZEM-017 meter, while battery current is clamped non-invasively by the YHDC HSTS016L-100A Hall sensor into a 16-bit ADS1115 ADC. The ESP32 handles offline anti-tamper detection and sends telemetry over 4G LTE to our cloud analytics platform.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Architecture Overview</div><h2 class="s-title">System Architecture: Solar, Sensors &amp; Cloud Analytics</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="split-diag">
+        <div class="media-frame"><img src="ops-visuals/BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png" alt="Electrical Architecture" /></div>
+        <div class="side-stack">
+          <div class="side-card c-gold"><h4 class="t-gold">1. Dual Power Sensing</h4><p>PZEM-017 measures solar; HSTS016L clamp reads battery current without cutting wires.</p></div>
+          <div class="side-card c-blue"><h4 class="t-blue">2. Edge Brain (ESP32)</h4><p>Runs offline anti-tamper, blocks bad readings &amp; saves data if LTE drops.</p></div>
+          <div class="side-card c-gray"><h4 class="t-ink">3. Predictive Cloud App</h4><p>Computes live Charge %, Time-to-Empty, low alerts &amp; clean CSV logs.</p></div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">03 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 4: HOW SOLTRIKE PREDICTS REMAINING BATTERY TIME (4 STEPS + TTE FORMULA) -->
+  <section class="slide" data-note="Here is how SOLTRIKE predicts remaining battery time in 4 clear steps—bringing our clamp sensor, Coulomb counting, and the Time-to-Empty formula together. Step 1: measure solar charging (+) and driving drain (−) every 2 seconds. Step 2: count real charge left like a water meter instead of guessing from voltage bars. Step 3: apply the Time-to-Empty formula highlighted right below—remaining Amp-hours divided by net discharge current (load minus solar). For example, 60% of 60 Ah is 36 Ah; at 20 A load minus 5 A solar (15 A net), that predicts 2.4 hours or 144 minutes left. Step 4: warn drivers early at 25% and 15% and grade accuracy using MAE, RMSE, and MAPE.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Predictive Analytics Core</div><h2 class="s-title">How SOLTRIKE Predicts Remaining Battery Time</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="step4-grid">
+        <div class="step4-card c-blue"><div class="tag t-blue">STEP 1</div><h3>Measure Power<br/>In &amp; Out</h3><p>Clamp sensor reads solar (+) and driving drain (−) every 2 s.</p></div>
+        <div class="step4-card c-gray"><div class="tag t-ink">STEP 2</div><h3>Count Real<br/>Charge Left</h3><p>Adds power in, subtracts power out (Q₀ + ∫ I dt)—not voltage bars.</p></div>
+        <div class="step4-card c-gold"><div class="tag t-gold">STEP 3 · TTE</div><h3>Predict<br/>Minutes Left</h3><p>Applies the TTE formula below: usable Ah ÷ active net drain.</p></div>
+        <div class="step4-card c-green"><div class="tag t-green">STEP 4</div><h3>Warn Early<br/>&amp; Grade Error</h3><p>Alerts at 25% &amp; 15% SOC; grades TTE via MAE, RMSE &amp; MAPE.</p></div>
+      </div>
+      <div class="tte-hero">
+        <div class="k">TIME-TO-EMPTY (TTE) FORECAST FORMULA</div>
+        <div class="eq">TTE (hours) &nbsp;=&nbsp; (SOC × Capacity Ah) &nbsp;÷&nbsp; (Average Load A &nbsp;−&nbsp; Solar Harvest A)</div>
+        <div class="sub">Multiply by 60 for minutes left &nbsp;·&nbsp; Switches to "Charging Status" whenever net discharge ≤ 0</div>
+      </div>
+      <div class="worked-bar c-gold">
+        <strong class="t-gold">Worked TTE Example:</strong> &nbsp;(60% × 60 Ah) = <strong>36 Ah</strong> &nbsp;÷&nbsp; (20 A load − 5 A solar = <strong>15 A net</strong>) &nbsp;=&nbsp; <strong class="t-blue" style="font-size:18.5px;">2.4 hours (144 min) left</strong>
+      </div>
+      <div class="guardrail-bar">
+        Built-In Safety Rules: &nbsp;&nbsp; ✓ Never guesses from voltage alone &nbsp;&nbsp;&nbsp; ✓ Pauses TTE on sensor gaps &nbsp;&nbsp;&nbsp; ✓ Freezes forecast before SOP 4.4 tests
+      </div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">04 / 13</span></footer>
+  </section>
+
+  <!-- SLIDES 5-7: LIVE APP 1-3 -->
+  <section class="slide" data-note="Now let us walk through our live application one screen at a time. First is the Fleet Overview for Manila Central TODA. Notice the top banner separating Demonstration mode from Real Hardware mode so practice demos never mix with thesis records.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Live App Showcase · 1 of 5</div><h2 class="s-title">Live App: Fleet Overview &amp; Safe Mode Isolation</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body"><div class="split-shot"><div class="shot-notes c-gray"><h3 class="t-blue">Key Highlights</h3><div class="shot-pt"><h4>Strict Mode Separation</h4><p>Separates Demo previews from Real Hardware data at all times.</p></div><div class="shot-pt"><h4>Live Fleet Health</h4><p>Tracks online status, battery, GPS &amp; security independently.</p></div><div class="shot-pt"><h4>Role-Based Views</h4><p>Separate access for Drivers, Manila TODA &amp; Engineers.</p></div></div><div class="media-frame"><img src="presentation-assets/01_live_home_dashboard.png" alt="Live Fleet Overview" /></div></div></div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">05 / 13</span></footer>
+  </section>
+
+  <section class="slide" data-note="Second is the Energy page, showing live solar voltage, current, and power trends alongside harvested watt-hours. Notice Wind honestly displays Not commissioned because SOLTRIKE is solar-first while the wind turbine stays standalone for empirical findings.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Live App Showcase · 2 of 5</div><h2 class="s-title">Live App: Solar Energy Monitoring &amp; Trends</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body"><div class="split-shot"><div class="shot-notes c-gold"><h3 class="t-gold">Live Energy View</h3><div class="shot-pt"><h4>Real-Time Solar Charts</h4><p>Plots PV voltage (V), current (A), power (W) &amp; energy (Wh).</p></div><div class="shot-pt"><h4>Honest Source Labels</h4><p>Solar is primary; Wind stays honestly marked "Not commissioned".</p></div><div class="shot-pt"><h4>Predictive Battery Feed</h4><p>Feeds live solar gain directly into SOC % &amp; TTE Minutes.</p></div></div><div class="media-frame"><img src="presentation-assets/02_live_energy_analytics.png" alt="Live Energy Analytics" /></div></div></div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">06 / 13</span></footer>
+  </section>
+
+  <section class="slide" data-note="Third is our Live Fleet Map centered right in Manila City with real OpenStreetMap streets. Operators view live BEMAC positions, recorded routes, and automatic 1-to-10-minute stop markers—plus instant location context whenever a tamper alert triggers.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Live App Showcase · 3 of 5</div><h2 class="s-title">Live App: Manila GPS Tracking &amp; Route Analytics</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body"><div class="split-shot"><div class="shot-notes c-blue"><h3 class="t-blue">Manila Route Tracking</h3><div class="shot-pt"><h4>Manila-Only Study Scope</h4><p>Focused strictly on Manila BEMAC 68VM commuter fleets.</p></div><div class="shot-pt"><h4>Auto Stop Detection</h4><p>Flags 1, 2, 5 &amp; 10-min stops and totals valid trip distance.</p></div><div class="shot-pt"><h4>Theft Response Ready</h4><p>Links every tamper alert with the last valid Manila GPS pin.</p></div></div><div class="media-frame"><img src="presentation-assets/03_live_location_map.png" alt="Live Manila Map" /></div></div></div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">07 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 8: EDGE ANTI-TAMPER FLOW (DUAL-SENSOR TRIGGER) -->
+  <section class="slide" data-note="Here is our simplified anti-tamper and analytics flow. On the left, the ESP32 uses 3 clear states: DISARMED with the siren safely at 0 volts, ARMED watching both the enclosure lid switch and vibration sensor, and ALARM TRIGGERED. Dual-sensor verification catches both lid prying and sustained shaking while ignoring brief traffic bumps—and the 5-second local siren works 100% offline even without LTE signal.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Edge Signal Classification</div><h2 class="s-title">Edge Anti-Tamper Logic &amp; Analytics Pipeline</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="split-diag">
+        <div class="media-frame"><img src="ops-visuals/SOLAIR_REVISED_PROCESS_FLOWCHART.png" alt="Process Flowchart" /></div>
+        <div class="side-stack">
+          <div class="side-card c-blue"><h4 class="t-blue">3 Clear Edge States</h4><p>DISARMED (0 V safe) → ARMED (watching) → TRIGGERED (5 s siren).</p></div>
+          <div class="side-card c-gold"><h4 class="t-gold">Dual-Sensor Trigger</h4><p>Combines lid switch (KW11) &amp; sustained vibration (MPU6500) to avoid false alarms.</p></div>
+          <div class="side-card c-green"><h4 class="t-green">100% Offline First</h4><p>Siren triggers with zero LTE signal; alerts upload when online.</p></div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">08 / 13</span></footer>
+  </section>
+
+  <!-- SLIDES 9-10: LIVE APP 4-5 -->
+  <section class="slide" data-note="Fourth is the live Security screen. Authorized operators can arm, disarm, or run a 5-second siren test over 4G LTE, monitor enclosure lid and vibration states, and formally acknowledge incidents.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Live App Showcase · 4 of 5</div><h2 class="s-title">Live App: Security Controls &amp; Incident Alerts</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body"><div class="split-shot"><div class="shot-notes c-gray"><h3 class="t-blue">Security Workflow</h3><div class="shot-pt"><h4>Remote LTE Commands</h4><p>ARM, DISARM, or 5 s Siren Test directly from the web app.</p></div><div class="shot-pt"><h4>Clear Scope Boundary</h4><p>Electronic tamper detection &amp; alerts—no mechanical wheel lock.</p></div><div class="shot-pt"><h4>Built-In User Manual</h4><p>9-page downloadable Driver &amp; TODA Manual PDF inside Help.</p></div></div><div class="media-frame"><img src="presentation-assets/04_live_alerts_security.png" alt="Live Security" /></div></div></div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">09 / 13</span></footer>
+  </section>
+
+  <section class="slide" data-note="Fifth is our CPE Engineering Lab in Real Hardware mode. Engineers connect via USB or 4G LTE, freeze TTE forecasts before discharge runs, log labeled Normal vs. Tamper trials, and export 1-click CSV datasets.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Live App Showcase · 5 of 5</div><h2 class="s-title">Live App: CPE Lab &amp; ML-Ready CSV Export</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body"><div class="split-shot"><div class="shot-notes c-blue"><h3 class="t-blue">Validation Workspace</h3><div class="shot-pt"><h4>USB + 4G LTE Live Bench</h4><p>Debugs live hardware with plain-English connection hints.</p></div><div class="shot-pt"><h4>Frozen Forecast Testing</h4><p>Compares starting TTE vs. actual runtime &amp; 2-bar gauge.</p></div><div class="shot-pt"><h4>1-Click CSV Datasets</h4><p>Exports clean V, A, Wh, IMU &amp; latency logs for ML training.</p></div></div><div class="media-frame"><img src="presentation-assets/05_live_cpe_lab_sop4.png" alt="Live CPE Lab" /></div></div></div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">10 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 11: VISUAL CONFUSION MATRIX & FORECAST TARGETS -->
+  <section class="slide" data-note="Here are our exact quantitative validation targets from Chapter 3. On the left, Anti-Tamper is evaluated across 100 controlled trials—50 normal bumps and 50 simulated tampers—targeting at least 90% accuracy and at most 5% false alarms. On the right, Battery Time-to-Empty forecasting compares frozen predictions against actual runtime, targeting at most 10% MAPE alongside MAE and RMSE in minutes.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Quantitative Evaluation Targets</div><h2 class="s-title">How We Grade Accuracy: Confusion Matrix &amp; TTE Error</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="eval-grid">
+        <div class="panel-box c-gray">
+          <div>
+            <h3 class="t-blue">Anti-Tamper Classification (SOP 4.3)</h3>
+            <div class="panel-sub">100 controlled trials: 50 Normal + 50 Tamper</div>
+            <div class="cm-grid">
+              <div></div><div class="cm-head">Pred: TAMPER</div><div class="cm-head">Pred: NORMAL</div>
+              <div class="cm-rowlbl">Actual<br/>Tamper</div>
+              <div class="cm-cell c-green"><div class="big t-green">TP</div><div class="lbl">Caught Theft</div></div>
+              <div class="cm-cell c-red"><div class="big t-red">FN</div><div class="lbl">Missed Theft</div></div>
+              <div class="cm-rowlbl">Actual<br/>Normal</div>
+              <div class="cm-cell c-red"><div class="big t-red">FP</div><div class="lbl">False Alarm</div></div>
+              <div class="cm-cell c-green"><div class="big t-green">TN</div><div class="lbl">Ignored Bump</div></div>
+            </div>
+          </div>
+          <div class="target-box c-blue"><div class="t-main t-blue">Target Accuracy ≥ 90% &nbsp;·&nbsp; False Alarms ≤ 5%</div><div class="t-sub">Also reports Precision, Recall &amp; F1-Score from CPE Lab CSV</div></div>
+        </div>
+        <div class="panel-box c-gray">
+          <div>
+            <h3 class="t-gold">Battery Runtime Forecast (SOP 4.4)</h3>
+            <div class="panel-sub">Compares frozen TTE forecast vs. actual cutoff time</div>
+            <div class="fc-block">
+              <div><div class="fc-lbl">Actual Remaining Time: 2.0 hours (120 min)</div><div class="fc-bar" style="width:100%;background:var(--blue);"></div></div>
+              <div><div class="fc-lbl">Forecast Remaining Time: 1.8 hours (108 min)</div><div class="fc-bar" style="width:90%;background:var(--gold);"></div></div>
+              <div style="margin-top:6px;"><div style="font-size:16px;font-weight:800;color:var(--ink);">Illustrative Error: 12 min absolute miss (10% MAPE)</div><div style="font-size:14px;color:var(--body);margin-top:3px;">MAE = average miss (min) · RMSE = flags large misses</div></div>
+            </div>
+          </div>
+          <div class="target-box c-gold"><div class="t-main t-gold">Target Forecast Error: MAPE ≤ 10%</div><div class="t-sub">Graded alongside MAE &amp; RMSE (minutes) + stock 2-bar check</div></div>
+        </div>
+      </div>
+      <div class="honest-bar">Honesty Note: Above metrics are Chapter 3 validation targets &amp; illustrative checks — physical Alpha/Beta counts come from upcoming CPE Lab runs.</div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">11 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 12: CLEAN ML ALIGNMENT & 5-STEP PATH (NO SVM CLUTTER!) -->
+  <section class="slide" data-note="Here is how SOLTRIKE aligns with Machine Learning cleanly and honestly. Today we solve two classic ML tasks—Binary Classification for theft detection and Time-Series Forecasting for Time-to-Empty—using reliable physics and edge rules so the app works from day one. Below is our 5-step upgrade path: once Alpha and Beta CSVs are exported, we train a lightweight regression or tree model and deploy it only if it beats our physics baseline.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Machine Learning Perspective</div><h2 class="s-title">ML Task Alignment &amp; Lightweight CSV-to-ML Path</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <table class="ml-tbl">
+        <thead><tr><th style="width:24%;">ML Problem Type</th><th style="width:40%;">How SOLTRIKE Solves It Today</th><th>Technical Category</th></tr></thead>
+        <tbody>
+          <tr><td>Binary Classification</td><td>MPU6500 vibration + KW11 lid switch on ESP32</td><td>Rule-based edge classifier</td></tr>
+          <tr><td>Time-Series Forecast</td><td>Coulomb Counting + live Time-to-Empty (TTE) formula</td><td>Physics-based predictive model</td></tr>
+          <tr><td>Ground-Truth Pipeline</td><td>1-click labeled CSV export from CPE Lab trials</td><td>Ready for lightweight ML training</td></tr>
+        </tbody>
+      </table>
+      <div class="ml-banner c-gold t-gold">5-Step Lightweight ML Upgrade Path &nbsp;·&nbsp; Using Existing Exported CSVs (Zero New Hardware)</div>
+      <div class="ml-steps">
+        <div class="ml-card c-blue"><div class="n">01</div><h5>Collect CSV</h5><p>Log Alpha &amp; Beta V, A, Wh, IMU &amp; TTE runs</p></div>
+        <div class="ml-card c-blue"><div class="n">02</div><h5>Extract</h5><p>Compute rolling drain, solar gain &amp; variance</p></div>
+        <div class="ml-card c-blue"><div class="n">03</div><h5>Train</h5><p>Fit Linear Regression / Random Forest</p></div>
+        <div class="ml-card c-blue"><div class="n">04</div><h5>Evaluate</h5><p>Compare MAE, RMSE &amp; F1 vs. baseline</p></div>
+        <div class="ml-card c-blue"><div class="n">05</div><h5>Deploy</h5><p>Use only if better; physics stays fallback</p></div>
+      </div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">12 / 13</span></footer>
+  </section>
+
+  <!-- SLIDE 13: ULTRA-CLEAN CARD-STACK SUMMARY & CLOSING -->
+  <section class="slide" data-note="To summarize clearly: on the left is everything built and verified today—our live web platform with 251 passing tests, our predictive TTE engine, compiled ESP32 firmware, and Manila-scoped documentation. On the right are our next field milestones: Alpha bench calibration, SOP 4 CSV data runs, Manila BEMAC Beta testing with LTO consultation, and benchmarking lightweight ML. Thank you—we welcome your questions.">
+    <div class="top-stripe"><div class="b"></div><div class="g"></div></div>
+    <header class="s-header"><div><div class="s-kicker">Summary &amp; Next Steps</div><h2 class="s-title">Current Verified Progress &amp; Next Milestones</h2></div><img src="solair-logo-transparent.png" alt="SOLTRIKE Logo" class="s-logo" /></header>
+    <div class="s-body">
+      <div class="sum-grid">
+        <div class="sum-col c-green">
+          <h3 class="t-green">Verified Today (Software &amp; Design)</h3>
+          <div class="m-item g"><div class="mt t-ink">✓ Live Web Platform</div><div class="ms">251 automated tests passing (Next.js + Node 24)</div></div>
+          <div class="m-item g"><div class="mt t-ink">✓ Predictive TTE Engine</div><div class="ms">Live Charge %, Time-to-Empty &amp; low-SOC alerts</div></div>
+          <div class="m-item g"><div class="mt t-ink">✓ Compiled ESP32 Firmware</div><div class="ms">Safe 0 V siren boot + dual-sensor anti-tamper</div></div>
+          <div class="m-item g"><div class="mt t-ink">✓ Manila Documentation</div><div class="ms">9-page User Manual PDF &amp; 4 B&amp;W thesis diagrams</div></div>
+        </div>
+        <div class="sum-col c-blue">
+          <h3 class="t-blue">Next Field Milestones (Alpha → Beta)</h3>
+          <div class="m-item b"><div class="mt t-blue">1. Alpha Bench (48 V Pack)</div><div class="ms">Install 2P breaker, MC4, solar fuses &amp; calibrate Hall sensor</div></div>
+          <div class="m-item b"><div class="mt t-blue">2. SOP 4 Data Collection</div><div class="ms">Run daylight solar, VAWT triage &amp; frozen TTE CSV trials</div></div>
+          <div class="m-item b"><div class="mt t-blue">3. Manila BEMAC Beta</div><div class="ms">Licensed EE review, waiver, zero-drill J-clamps &amp; LTO</div></div>
+          <div class="m-item b"><div class="mt t-blue">4. Lightweight ML Check</div><div class="ms">Compare ML TTE regression against physics baseline</div></div>
+        </div>
+      </div>
+      <div class="qa-banner">Thank You — Questions &amp; Panel Feedback Welcome</div>
+    </div>
+    <footer class="s-footer"><span>SOLTRIKE · Predictive Battery Analytics, Energy Monitoring &amp; Edge Anti-Tamper IoT · Manila BEMAC 68VM</span><span class="s-num">13 / 13</span></footer>
+  </section>
+
+  <aside class="notes-panel" id="notesPanel">
+    <div class="notes-label">Speaker Script (Current Slide)</div>
+    <div class="notes-text" id="notesText"></div>
+  </aside>
+</main>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const notesPanel = document.getElementById('notesPanel');
+  const notesText = document.getElementById('notesText');
+  let idx = 0;
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    notesText.textContent = slides[idx].dataset.note || '';
+  }
+  document.getElementById('prevBtn').onclick = () => show(idx - 1);
+  document.getElementById('nextBtn').onclick = () => show(idx + 1);
+  document.getElementById('notesBtn').onclick = () => notesPanel.classList.toggle('open');
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    else if (e.key.toLowerCase() === 'n') { notesPanel.classList.toggle('open'); }
+  });
+  show(0);
+</script>
+</body>
+</html>

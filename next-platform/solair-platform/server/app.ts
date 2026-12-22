@@ -972,8 +972,14 @@ export function createApp(db: Store, production = false, identity: IdentityProvi
         );
         if (duplicate.length) {
           const prior=JSON.parse(duplicate[0].payload);
-          // USB and Wi-Fi may forward the same acquisition frame; transport alone may differ.
-          if(JSON.stringify({...telemetrySchema.parse(prior),transport:t.transport})!==JSON.stringify(t)) {
+          // USB, Wi-Fi and LTE retries may deliver the same acquisition frame;
+          // transport and per-attempt send timing metadata alone may differ.
+          const stripDelivery=(frame: ReturnType<typeof telemetrySchema.parse>)=>({
+            ...frame,
+            transport: 'canonical',
+            cpe: frame.cpe ? { ...frame.cpe, send_started_at: undefined, clock_synced: undefined, clock_sync_source: undefined } : null,
+          });
+          if(JSON.stringify(stripDelivery(telemetrySchema.parse(prior)))!==JSON.stringify(stripDelivery(t))) {
             await db.run('INSERT INTO audit_logs VALUES (?,?,?,?,?,?)',[randomUUID(),d.org_id,null,'device_ingest_rejected: conflicting payload for stored identity',t.device_id,now()]);
             res.status(409).json({error:"Conflicting payload for stored identity",code:"payload_identity_conflict"}); return;
           }
@@ -994,7 +1000,8 @@ export function createApp(db: Store, production = false, identity: IdentityProvi
         }
         if (
           (t.device_timestamp && Date.parse(t.device_timestamp) > Date.now() + 60000) ||
-          (t.event_timestamp && Date.parse(t.event_timestamp) > Date.now() + 60000)
+          (t.event_timestamp && Date.parse(t.event_timestamp) > Date.now() + 60000) ||
+          (t.cpe?.send_started_at && Date.parse(t.cpe.send_started_at) > Date.now() + 60000)
         ) {
           await db.run("INSERT INTO audit_logs VALUES (?,?,?,?,?,?)",[randomUUID(),d.org_id,null,"device_ingest_rejected: future timestamp",t.device_id,now()]);
           res.status(400).json({ error: "Future timestamp rejected", code:"future_timestamp", server_time:now() });

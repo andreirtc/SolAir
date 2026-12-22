@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-xt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="700" fill="#ffffff"/>
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="42" height="38" rx="10" fill="#0f172a"/>
+  <text x="55" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">3</text>
+  <text x="92" y="41" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" fill="#0f172a">50 A SHUNT WIRING — 2 BIG SCREWS (THICK) + 2 SMALL SCREWS (THIN PZEM)</text>
+  <text x="92" y="65" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">Updated for your actual FL-2 shunt: 2 BIG Phillips screws on outer brass blocks + 2 SMALL inner sense screws (no hex bolts).</text>
+
+  <!-- CARD 1: TOP-DOWN REAL SHUNT DIAGRAM (2 BIG SCREWS + 2 SMALL SCREWS) -->
+  <rect x="34" y="106" width="546" height="556" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="307" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f172a">1 · Top View of Your 50 A Shunt</text>
+  <rect x="112" y="162" width="390" height="28" rx="14" fill="#e2e8f0"/>
+  <text x="307" y="180" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">2 Outer BIG Screws (Power) · 2 Inner SMALL Screws (PZEM)</text>
+
+  <!-- Black base plate -->
+  <g filter="url(#sh)">
+    <rect x="74" y="250" width="466" height="128" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <!-- Left brass block -->
+    <rect x="94" y="268" width="144" height="92" rx="5" fill="url(#g-brass)" stroke="#854d0e" stroke-width="1.8"/>
+    <!-- Right brass block -->
+    <rect x="376" y="268" width="144" height="92" rx="5" fill="url(#g-brass)" stroke="#854d0e" stroke-width="1.8"/>
+    <!-- Manganin copper-alloy bars across center -->
+    <rect x="238" y="280" width="138" height="16" rx="2" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.2"/>
+    <rect x="238" y="306" width="138" height="16" rx="2" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.2"/>
+    <rect x="238" y="332" width="138" height="16" rx="2" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.2"/>
+  </g>
+
+  <!-- Left Thick Wire + Ring Lug under BIG SCREW 1 -->
+  <rect x="44" y="304" width="76" height="20" rx="3" fill="url(#g-blk)"/>
+  <circle cx="144" cy="314" r="28" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.8"/>
+  
+    <circle cx="144" cy="314" r="18" fill="url(#g-metal)" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="144" cy="314" r="13.7" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="133.9" y1="314" x2="154.1" y2="314" stroke="#334155" stroke-width="3.0" stroke-linecap="round"/>
+    <line x1="144" y1="303.9" x2="144" y2="324.1" stroke="#334155" stroke-width="3.0" stroke-linecap="round"/>
+
+
+  <!-- Right Thick Wire + Ring Lug under BIG SCREW 2 -->
+  <rect x="494" y="304" width="76" height="20" rx="3" fill="url(#g-blk)"/>
+  <circle cx="470" cy="314" r="28" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.8"/>
+  
+    <circle cx="470" cy="314" r="18" fill="url(#g-metal)" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="470" cy="314" r="13.7" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="459.9" y1="314" x2="480.1" y2="314" stroke="#334155" stroke-width="3.0" stroke-linecap="round"/>
+    <line x1="470" y1="303.9" x2="470" y2="324.1" stroke="#334155" stroke-width="3.0" stroke-linecap="round"/>
+
+
+  <!-- 2 Inner SMALL Screws -->
+  
+    <circle cx="214" cy="314" r="9.5" fill="url(#g-metal)" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="214" cy="314" r="7.2" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="208.7" y1="314" x2="219.3" y2="314" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="214" y1="308.7" x2="214" y2="319.3" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+
+  
+    <circle cx="400" cy="314" r="9.5" fill="url(#g-metal)" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="400" cy="314" r="7.2" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="394.7" y1="314" x2="405.3" y2="314" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="400" y1="308.7" x2="400" y2="319.3" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+
+
+  <!-- Thin PZEM Sense Wires dropping cleanly from the 2 small screws -->
+  <line x1="214" y1="324" x2="214" y2="412" stroke="#1e293b" stroke-width="3.2"/>
+  <line x1="214" y1="324" x2="202" y2="412" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="400" y1="324" x2="400" y2="412" stroke="#dc2626" stroke-width="3.2"/>
+
+  <!-- Callouts above Big Screws -->
+  <text x="144" y="218" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">BIG SCREW 1</text>
+  <text x="144" y="234" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" fill="#475569">Thick Solar/MPT (−)</text>
+  <text x="470" y="218" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">BIG SCREW 2</text>
+  <text x="470" y="234" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" fill="#475569">Thick Battery/WAGO (−)</text>
+
+  <!-- Callouts below Small Screws -->
+  <rect x="116" y="414" width="166" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="199" y="432" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">SMALL SCREW 1</text>
+  <text x="199" y="448" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" fill="#1e40af">Thin PZEM S− &amp; VB−</text>
+
+  <rect x="330" y="414" width="144" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="402" y="432" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">SMALL SCREW 2</text>
+  <text x="402" y="448" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" fill="#991b1b">Thin PZEM S+ (22 AWG)</text>
+
+  <!-- Bottom note -->
+  <rect x="58" y="482" width="498" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="307" y="516" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">
+    <tspan x="307" dy="0">Why bare thick wires kept slipping off your big screws:</tspan>
+    <tspan x="307" dy="25" font-weight="400" fill="#334155">• 10–12 AWG stranded wire splays outward as the round screw head turns.</tspan>
+    <tspan x="307" dy="22" font-weight="400" fill="#334155">• A flat Copper Ring Lug traps ALL strands in a solid closed eye!</tspan>
+    <tspan x="307" dy="25" fill="#15803d">• No crimper? Local auto-shop crimps 2 lugs for ₱20–₱50 — OR see</tspan>
+    <tspan x="307" dy="20" fill="#1d4ed8">  Visual Guide #8 for how to crimp it yourself with regular pliers!</tspan>
+  </text>
+
+  <line x1="586" y1="360" x2="612" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 2: SIDE STACK ORDER UNDER BIG SCREW -->
+  <rect x="618" y="106" width="456" height="556" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="846" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#15803d">2 · Exact Screw Stack (Side View)</text>
+  <rect x="688" y="162" width="316" height="28" rx="14" fill="#dcfce7"/>
+  <text x="846" y="180" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Ring Lug FLAT Directly on Brass!</text>
+
+  <!-- Big Phillips Screw Head (Side Profile) -->
+  <g filter="url(#sh)">
+    <!-- Pan head dome -->
+    <path d="M 790 250 Q 790 226 822 226 Q 854 226 854 250 Z" fill="url(#g-metal)" stroke="#334155" stroke-width="2"/>
+    <rect x="816" y="226" width="12" height="10" fill="#475569"/>
+    <!-- Screw shaft -->
+    <rect x="811" y="250" width="22" height="132" fill="url(#g-metal)" stroke="#334155" stroke-width="1.6"/>
+  </g>
+  <!-- Spring washer + Flat washer ABOVE lug -->
+  <rect x="784" y="256" width="76" height="10" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+  <!-- Copper Ring Lug sitting directly on brass -->
+  <rect x="772" y="272" width="100" height="14" rx="2" fill="url(#g-copper)" stroke="#7c2d12" stroke-width="1.8"/>
+  <rect x="650" y="271" width="126" height="16" rx="3" fill="url(#g-blk)"/>
+  <rect x="742" y="269" width="34" height="20" rx="3" fill="#dc2626"/>
+  <!-- Brass Shunt Block below -->
+  <rect x="720" y="288" width="204" height="72" rx="5" fill="url(#g-brass)" stroke="#854d0e" stroke-width="2"/>
+  <text x="822" y="330" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#713f12">BRASS SHUNT BLOCK</text>
+  <!-- Black insulator base -->
+  <rect x="706" y="360" width="232" height="32" rx="5" fill="#1e293b"/>
+
+  <!-- Labels with leader arrows -->
+  <text x="888" y="242" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">1. Big Screw Head</text>
+  <text x="888" y="264" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#475569">2. Washer (ON TOP)</text>
+  <text x="888" y="284" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#c2410c">3. Ring Lug (FLAT)</text>
+  <text x="934" y="328" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#854d0e">4. Brass Base</text>
+
+  <!-- Step box -->
+  <rect x="642" y="424" width="408" height="214" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="846" y="458" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">
+    <tspan x="846" dy="0">Step-by-Step Assembly:</tspan>
+    <tspan x="846" dy="27" font-weight="400" fill="#1e293b">1. Measure the Big Screw thread with caliper</tspan>
+    <tspan x="846" dy="20" font-weight="400" fill="#1e293b">   (usually M6 = 6 mm or M8 = 8 mm) before buying lugs.</tspan>
+    <tspan x="846" dy="25" font-weight="400" fill="#1e293b">2. Remove big screw + washer completely.</tspan>
+    <tspan x="846" dy="25" font-weight="400" fill="#1e293b">3. Place Ring Lug FLAT directly onto the brass block.</tspan>
+    <tspan x="846" dy="25" font-weight="400" fill="#1e293b">4. Put washer + Big Screw ON TOP and tighten solid</tspan>
+    <tspan x="846" dy="20" font-weight="400" fill="#1e293b">   with a properly sized Phillips #2/#3 screwdriver.</tspan>
+  </text>
+
+  <line x1="1080" y1="360" x2="1106" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 3: CORRECT vs WRONG -->
+  <rect x="1112" y="106" width="454" height="556" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="1339" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f172a">3 · Inspect Before Powering On</text>
+
+  <rect x="1136" y="172" width="406" height="224" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  <text x="1339" y="206" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#15803d">✓ CORRECT</text>
+  <text x="1339" y="238" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="600" fill="#14532d">
+    <tspan x="1339" dy="0">• Thick wires in closed copper ring lugs</tspan>
+    <tspan x="1339" dy="28">• Ring eye flat on brass (washer ON TOP)</tspan>
+    <tspan x="1339" dy="28">• Big screws tight — zero wobble on tug</tspan>
+    <tspan x="1339" dy="28">• Thin 22 AWG PZEM wires in small lugs</tspan>
+    <tspan x="1339" dy="28">  neatly under the 2 small inner screws</tspan>
+    <tspan x="1339" dy="28">• Zero stray copper strands near center</tspan>
+  </text>
+
+  <rect x="1136" y="416" width="406" height="222" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+  <text x="1339" y="450" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">✗ WRONG (Fix Immediately!)</text>
+  <text x="1339" y="482" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="600" fill="#7f1d1d">
+    <tspan x="1339" dy="0">• Bare stranded wire looped under screw</tspan>
+    <tspan x="1339" dy="28">• Putting a steel washer UNDER the lug</tspan>
+    <tspan x="1339" dy="28">  (raises resistance and heats up!)</tspan>
+    <tspan x="1339" dy="28">• Landing thin PZEM wires on big screws</tspan>
+    <tspan x="1339" dy="28">• Stripped wire touching both small screws</tspan>
+    <tspan x="1339" dy="28">• Using a tiny screwdriver that strips head</tspan>
+  </text>
+</svg>

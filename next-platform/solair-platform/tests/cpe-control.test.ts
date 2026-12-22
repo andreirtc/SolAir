@@ -7,7 +7,6 @@ import {Store} from '../server/db';
 import {seed} from '../server/seed';
 import {createApp} from '../server/app';
 import {hash} from '../server/auth';
-import {CpeControls} from '../server/cpe-control';
 import {PostgresTestStore} from './postgres-store';
 test('authenticated LTE commands enforce scope, capability, fresh boot, expiry, idempotency and device acknowledgements',async()=>{
  const db=process.env.SOLAIR_TEST_POSTGRES==='1'?new PostgresTestStore():new Store(':memory:');await db.migrate();await seed(db);
@@ -43,6 +42,18 @@ test('authenticated LTE commands enforce scope, capability, fresh boot, expiry, 
   frame.sequence++;assert.equal((await ingest()).body.remote_command,null);assert.equal((await db.query('SELECT status FROM cpe_commands WHERE id=?',[exp.body.id]))[0].status,'expired');
   await db.run("UPDATE telemetry SET received_at=? WHERE device_id=?",[new Date(Date.now()-40000).toISOString(),'SOL-ET-01']);
   assert.equal((await request('/cpe-control/ET-01','engineer','POST',action())).status,409);
+  // Regression: simultaneous USB forwarding on the same boot must NOT hide a fresh LTE link,
+  // while a rebooted boot on USB-only must still block commands until the new boot reports over LTE.
+  frame.boot_id='dual-transport-boot';frame.sequence=1;frame.transport='lte';
+  assert.equal((await ingest()).status,201);
+  const usbFrame={...frame,sequence:2,transport:'usb'};
+  assert.equal((await request('/ingest','engineer','POST',usbFrame,{'X-Bench-Transport':'usb'})).status,201);
+  const dualStatus=await request('/cpe-control/ET-01','engineer');
+  assert.equal(dualStatus.body.capable,true,'USB forwarding on same boot must not disable LTE capability');
+  assert.equal(dualStatus.body.fresh,true,'USB forwarding on same boot must not hide fresh LTE link');
+  const rebootUsb={...frame,boot_id:'rebooted-usb-only',sequence:1,transport:'usb'};
+  assert.equal((await request('/ingest','engineer','POST',rebootUsb,{'X-Bench-Transport':'usb'})).status,201);
+  assert.equal((await request('/cpe-control/ET-01','engineer')).body.capable,false,'New USB-only boot must wait for its own LTE report');
   assert.ok((await db.query("SELECT * FROM audit_logs WHERE action='remote_arm'")).length>0);
   assert.equal(JSON.parse((await db.query("SELECT payload FROM telemetry WHERE device_id=? AND mode=? AND boot_id=? ORDER BY sequence DESC LIMIT 1",["SOL-ET-01","hardware","new-fixture-boot"]))[0].payload).battery_voltage_v,null);
  }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await db.close();}

@@ -10,6 +10,7 @@ source = r'''
 #include "remote_control.h"
 #include "measurement_policy.h"
 #include "protocol.h"
+#include "lte_recovery.h"
 #include <cassert>
 #include <string>
 struct TestPreferences {bool requested=false,fail=false;size_t putBool(const char*,bool value){if(fail)return 0;requested=value;return sizeof(bool);}};
@@ -112,6 +113,16 @@ int main(){
  assert(reading.voltage>12.28f&&reading.voltage<12.30f&&reading.wh==7&&reading.low);
  assert(!decodePzem(data,21,2,reading));assert(!decodePzem(data,20,1,reading));
  data[20]^=1;assert(!decodePzem(data,21,1,reading));
+ // SOP 4.5 millisecond UTC formatting & clock-sync qualification.
+ assert(!cpeClockSyncedForLatency(CpeClockSyncSource::None,1796700000LL));
+ assert(!cpeClockSyncedForLatency(CpeClockSyncSource::Ntp,1600000000LL));
+ assert(cpeClockSyncedForLatency(CpeClockSyncSource::Ntp,1796700000LL));
+ assert(std::string(cpeClockSyncName(CpeClockSyncSource::HttpDate))=="http_date");
+ assert(std::string(cpeClockSyncName(CpeClockSyncSource::None))=="none");
+ assert(lteFormatUtcMillis(1709251199LL,987654u)=="2024-02-29T23:59:59.987Z");
+ assert(lteFormatUtcMillis(1796731200LL,42000u)=="2026-12-08T12:00:00.042Z");
+ assert(lteFormatUtcMillis(1600000000LL,0u)=="");
+ assert(lteFormatUtcMillis(1796731200LL,1000000u)=="");
 }
 '''
 with tempfile.TemporaryDirectory(prefix='solair-cpe-policy-') as folder:

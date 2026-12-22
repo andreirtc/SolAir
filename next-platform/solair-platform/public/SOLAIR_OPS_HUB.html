@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLTRIKE Ops Hub — Tasks, Visual Guides &amp; DP1 Tracker</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-muted: #eef2f6;
+      --surface-hover: #f8fafc;
+      --border: #dde3ea;
+      --border-strong: #c4ceda;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #526174;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --green-ink: #14532d;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-ink: #78350f;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --red-ink: #7f1d1d;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-lift: 0 4px 12px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(15, 23, 42, 0.06);
+      --shadow-dialog: 0 20px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: #dbeafe; color: #0f172a; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Consistent Authored SVG Icon Sizing */
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-lg { width: 17px; height: 17px; }
+
+    /* ===================================================================== */
+    /* STICKY COMMAND HEADER                                                 */
+    /* ===================================================================== */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px 0;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 560px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Unified Button Vocabulary */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .btn:active { background: #e2e8f0; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e293b; border-color: #1e293b; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-success {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-ink);
+    }
+    .btn-success:hover { background: #dcfce7; border-color: #86efac; }
+    .btn-quiet {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+    .btn-quiet:hover { background: var(--surface-muted); color: var(--ink); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    /* Primary Workspace Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      padding: 6px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--surface-muted); color: var(--ink); }
+    .nav-tab.active,
+    .nav-tab.active:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .nav-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-tab.active .nav-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* ===================================================================== */
+    /* MAIN CENTRALIZED WORKSPACE                                            */
+    /* ===================================================================== */
+    main {
+      max-width: 1180px;
+      margin: 22px auto 64px;
+      padding: 0 24px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Centralized Operations Command Bar (Compact, Information-Dense, Actionable) */
+    .command-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .progress-block { min-width: 0; }
+    .progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .progress-numbers {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 12px;
+    }
+    .prog-seg {
+      height: 100%;
+      transition: width 0.2s ease-out;
+    }
+    .prog-done { background: var(--green); }
+    .prog-active { background: #d97706; }
+    .prog-blocked { background: var(--red); }
+
+    /* Interactive Status Indicator Strip (Buttons that Filter Directly!) */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stat-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stat-btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .stat-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .dot-all { background: var(--accent); }
+    .dot-in_progress { background: #d97706; }
+    .dot-todo { background: #64748b; }
+    .dot-blocked { background: var(--red); }
+    .dot-done { background: var(--green); }
+    .stat-btn.active .stat-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+
+    /* Right side of Command Bar: Fast Reference Indicators & Quick Jump */
+    .quick-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 18px;
+      border-left: 1px solid var(--border);
+    }
+    .meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+    }
+    .meta-line strong { color: var(--ink); font-weight: 700; }
+    .meta-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .meta-tag-green { background: var(--green-soft); color: var(--green-ink); border: 1px solid var(--green-border); }
+    .meta-tag-amber { background: var(--amber-soft); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+    .quick-jumps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    /* Filter & Search Control Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .phase-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .filter-pill:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap .ico {
+      position: absolute;
+      left: 10px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 11px 6px 31px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      width: 210px;
+      transition: border-color 0.14s ease;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--accent); outline: none; }
+    .member-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .member-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .member-pill:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+    .member-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .member-pill-count {
+      font-size: 0.71rem;
+      font-weight: 700;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+    .member-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Phase Section Heading */
+    .phase-section { margin-bottom: 28px; }
+    .phase-section:last-child { margin-bottom: 0; }
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .phase-head h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .phase-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .phase-ratio {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* ===================================================================== */
+    /* SCANNABLE TASK CARD GRID (2 COLUMNS DESKTOP, 1 COLUMN MOBILE)         */
+    /* ===================================================================== */
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .task-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lift);
+    }
+    .task-card.is-done {
+      background: #fafcfd;
+      border-color: #d7e5dc;
+    }
+    .task-card-top {
+      padding: 14px 16px 12px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .id-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+    }
+    .st-todo { background: var(--surface-muted); color: var(--ink-secondary); border-color: var(--border); }
+    .st-in_progress { background: var(--amber-soft); color: var(--amber-ink); border-color: var(--amber-border); }
+    .st-blocked { background: var(--red-soft); color: var(--red-ink); border-color: var(--red-border); }
+    .st-done { background: var(--green-soft); color: var(--green-ink); border-color: var(--green-border); }
+
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .task-title:hover { color: var(--accent); }
+    .task-card.is-done .task-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .task-summary {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Compact Visual Preview Strip Inside Cards With Visual Guides */
+    .card-thumb-btn {
+      appearance: none;
+      width: 100%;
+      padding: 6px;
+      margin-top: 2px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .card-thumb-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .card-thumb-img {
+      width: 112px;
+      height: 52px;
+      object-fit: cover;
+      object-position: left center;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      flex: 0 0 auto;
+    }
+    .card-thumb-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .card-thumb-title {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1px;
+    }
+    .card-thumb-sub {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Micro Indicators Row (Step Progress + Budget Tip + Logged Note) */
+    .card-indicators {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .ind-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+    .ind-tip { color: var(--amber-ink); }
+    .ind-note { color: var(--accent); }
+    .ind-steps-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--surface-muted);
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ind-steps-fill {
+      height: 100%;
+      background: var(--green);
+      display: block;
+    }
+
+    /* Card Action Footer */
+    .task-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface-hover);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .card-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ===================================================================== */
+    /* TAB 2: VISUAL GUIDES GALLERY                                          */
+    /* ===================================================================== */
+    .section-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-intro h2 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .section-intro p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .visual-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .visual-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lift);
+    }
+    .visual-img-wrap {
+      display: block;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      cursor: zoom-in;
+    }
+    .visual-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7.3;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .visual-card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+    .visual-card-body h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .visual-card-body p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .visual-card-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-hover);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* TAB 3 & 4: BLUEPRINTS, SPEC FORM, TITLE & SHOPPING KIT                */
+    /* ===================================================================== */
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .surface-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .surface-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .surface-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .blueprint-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .blueprint-card-head {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .blueprint-card-head h3 {
+      margin: 0 0 3px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .blueprint-card-head p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .blueprint-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      object-fit: contain;
+      border-top: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 0.14s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+
+    /* Shopping Kit Checklist inside Title & Panel / Budget */
+    .kit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .kit-item:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .kit-item.checked { background: var(--green-soft); border-color: var(--green-border); }
+    .kit-item input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+    .kit-name { font-size: 0.84rem; font-weight: 700; color: var(--ink); display: block; }
+    .kit-item.checked .kit-name { text-decoration: line-through; color: var(--green-ink); }
+    .kit-detail { font-size: 0.77rem; color: var(--muted); display: block; margin-top: 2px; }
+    .kit-price { font-size: 0.76rem; font-weight: 700; color: var(--ink-secondary); white-space: nowrap; margin-left: auto; }
+
+    /* Title Cards */
+    .title-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .title-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .title-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .title-card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .title-card-main {
+      font-size: 0.89rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .title-card-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===================================================================== */
+    /* FOCUSED TASK DETAIL SHEET (WITH INTERACTIVE STEP CHECKLIST)           */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-dialog);
+      padding: 24px 26px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.14rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .modal-visual {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .diskarte-tip {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: var(--amber-ink);
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+    .step-checklist {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .step-row:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .step-row.done { background: var(--green-soft); border-color: var(--green-border); color: var(--green-ink); }
+    .step-row.done span { text-decoration: line-through; opacity: 0.85; }
+    .step-row input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+    .step-idx {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 20px;
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .check-good {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      color: var(--green-ink);
+    }
+    .check-bad {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      color: var(--red-ink);
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .modal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .empty-state p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+
+    footer {
+      max-width: 1180px;
+      margin: 36px auto 28px;
+      padding: 16px 24px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      background: var(--surface-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+
+    /* ===================================================================== */
+    /* RESPONSIVE BREAKPOINTS (TABLET & 390px MOBILE)                        */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .command-bar { grid-template-columns: 1fr; gap: 14px; }
+      .quick-meta { padding-left: 0; border-left: none; padding-top: 12px; border-top: 1px solid var(--border); }
+      .blueprint-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .task-grid, .visual-grid, .kit-list { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .filter-controls { width: 100%; }
+      .search-wrap { flex: 1 1 180px; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 10px 14px 0; }
+      main { padding: 0 14px; margin-top: 16px; }
+      footer { padding: 14px 14px 0; }
+      .brand-sub { max-width: 240px; }
+      .nav-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .nav-tab { justify-content: center; padding: 7px 8px; font-size: 0.8rem; }
+      .check-row, .modal-controls { grid-template-columns: 1fr; }
+      .modal-sheet { padding: 18px 16px; }
+      .card-thumb-img { width: 88px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo-mark" aria-hidden="true">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-row">
+              <h1 class="brand-title">SOLTRIKE Ops Hub</h1>
+              <span class="meta-tag meta-tag-green tabular" id="progressPill">0 / 16 done</span>
+            </div>
+            <div class="brand-sub">Manila BEMAC 68VM · Solar-First, Predictive Battery &amp; Anti-Tamper</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn" id="btnExport" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export JSON
+          </button>
+          <button class="btn" id="btnImport" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import
+          </button>
+          <input type="file" id="fileImport" accept="application/json" style="display:none" />
+          <button class="btn btn-primary" id="btnNewTaskModal" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Task
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Hub Navigation">
+        <button class="nav-tab active" data-tab="tasks" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          Tasks <span class="nav-count" id="navTaskCount">16</span>
+        </button>
+        <button class="nav-tab" data-tab="visuals" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Visual Guides <span class="nav-count">11</span>
+        </button>
+        <button class="nav-tab" data-tab="bemac" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          Blueprints <span class="nav-count">4</span>
+        </button>
+        <button class="nav-tab" data-tab="paper" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Title, Kit &amp; DP1 <span class="nav-count">23</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: CENTRALIZED TASK BOARD -->
+    <section id="tab-tasks" class="panel active">
+      <!-- Centralized Operational Summary & Status Filter Bar -->
+      <div class="command-bar" aria-label="Operations Summary">
+        <div class="progress-block">
+          <div class="progress-head">
+            <span class="progress-title">Overall Progress</span>
+            <span class="progress-numbers tabular" id="progressDetail">0% complete · 0 / 16 tasks</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="prog-seg prog-done" id="segDone" style="width:0%"></div>
+            <div class="prog-seg prog-active" id="segActive" style="width:0%"></div>
+            <div class="prog-seg prog-blocked" id="segBlocked" style="width:0%"></div>
+          </div>
+          <div class="status-strip" id="statusStrip" role="group" aria-label="Filter by status"></div>
+        </div>
+
+        <div class="quick-meta">
+          <div class="meta-line">
+            <span>Locked Title</span>
+            <span class="meta-tag meta-tag-green">SOLTRIKE · 9 Dec</span>
+          </div>
+          <div class="meta-line">
+            <span>Remaining Hardware Kit</span>
+            <span class="meta-tag meta-tag-amber tabular" id="kitSummaryTag">~₱1.9k–₱3.9k / ≤₱10k cap</span>
+          </div>
+          <div class="quick-jumps">
+            <button class="btn btn-sm" type="button" onclick="switchTab('visuals')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m21 15-5-5L5 21"/></svg>
+              11 Visual Guides
+            </button>
+            <button class="btn btn-sm" type="button" onclick="switchTab('paper', 'kitAnchor')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Shopping Kit
+            </button>
+            <button class="btn btn-sm" type="button" onclick="switchTab('bemac')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              4 B&amp;W Blueprints
+            </button>
+            <a class="btn btn-sm btn-accent" href="downloads/SOLTRIKE_Predictive_Analytics_Defense.pptx" download style="text-decoration:none;">
+              Defense PPTX
+            </a>
+            <a class="btn btn-sm" href="SOLTRIKE_ML_DIP_PRESENTATION.html" target="_blank" rel="noopener" style="text-decoration:none;">
+              Slide Viewer
+            </a>
+            <a class="btn btn-sm" href="SOLTRIKE_SPEAKER_SCRIPT.html" target="_blank" rel="noopener" style="text-decoration:none;">
+              Scripts (EN/TL)
+            </a>
+            <a class="btn btn-sm" href="SOLTRIKE_QNA_CHEATSHEET.html" target="_blank" rel="noopener" style="text-decoration:none;">
+              Q&amp;A Sheet
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase, Search & Assignee Filters -->
+      <div class="filter-bar">
+        <div class="phase-pills" id="phasePills" role="group" aria-label="Filter by phase">
+          <button class="filter-pill active" data-phase="all" type="button">All Phases</button>
+          <button class="filter-pill" data-phase="phase1" type="button">1 · Remote &amp; Paper</button>
+          <button class="filter-pill" data-phase="phase2" type="button">2 · Alpha Bench</button>
+          <button class="filter-pill" data-phase="phase3" type="button">3 · Beta BEMAC + LTO</button>
+        </div>
+        <div class="filter-controls">
+          <div class="search-wrap">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" id="searchInput" type="search" placeholder="Search tasks, parts, pins…" aria-label="Search tasks" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct 1-Click Team Member Filter Strip (Shows Own + All Team Tasks) -->
+      <div class="member-bar" id="memberBar" role="group" aria-label="Filter by team member"></div>
+
+      <div id="taskGroups"></div>
+    </section>
+
+    <!-- TAB 2: VISUAL FIELD GUIDES -->
+    <section id="tab-visuals" class="panel">
+      <div class="section-intro">
+        <div>
+          <h2>Hardware Visual Field Guides</h2>
+          <p>Click any illustration to zoom fullscreen, or open its linked task for step-by-step checkmarks and recorded notes.</p>
+        </div>
+        <button class="btn" type="button" onclick="switchTab('tasks')">Back to Tasks</button>
+      </div>
+      <div class="visual-grid" id="visualGrid"></div>
+    </section>
+
+    <!-- TAB 3: SOLTRIKE BLUEPRINTS & PRE-LTO MEASUREMENTS -->
+    <section id="tab-bemac" class="panel">
+      <div class="section-intro">
+        <div>
+          <h2>SOLTRIKE Compact B&amp;W PUP Manuscript Diagrams</h2>
+          <p>All 4 figures rebuilt in compact A4-proportioned black &amp; white (PUP IPO standard, zero stretched boxes, ready for Google Docs manuscript borders). Click any sheet to zoom.</p>
+        </div>
+        <button class="btn" type="button" onclick="switchTab('tasks')">Back to Tasks</button>
+      </div>
+
+      <div class="blueprint-grid">
+        <article class="blueprint-card">
+          <div class="blueprint-card-head">
+            <div>
+              <h3>Mechanical Layout — BEMAC 68VM</h3>
+              <p>Fits 2,134 × 1,385 mm canopy with zero overhang; custom J-clamp for all-in-one body.</p>
+            </div>
+            <button class="btn btn-sm" type="button" onclick="openZoom('ops-visuals/BEMAC_68VM_MECHANICAL_INTEGRATION.png')">Zoom</button>
+          </div>
+          <img class="blueprint-img" src="ops-visuals/BEMAC_68VM_MECHANICAL_INTEGRATION.png" alt="SOLTRIKE BEMAC 68VM Mechanical Layout" onclick="openZoom(this.src)" />
+        </article>
+
+        <article class="blueprint-card">
+          <div class="blueprint-card-head">
+            <div>
+              <h3>Electrical &amp; IoT Architecture</h3>
+              <p>Solar-first charging, isolated VAWT, YHDC HSTS016L-100A split-core sensor &amp; cloud backend.</p>
+            </div>
+            <button class="btn btn-sm" type="button" onclick="openZoom('ops-visuals/BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png')">Zoom</button>
+          </div>
+          <img class="blueprint-img" src="ops-visuals/BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png" alt="SOLTRIKE Electrical and IoT Architecture" onclick="openZoom(this.src)" />
+        </article>
+
+        <article class="blueprint-card">
+          <div class="blueprint-card-head">
+            <div>
+              <h3>Revised Conceptual Framework (IPO)</h3>
+              <p>Manila BEMAC only, solar-first harvesting, empirical VAWT, ≤₱50k cap, EE &amp; LTO reviews.</p>
+            </div>
+            <button class="btn btn-sm" type="button" onclick="openZoom('ops-visuals/SOLAIR_REVISED_CONCEPTUAL_FRAMEWORK.png')">Zoom</button>
+          </div>
+          <img class="blueprint-img" src="ops-visuals/SOLAIR_REVISED_CONCEPTUAL_FRAMEWORK.png" alt="SOLTRIKE Revised Conceptual Framework" onclick="openZoom(this.src)" />
+        </article>
+
+        <article class="blueprint-card">
+          <div class="blueprint-card-head">
+            <div>
+              <h3>System Process &amp; Anti-Tamper FSM</h3>
+              <p>Compact B&amp;W: Starts at 00: DISARMED (0 V OFF), orthogonal routing, charging status &amp; low-SOC alerts.</p>
+            </div>
+            <button class="btn btn-sm" type="button" onclick="openZoom('ops-visuals/SOLAIR_REVISED_PROCESS_FLOWCHART.png')">Zoom</button>
+          </div>
+          <img class="blueprint-img" src="ops-visuals/SOLAIR_REVISED_PROCESS_FLOWCHART.png" alt="SOLTRIKE Revised System Process Flowchart" onclick="openZoom(this.src)" />
+        </article>
+      </div>
+
+      <div class="surface-card">
+        <div class="surface-head">
+          <div>
+            <h2>BEMAC Pre-Beta &amp; LTO Measurements</h2>
+            <p class="surface-sub">Log these during physical dry-fit on the Manila BEMAC unit (auto-saved locally).</p>
+          </div>
+          <button class="btn btn-sm" type="button" onclick="openTask('P3-1')">Open Clamp Guide #7</button>
+        </div>
+        <div class="spec-grid" id="bemacForm"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOCKED TITLE, SHOPPING KIT & DP1 TRACKER -->
+    <section id="tab-paper" class="panel">
+      <div class="surface-card" id="kitAnchor">
+        <div class="surface-head">
+          <div>
+            <h2>Remaining Alpha + Beta Shopping Kit (≤₱10,000 Cap)</h2>
+            <p class="surface-sub">Check items off as ordered/delivered. Total stays ~₱1,860–₱3,950 — well inside your ₱50,000 thesis ceiling.</p>
+          </div>
+          <span class="meta-tag meta-tag-amber tabular" id="kitCountBadge">0 / 5 acquired</span>
+        </div>
+        <div class="kit-list" id="kitList"></div>
+      </div>
+
+      <div class="surface-card">
+        <div class="surface-head">
+          <div>
+            <h2>Official Locked Thesis Title &amp; Archive</h2>
+            <p class="surface-sub">Group vote confirmed 9 Dec 2026. Propagated to all 4 diagrams, User Manual PDF v1.1, Beta packet, and manuscript-app.</p>
+          </div>
+          <button class="btn btn-sm" id="btnCopyTitle" type="button">Copy Locked Title</button>
+        </div>
+        <div id="titleList"></div>
+      </div>
+
+      <div class="surface-card">
+        <div class="surface-head">
+          <div>
+            <h2>Manila-Only Cleanup &amp; Consolidated Research Archive</h2>
+            <p class="surface-sub">All handoff evidence, TSU/UPD BEMAC studies, Engr. Piao email, and DP1 matrix now live in one folder.</p>
+          </div>
+        </div>
+        <p style="font-size:0.86rem;margin:0 0 8px;"><strong>Consolidated Archive:</strong> <code>docs/thesis-operations/research-handoff/</code> (includes <code>_Revisions (DP1).md</code> &amp; <code>SOLAIR_PHYSICAL_FINDINGS_AND_MEASUREMENTS_REGISTER.md</code>)</p>
+        <p style="font-size:0.86rem;margin:0 0 8px;"><strong>Manuscript PDF Manila-Only Pages:</strong> Pages 18, 28, 34 (SOP 1), 35, 40, 50, 80, 113</p>
+        <p style="font-size:0.86rem;margin:0;"><strong>App Cleaned:</strong> <code>src/map-reference.ts</code>, <code>src/help-topics.ts</code>, <code>src/content/solair-user-manual.json</code> &amp; regenerated 9-page PDF</p>
+      </div>
+
+      <div class="surface-card">
+        <h2>Team &amp; Adviser Follow-Up Notes</h2>
+        <p class="surface-sub">Saved locally in browser — export JSON to share updates with teammates.</p>
+        <div class="field" style="margin-top:12px;">
+          <textarea id="panelNotes" style="min-height:110px;" placeholder="Log EE consultation remarks, LTO office notes, or adviser feedback here…"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Saved locally in browser · Export JSON to sync with teammates</span>
+    <span id="saveStamp">Physical hardware PASS always requires real logged readings in CPE Lab</span>
+  </footer>
+
+  <!-- Focused Task Detail Dialog -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-meta">
+            <span class="id-code" id="mId"></span>
+            <span class="status-badge" id="mStatusPill"></span>
+            <span class="owner-pill" id="mPhaseLabel"></span>
+          </div>
+          <h2 id="mTitle"></h2>
+        </div>
+        <button class="btn" id="mClose" type="button">Close</button>
+      </div>
+      <div id="mVisualWrap"></div>
+      <div id="mDiskarte" class="diskarte-tip" style="display:none;"></div>
+      <ul id="mSteps" class="step-checklist"></ul>
+      <div class="check-row" id="mChecks">
+        <div class="check-good">
+          <div class="check-label">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Looks Right
+          </div>
+          <span id="mGood"></span>
+        </div>
+        <div class="check-bad">
+          <div class="check-label">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Stop / Redo
+          </div>
+          <span id="mBad"></span>
+        </div>
+      </div>
+      <div class="modal-controls">
+        <div class="field">
+          <label for="mOwner">Assigned To</label>
+          <select id="mOwner">
+            <option value="All Team">All Team</option>
+            <option value="Ralph">Ralph</option>
+            <option value="John Carlo">John Carlo</option>
+            <option value="Diana Mae">Diana Mae</option>
+            <option value="Diane Jasmine">Diane Jasmine</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mStatus">Status</label>
+          <select id="mStatus">
+            <option value="todo">Todo</option>
+            <option value="in_progress">In Progress</option>
+            <option value="blocked">Blocked / Waiting</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mNotes">Recorded Readings / Notes</label>
+        <textarea id="mNotes" placeholder="Log voltage, ohms, date, order tracking, or blocker notes…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Dialog -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-sheet" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="addHeading">
+      <div class="modal-head">
+        <h2 id="addHeading">Add Task / Follow-Up</h2>
+        <button class="btn" id="addClose" type="button">Cancel</button>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="newTitle">Task Title</label>
+        <input id="newTitle" placeholder="e.g. Confirm EE solar review schedule" />
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="newSummary">Short 1-Line Summary</label>
+        <input id="newSummary" placeholder="e.g. Bring printed electrical sheet and 1-page checklist" />
+      </div>
+      <div class="modal-controls" style="border:none;padding-top:0;">
+        <div class="field">
+          <label for="newPhase">Phase</label>
+          <select id="newPhase">
+            <option value="phase1">1 · Remote &amp; Paper</option>
+            <option value="phase2" selected>2 · Alpha Bench</option>
+            <option value="phase3">3 · Beta BEMAC + LTO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newOwner">Assignee</label>
+          <select id="newOwner">
+            <option value="All Team">All Team</option>
+            <option value="Ralph">Ralph</option>
+            <option value="John Carlo">John Carlo</option>
+            <option value="Diana Mae">Diana Mae</option>
+            <option value="Diane Jasmine">Diane Jasmine</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label for="newSteps">Steps (one per line)</label>
+        <textarea id="newSteps" placeholder="Step 1…&#10;Step 2…"></textarea>
+      </div>
+      <button class="btn btn-primary" id="btnSaveNew" type="button" style="width:100%;">Save Task</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeZoom()">
+    <button class="lb-close" type="button" onclick="closeZoom()">Close (Esc)</button>
+    <div id="zoomImgWrap" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <script>
+    const KEY = 'solair_hub_clean_v2';
+
+    const STATUS_META = {
+      todo: { label: 'Ready', cls: 'st-todo', next: 'in_progress', nextBtn: 'Start' },
+      in_progress: { label: 'In Progress', cls: 'st-in_progress', next: 'done', nextBtn: 'Mark Done' },
+      blocked: { label: 'Blocked', cls: 'st-blocked', next: 'in_progress', nextBtn: 'Resume' },
+      done: { label: 'Done', cls: 'st-done', next: 'todo', nextBtn: 'Reopen' }
+    };
+
+    const STATUS_ICON = {
+      todo: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>',
+      in_progress: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+      blocked: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      done: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+
+    const TASKS = [
+      // Phase 1
+      {
+        id: 'P1-1', phase: 'phase1', owner: 'All Team', status: 'in_progress',
+        title: 'Title LOCKED (SOLTRIKE) & handoff archived — schedule EE consult',
+        summary: 'All 23 DP1 items + TSU/UPD research now in one folder. Next: confirm optional 5 V USB port and book licensed EE solar review.',
+        steps: [
+          'DONE (9 Dec): Official title locked by group vote — "SOLTRIKE: Solar Energy Harvesting with Predictive Battery Analytics and Edge-Computed Anti-Tamper IoT Monitoring for Manila Commuter E-Trikes".',
+          'DONE (9 Dec): All 23 DP1 items + previous research handoff (TSU/UPD BEMAC studies, Engr. Piao email, physical findings register) consolidated in docs/thesis-operations/research-handoff/.',
+          'Confirm whether to keep optional 5 V USB phone port & schedule licensed Electrical Engineer (EE) solar/switching consultation using DP1_FEASIBILITY_AND_EE_CONSULTATION_BRIEF.md.'
+        ],
+        good: 'SOLTRIKE locked, all evidence consolidated in one folder, and EE consultation scheduled.',
+        bad: 'Entering Beta BEMAC charging without EE and Motorpool technician review.'
+      },
+      {
+        id: 'P1-2', phase: 'phase1', owner: 'Ralph', status: 'in_progress',
+        title: 'Run live Google Docs DP1 revision batch in Manuscript App',
+        summary: 'Manuscript app verified (126/126 tests). Apply locked SOLTRIKE title, 8 Manila-only PDF pages, 4 diagrams & 2023+ citations.',
+        steps: [
+          'DONE (8–9 Dec): Manuscript app located, Panel Follow-Up updated with locked SOLTRIKE title + 23 DP1 items + 1-click briefs, rebuilt & passed 126/126 automated tests (desktop + mobile Chromium).',
+          'Open manuscript-app (port 4786) on host laptop with active Google Drive + ChatGPT session to apply SOLTRIKE title, Manila-only cleanup (8 PDF pages), 4 new SOLTRIKE diagrams, and 2023+ citations.',
+          'Finish live private image-insertion adapter check & 4-member shared-host sign-in check, then verify exported PDF at print size.'
+        ],
+        good: 'PUP THESIS LAYOUT untouched; exported PDF verified at print size.',
+        bad: 'Editing adviser master directly without a backup or using pre-2023 citations.'
+      },
+      {
+        id: 'P1-3', phase: 'phase1', owner: 'Ralph', status: 'in_progress',
+        title: 'Deploy permanent $0 Railway + Supabase HTTPS cloud before F2F',
+        summary: 'SOP 4.5 latency, charging status, low-SOC alerts, User Manual PDF v1.1 & LTE bugs are DONE in code. Deploy right before bench day.',
+        steps: [
+          'DONE in code (8–9 Dec): SOP 4.5 wireless latency, Sir Racusa charging status/time indicator, Sir Cansino critical/warning battery alerts + 2-bar TTE logging, Manila map/help, USB+LTE bug fix, and SOLTRIKE User Manual PDF v1.1.',
+          'Create fresh Supabase Postgres project and Railway Node 24 service (see docs/RAILWAY_SUPABASE.md) right before face-to-face testing.',
+          'Verify HTTPS /api/health shows database=PostgreSQL and realtime=subscribed, then point ESP32 LTE to the permanent URL.'
+        ],
+        good: 'One permanent HTTPS URL for phones & ESP32 LTE (no expiring QuickTunnels).',
+        bad: 'Running Alpha/Beta demos on temporary trycloudflare links.'
+      },
+      {
+        id: 'P1-4', phase: 'phase1', owner: 'Diana Mae', status: 'in_progress',
+        title: 'Route Manila Motorpool permission letter & property-damage waiver',
+        summary: 'SOLTRIKE letter & zero-drill liability waiver are drafted. Fill names/dates, get adviser sign-off, and submit to Motorpool.',
+        steps: [
+          'Fill names & dates in docs/thesis-operations/BETA_PERMISSIONS_WAIVER_LTO_PACKET.md.',
+          'Get Thesis Adviser and Chairperson endorsement signatures.',
+          'Submit Permission Letter + Waiver to Manila Motorpool / TODA leadership.'
+        ],
+        good: 'Signed zero-drill permission & liability waiver ready before Beta.',
+        bad: 'Mounting hardware on a BEMAC without signed beneficiary permission.'
+      },
+      {
+        id: 'P1-5', phase: 'phase1', owner: 'John Carlo', status: 'todo',
+        title: 'Order remaining Alpha + Beta parts (~₱1,860–₱3,950 total)',
+        summary: 'Unified HSTS016L-100A sensor, cut-ready MC4 cable, 10×38 1000 VDC fuses, 2P battery breaker, XT90-S & ring lugs for shunt big screws.',
+        diskarte: 'Budget Cap Diskarte (≤₱10k Remaining): Total remaining hardware stays ~₱1,860–₱3,950! Do NOT buy a ₱1,500+ heavy lug crimper for 2 shunt wires (auto-electrical shop crimps for ₱20–₱50, or DIY with regular pliers using Visual Guide #8). Order YHDC HSTS016L-100A ONCE so it works for BOTH Alpha and BEMAC Beta!',
+        steps: [
+          'Order YHDC HSTS016L-100A (Φ16 mm split-core DC/AC Hall, +5 V, 2.5±0.625 V, ₱650–₱1,200 — NEVER buy AC-only SCT-013!).',
+          'Buy 1 ready-made factory-crimped MC4 extension cable pair (4–6 mm², ₱250–₱450) and cut cleanly in half.',
+          'Measure shunt BIG SCREW thread diameter (M6 vs M8) and buy 2× copper ring lugs (have local auto-shop crimp for ₱20–₱50, or DIY with regular pliers — Guide #8).',
+          'Buy 1× TOMZN 2P 16 A or 20 A DC MCB (₱160–₱250) as your dedicated 48 V bench battery ON/OFF switch (+ optional XT90-S anti-spark plug ₱90–₱150 — SOLDER ONLY, see Guide #9!).',
+          'Buy 2× "10x38 1000V DC fuse holder" sets on Shopee/Lazada PH (₱130–₱200/set): one 2 A (PZEM VB+) and one 5 A or 6 A (DC-DC IN+) — easy local solar-shop stock, way over 60 VDC!'
+        ],
+        good: 'Every part fits 12 AWG cleanly without shaving strands or buying overpriced single-use tools.',
+        bad: 'Buying anonymous 250 VAC glass fuses, AC-only SCT-013, or another bare-hole ACS breakout.'
+      },
+      {
+        id: 'P1-6', phase: 'phase1', owner: 'Diane Jasmine', status: 'todo',
+        title: 'Schedule licensed EE solar consultation & log switching/TSU review',
+        summary: 'Bring the 1-page EE checklist + SOLTRIKE electrical sheet to a licensed REE/PEE; record signed remarks on solar fusing & TSU EV-board risk.',
+        visual: 'ops-visuals/BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png',
+        visualLabel: 'Blueprint · Electrical Sheet for EE Review',
+        steps: [
+          'Print DP1_FEASIBILITY_AND_EE_CONSULTATION_BRIEF.md (Sec. 5 checklist) and BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png.',
+          'Book a brief consultation with a licensed REE/PEE (faculty or external engineer) on solar protection, 10×38 1000 VDC gPV fuses, and YHDC HSTS016L-100A isolation.',
+          'Confirm EE concurrence on backup-battery/switching non-feasibility (≤₱50k cap) and TSU Engr. Piao\'s 3-year EV control-board interference precaution.',
+          'Save signed EE remarks and consultation date for Chapter 3/4 and Appendix.'
+        ],
+        good: 'Signed licensed EE consultation sheet archived before Beta BEMAC energization.',
+        bad: 'Going into final defense without documented EE review of solar & switching.'
+      },
+      {
+        id: 'P1-7', phase: 'phase1', owner: 'Diana Mae', status: 'todo',
+        title: 'Prepare LTO consultation packet & Manila-only interview summary',
+        summary: 'Ready Document C (LTO checklist) and reconcile the 16 Manila BEMAC driver interview counts (excluding Malabon NWOW) for Ch. 1–3.',
+        steps: [
+          'Prepare Document C in docs/thesis-operations/BETA_PERMISSIONS_WAIVER_LTO_PACKET.md with placeholders ready for post-dry-fit mass & height.',
+          'Check Manila LTO district office consultation procedure alongside Manila Motorpool endorsement.',
+          'Audit baseline interview summary in docs/thesis-operations/research-handoff/ so only the 16 Manila BEMAC drivers + Manila key informant are counted (zero Malabon NWOW).'
+        ],
+        good: 'LTO packet ready to submit right after BEMAC dry-fit; Manila-only denominators verified.',
+        bad: 'Leaving Malabon NWOW driver counts mixed into Manila baseline tables.'
+      },
+
+      // Phase 2
+      {
+        id: 'P2-0', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Install 2P DC ON/OFF breaker & solder XT90-S plug (Stop WAGO sparks)',
+        summary: 'Add one ₱160–₱250 TOMZN 2P DC breaker before WAGOs W1/W2 + optional XT90-S anti-spark plug (SOLDER ONLY — never crimp XT90!).',
+        visual: 'ops-visuals/06_48v_battery_on_off_breaker_antispark.png',
+        visualLabel: 'Visual Guide #6 · 2P Battery Breaker',
+        extraVisual: 'ops-visuals/09_xt90s_antispark_soldering_guide.png',
+        extraVisualLabel: 'Visual Guide #9 · Solder XT90-S (Never Crimp!)',
+        diskarte: 'Safety & Sanity Diskarte: Never poke a live 54.6 V wire into a WAGO again! Add one ₱160–₱250 TOMZN 2P 16 A/20 A DC breaker before W1/W2. If adding an XT90-S anti-spark plug, NEVER crimp it — solder the brass cups with your soldering iron (FEMALE on 48 V Battery, MALE green tip on Breaker/System, see Guide #9)!',
+        steps: [
+          'Keep battery disconnected. Mount one TOMZN 2P 16 A or 20 A DC MCB (250–500 VDC) right before W1 (+) and W2 (−).',
+          'Optional XT90-S plug: follow Guide #9 to SOLDER (never crimp!) FEMALE onto the 48 V battery leads and MALE (green tip) onto the breaker-side leads; verify +48–54.6 V polarity on DMM before mating.',
+          'Land battery (+) (after 15 A main fuse) into breaker TOP IN+, and battery (−) into TOP IN− (breaker OFF); land BOTTOM OUT+ to WAGO W1 (+) and OUT− to W2 (−) permanently.',
+          'Test routine: keep breaker OFF during wiring/USB uploads; unplug USB first, then flip breaker ON for clean spark-free battery power.'
+        ],
+        good: 'WAGO levers stay clamped forever; clean 1-finger ON/OFF toggle with zero WAGO sparks; XT90-S polarity verified positive.',
+        bad: 'Crimping XT90 brass cups with pliers, putting Male pins on live battery, or using a 12 V car toggle switch on 54.6 V DC.'
+      },
+      {
+        id: 'P2-1', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Install cut factory MC4 cable → TOMZN breaker (2-point DMM check)',
+        summary: 'Cut a ready-made MC4 cable, probe bare cut tails FIRST (+42–48 V), unplug, land in breaker, then verify TOP & BOTTOM.',
+        visual: 'ops-visuals/01_mc4_factory_cut_to_breaker.png',
+        visualLabel: 'Visual Guide #1 · 2-Point MC4 Check',
+        diskarte: '2-Point Diskarte: Always probe the bare cut tails with your multimeter FIRST (kept safely apart!) BEFORE landing them in the breaker. That instantly separates a solar/cable fault from a breaker clamp/breaker fault.',
+        steps: [
+          'Keep TOMZN breaker OFF and panels unplugged. Cut the ready-made red & black MC4 extension cable cleanly in half and strip 12 mm.',
+          'TEST #1 (Before Breaker): Keep bare red & black cut tips safely separated on a dry surface, plug factory MC4s into panels in sunlight, and probe the bare tips with DMM (DCV 200) → confirm +42 to +48 VDC.',
+          'UNPLUG the factory MC4s so the wires are dead/safe, land red into TOMZN TOP IN+ and black into TOP IN− (inside metal cage, breaker OFF), and tug-test.',
+          'TEST #2 (On Breaker): Replug MC4s, probe TOP IN+/IN− while OFF (+42–48 V), then with MPT disconnected flip breaker ON and confirm BOTTOM OUT+/OUT− (+42–48 V).'
+        ],
+        good: 'Steady POSITIVE +42 to +48 VDC on cut tails (Test #1), TOP screws while OFF, and BOTTOM screws when ON.',
+        bad: '0 V on cut tails (check panels/series link), negative reading (swap PV wires!), or TOP OK but BOTTOM 0 V (bad breaker).'
+      },
+      {
+        id: 'P2-2', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Fix TOMZN breaker & CNLONQ isolator wires pulling out',
+        summary: 'Back screw open fully so wire/ferrule seats INSIDE the metal cage window (not behind plate), tug-test, and zip-tie strain relief.',
+        visual: 'ops-visuals/02_ferrule_crimp_and_breaker_seating.png',
+        visualLabel: 'Visual Guide #2 · Cage Seating & Ferrules',
+        extraVisual: 'ops-visuals/08_diy_crimping_all_items_with_pliers.png',
+        extraVisualLabel: 'Visual Guide #8 · DIY Ferrule Crimp (Pliers)',
+        diskarte: 'Zero-Cost Check First: Before buying anything, make sure you backed the screw ALL the way open first so the wire sits INSIDE the moving metal cage window (not behind the plate!) and zip-tie the cable nearby for strain relief. If adding 12 mm ferrules without a ferrule crimper, squeeze 2 perpendicular sides with long-nose pliers (Guide #8) — NEVER solder-tin!',
+        steps: [
+          'Turn ALL power OFF (PV breaker, isolator, battery, USB).',
+          'Strip 12 mm straight (if using ferrules: slide fully in and squeeze 2 sides cleanly with long-nose pliers — Guide #8; NEVER solder-tin!).',
+          'Back the breaker/isolator screw fully open and insert wire INSIDE the moving metal cage window.',
+          'Tighten firmly, pull hard by hand (zero slip!), and zip-tie cable 50–80 mm from the terminal.'
+        ],
+        good: 'Wire sits inside metal cage window, passes firm hand tug, and has zip-tie strain relief.',
+        bad: 'Wire slipped behind clamp plate, frayed bare strands, or solder-tinned tips.'
+      },
+      {
+        id: 'P2-3', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Wire 2 thick wires (Big Screws) + 2 thin PZEM wires (Small Screws) on 50 A shunt',
+        summary: 'Crimp 2 copper ring lugs (local shop ₱20–₱50 OR DIY pliers Guide #8), seat flat under the 2 BIG screws, land thin PZEM wires under 2 SMALL screws.',
+        visual: 'ops-visuals/03_shunt_ring_lug_and_sense_stack.png',
+        visualLabel: 'Visual Guide #3 · Shunt Big & Small Screws',
+        extraVisual: 'ops-visuals/08_diy_crimping_all_items_with_pliers.png',
+        extraVisualLabel: 'Visual Guide #8 · DIY Plier Crimping',
+        diskarte: 'No Crimper Needed! Option 1: bring cut wires + shunt to a local car-battery/auto shop to crimp 2 copper ring lugs for ₱20–₱50. Option 2 (DIY): follow Visual Guide #8 using your regular pliers + optional solder peek-hole lock + heat-shrink!',
+        steps: [
+          'Big Screw 1 (left): remove screw + washer, place the copper ring lug of the thick wire from MPT/Solar (−) FLAT directly on the brass block.',
+          'Big Screw 2 (right): place the copper ring lug of the thick wire going to Battery/WAGO (−) FLAT directly on the brass block.',
+          'Put washer + Big Screw ON TOP of each ring eye and tighten solid with a properly sized Phillips #2/#3 screwdriver (never put a washer underneath the ring!).',
+          'Small Inner Screws: fold thin 22 AWG wires 2× inside small fork/ring lugs (Guide #8); land PZEM S− & VB− on Small Screw 1 and PZEM S+ on Small Screw 2.'
+        ],
+        good: 'Ring eyes sit flat on brass under big screws + washers, zero wobble on tug, thin PZEM wires neat on small inner screws.',
+        bad: 'Bare thick wire wrapped under big screw, washer placed UNDER the lug, or frayed copper touching small screws.'
+      },
+      {
+        id: 'P2-4', phase: 'phase2', owner: 'Ralph', status: 'todo',
+        title: 'Upload /off-fix/mem firmware & verify 0 V OFF alarm + LTE fix',
+        summary: 'Pull HCW 5 V jumper & unplug 12 V siren BEFORE USB; flash /off-fix/mem; probe GPIO26/27 = 0.00 V OFF on DT830B; start LTE.',
+        visual: 'ops-visuals/10_esp32_usb_upload_5v_jumper_gpio_check.png',
+        visualLabel: 'Visual Guide #10 · Safe USB & GPIO 0 V Check',
+        steps: [
+          'Flip 48 V 2P Breaker OFF, unplug 12 V siren, and pull HCW 5 V → ESP32 jumper BEFORE plugging USB (never join USB 5 V + HCW 5 V!).',
+          'Upload solair_cpe.ino (/off-fix/mem) in Arduino IDE preserving private solair_config.h, then close Arduino Serial Monitor.',
+          'Connect in CPE Lab (Real Hardware mode), send DISARM, and probe GPIO26/27 to GND on DT830B (DCV 20): MUST read ~0.00 V (stop if 3.3 V!).',
+          'Verify 5 s test pulse (~3.3 V → 0.00 V), click Update LTE address → Start LTE streaming, unplug USB, restore jumper, flip 48 V Breaker ON, and confirm 0 TLS -32512 errors.'
+        ],
+        good: 'GPIO reads 0.00 V when DISARMED, 5 s siren cuts off cleanly, and zero TLS -32512 errors.',
+        bad: 'Connecting 12 V siren before verifying 0.00 V OFF or joining USB 5 V with HCW 5 V.'
+      },
+      {
+        id: 'P2-5', phase: 'phase2', owner: 'Ralph', status: 'todo',
+        title: 'Wire & calibrate YHDC HSTS016L-100A + verify PZEM (No Lab Gear)',
+        summary: 'Drop 4 wires onto existing 5V/GND/OU1 → ADS1115 A1, loop 5× in Alpha, calibrate with DT830B 10A jack + 12 V load.',
+        visual: 'ops-visuals/05_hsts016l_wiring_and_ampere_turns_cal.png',
+        visualLabel: 'Visual Guide #5 · HSTS016L & DT830B Cal',
+        diskarte: 'Drop-In + Zero-Lab Calibration: Connects straight into your existing 5V, GND & OU1 (2×10 kΩ divider → ADS1115 A1) with ZERO board redesign! Loop 12 AWG 5× through the 16 mm window in Alpha (31.25 mV/A sharp) and calibrate with your own DT830B 10A jack + 1–2 A 12 V load!',
+        steps: [
+          'Keep retired ACS758 unplugged. Connect HSTS016L-100A: RED → +5V (HCW), BLK → Logic GND, YEL → OU1 (before 2×10 kΩ divider → ADS1115 A1), tape WHT (2.5V Ref).',
+          'Verify stable zero: ~2.50 V at OU1 and ~1.25 V at ADS1115 A1 (30 samples, no drift).',
+          'Loop a safe 1–2 A 12 V test wire 5× through the 16 mm jaw in series with your DT830B (10A jack) in both (+) and (−) directions (1.5 A × 5 = ±7.5 A reference!).',
+          'Verify PZEM-017 replies over RS485 and matches DMM battery voltage, then enable calibrated flags (unlocks live SOC/TTE, charging status & low-battery alerts).'
+        ],
+        good: 'Zero sits steady at ~1.25 V on A1, multi-turn slope matches DT830B 10A meter, PZEM matches DMM bus voltage.',
+        bad: 'Buying AC-only SCT-013, leaving split-core clasp half-open, or passing both (+) and (−) wires together.'
+      },
+      {
+        id: 'P2-6', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Install 10×38 1000 VDC fuses & run daylight solar test (MPT-7210A)',
+        summary: 'Snap 2 A & 5 A/6 A 10×38 fuses in 1P holders, wake MPT in sunlight (CNLONQ OFF), lock 39.38 V / 54.60 V / 2.00 A, then charge pack <52 V.',
+        visual: 'ops-visuals/11_mpt7210a_daylight_setup_and_10x38_fuses.png',
+        visualLabel: 'Visual Guide #11 · 10×38 Fuses & MPT Setup',
+        steps: [
+          'Install the two 10×38 mm 1000 VDC gPV solar fuse holders on the (+) branches after WAGO W1 (+): 2 A for PZEM VB+ and 5 A/6 A for DC-DC IN+ (never fuse negative!).',
+          'Keep CNLONQ output OFF. Close TOMZN breaker in daylight so solar wakes MPT display.',
+          'Save & verify settings: 39.38 V Vmp ref, 54.60 V ceiling, 2.00 A cap, 10 Ah, Timer OFF; probe MPT output ≤54.60 V on DT830B.',
+          'Close CNLONQ into partially discharged 48 V pack (< 52 V) and log PV, MPT, PZEM, and HSTS016L net current. Stop immediately if >54.6 V or hot.'
+        ],
+        good: 'Smooth regulated charging ≤ 2.00 A and ≤ 54.6 V logged with "Charging" status in the app.',
+        bad: 'Using 250 VAC glass fuses or raising voltage above 54.6 V to force current into a full battery.'
+      },
+      {
+        id: 'P2-7', phase: 'phase2', owner: 'John Carlo', status: 'todo',
+        title: 'Standalone VAWT 60-sec 200 Ω coil check & hand/drill spin (F2F)',
+        summary: 'No 48 V battery, no fan! Verify probes (~0.5 Ω), test A–B / B–C / C–A on 200 Ω, then ACV 200 hand/drill spin for Ch. 4.',
+        visual: 'ops-visuals/04_vawt_standalone_multimeter_triage.png',
+        visualLabel: 'Visual Guide #4 · VAWT 4-Step Triage',
+        diskarte: 'Crucial Physics Fact: A healthy 3-phase generator ALWAYS shows low ohms (0.5–15 Ω) on DT830B 200 Ω at 0 RPM (no spinning needed!). Touch meter probes together first (~0.5 Ω). If A–B, B–C, C–A still show "1 ." (open) on 200 Ω, there is an internal broken wire/slip-ring — spinning faster will NEVER fix an open circuit!',
+        steps: [
+          'Keep 48 V battery & controller DISCONNECTED. Set DT830B to lowest 200 Ω range and touch probes together first (must drop from "1 ." to ~0.3–0.8 Ω).',
+          'Press probes hard onto clean bare metal of A–B, B–C, C–A (if "1 .", also check 20k Ω and Diode mode both ways to rule out hidden internal diodes).',
+          'Switch to ACV 200, clip/twist probes on A & B, and spin the rotor briskly by hand (or carefully turn the shaft nut with your power drill at low speed). Healthy PMG jumps to 1–10+ VAC.',
+          'If coils pass, test controller DC output (NO 48 V battery!) or a ₱80 3-phase bridge + bench resistor to log P = V² / R for Chapter 4.'
+        ],
+        good: 'Clear fault verdict (confirmed open-circuit defect OR real loaded watts for Chapter 4).',
+        bad: 'Checking coils on 20k Ω scale (where 1 Ω looks like 0.00) or connecting controller to 48 V battery.'
+      },
+      {
+        id: 'P2-8', phase: 'phase2', owner: 'Diane Jasmine', status: 'todo',
+        title: 'Log Alpha SOP 4.1–4.5 test sheets, confusion matrix & export CSVs',
+        summary: 'Lead Alpha bench data logging: CPE power draw, IP65 check, solar/wind, ≥10 normal/tamper trials, TTE MAE/RMSE & LTE latency.',
+        steps: [
+          'Measure actual CPE 12 V/5 V power draw (replace the 5 V × 2 A assumption).',
+          'Run 4.1 (dust/water check), 4.2 (solar + wind log), 4.3 (IMU + lid confusion matrix ≥10 normal / ≥10 tamper).',
+          'Run 4.4 (frozen TTE vs actual reserve MAE/RMSE) and 4.5 (USB-free uptime + 30-event latency).',
+          'Export all CPE Lab JSON/CSV logs and freeze single final schematic & BOM.'
+        ],
+        good: 'All 5 SOP 4 protocols logged from real hardware in the app.',
+        bad: 'Mixing demo data or skipping held-out false-alarm tests.'
+      },
+
+      // Phase 3
+      {
+        id: 'P3-1', phase: 'phase3', owner: 'All Team', status: 'todo',
+        title: 'Fabricate custom zero-drill clamps, dry-fit on BEMAC & file LTO',
+        summary: 'BEMAC has an all-in-one body (no factory roof bolts). Measure ledge depth, build J-clamps (₱600–₱1,500), weigh & file LTO.',
+        visual: 'ops-visuals/07_bemac_custom_jclamp_roof_mount.png',
+        visualLabel: 'Visual Guide #7 · Custom J-Clamp Mount',
+        steps: [
+          'Photograph stock BEMAC with Motorpool rep; measure underside canopy ledge depth (mm) at 4–6 clamp spots & confirm steel-backed vs. hollow fiberglass (no factory roof bolts exist on BEMAC all-in-one body).',
+          'Fabricate 4–6 adjustable 2-piece J-clamps at a local welding shop (~₱600–₱1,500) OR build DIY M8 threaded-rod sandwich clamps (~₱400–₱800) with 3–5 mm rubber grip pads + M8 nyloc locknuts (see Visual Guide 7).',
+          'Weigh complete assembly on a borrowed scale, mount 4040 solar rack cleanly with zero overhang, and fill remaining TBD measurements in the "Blueprints" tab.',
+          'Submit LTO consultation packet + fitment photos and save official LTO response for SOP 1.4.'
+        ],
+        good: 'Zero roof overhang, rock-solid rubber-lined clamps near pillar corners (passes shake-test), official LTO consultation result archived.',
+        bad: 'Drilling/welding the BEMAC canopy, bare steel scratching fiberglass, plain non-locking nuts, or filing LTO without measured height & weight.'
+      },
+      {
+        id: 'P3-2', phase: 'phase3', owner: 'Diane Jasmine', status: 'todo',
+        title: 'Run supervised BEMAC Beta, SOP 3 surveys & finalize Chapters 4–5',
+        summary: 'Connect only with technician/EE limits (respect TSU 3-yr EV-board caution), log 2-bar TTE & ISO 25010 surveys, write Ch. 4–5.',
+        visual: 'ops-visuals/BEMAC_68VM_ELECTRICAL_SYSTEM_ARCHITECTURE.png',
+        visualLabel: 'Blueprint · Electrical Architecture',
+        steps: [
+          'Connect to BEMAC pack ONLY with technician-approved limits (never bypass VCU/BMS; verify 10 mm hex busbar fastener & review TSU EV-board risk); else run isolated Beta.',
+          'Restore BEMAC to documented stock condition after testing.',
+          'Collect separate ISO/IEC 25010 surveys from IT experts and Manila TODA members.',
+          'Write Chapters 4–5 in the manuscript app from exported Alpha/Beta logs.'
+        ],
+        good: 'Every Chapter 4–5 metric traced directly to exported real datasets.',
+        bad: 'Combining IT & TODA denominators or mixing Alpha bench with Beta road results.'
+      }
+    ];
+
+    const VISUAL_GUIDES = [
+      { taskId: 'P2-1', title: '1 · Factory MC4 Cable → 2-Point Test → Breaker', sub: 'Cut ready-made cable, probe bare cut tails FIRST, unplug, land in breaker, test TOP & BOTTOM.', img: 'ops-visuals/01_mc4_factory_cut_to_breaker.png' },
+      { taskId: 'P2-2', title: '2 · Stop Breaker Wires Pulling Out', sub: 'Seat wire INSIDE metal cage window + strain relief (correct vs wrong).', img: 'ops-visuals/02_ferrule_crimp_and_breaker_seating.png' },
+      { taskId: 'P2-3', title: '3 · 50 A Shunt Wiring (2 Big Screws + 2 Small Screws)', sub: 'Updated for actual FL-2 shunt: 2 thick ring lugs flat under BIG screws · 2 thin PZEM wires on SMALL screws.', img: 'ops-visuals/03_shunt_ring_lug_and_sense_stack.png' },
+      { taskId: 'P2-7', title: '4 · Wind Turbine (VAWT) 4-Step Bench Check', sub: 'No 48 V battery, no fan! Static 200 Ω → hand/drill AC → bridge → loaded watts.', img: 'ops-visuals/04_vawt_standalone_multimeter_triage.png' },
+      { taskId: 'P2-5', title: '5 · YHDC HSTS016L-100A Wiring & DT830B Calibration', sub: 'Drop-in 4 wires on existing 2×10 kΩ → ADS1115 A1 · 5-turn Alpha / 1-turn BEMAC clip.', img: 'ops-visuals/05_hsts016l_wiring_and_ampere_turns_cal.png' },
+      { taskId: 'P2-0', title: '6 · 48 V Battery ON/OFF Breaker (Stop WAGO Sparks)', sub: 'Add one ₱160–₱250 2P DC breaker before W1/W2 + optional XT90-S anti-spark plug.', img: 'ops-visuals/06_48v_battery_on_off_breaker_antispark.png' },
+      { taskId: 'P3-1', title: '7 · BEMAC Custom Zero-Drill Roof Clamp (All-in-One Body)', sub: 'No factory bolts on BEMAC: local welding-shop 2-piece J-clamp (₱600–₱1,500) or DIY M8 sandwich.', img: 'ops-visuals/07_bemac_custom_jclamp_roof_mount.png' },
+      { taskId: 'P2-3', title: '8 · DIY Crimping With Pliers (Ring Lugs, Ferrules & Fork Lugs)', sub: 'No crimper? Step-by-step plier crimping for every termination type using owned pliers, iron & lighter.', img: 'ops-visuals/08_diy_crimping_all_items_with_pliers.png' },
+      { taskId: 'P2-0', title: '9 · XT90-S Anti-Spark Plug — Soldering Guide (Never Crimp!)', sub: 'XT90-S uses brass solder cups: Female on Battery, Male green tip on System, mated heat-sink trick & DMM check.', img: 'ops-visuals/09_xt90s_antispark_soldering_guide.png' },
+      { taskId: 'P2-4', title: '10 · Safe ESP32 Upload (/off-fix/mem), 5 V Jumper & GPIO 0 V Check', sub: 'Pull HCW 5 V jumper & siren before USB, flash sketch, probe GPIO26/27 = 0.00 V OFF on DT830B.', img: 'ops-visuals/10_esp32_usb_upload_5v_jumper_gpio_check.png' },
+      { taskId: 'P2-6', title: '11 · 10×38 1000 VDC Solar Fuses & MPT-7210A Daylight Setup', sub: 'Snap 2 A & 5 A/6 A fuses in 1P holders, PV-wake MPT (CNLONQ OFF), lock 39.38 V / 54.60 V / 2.00 A.', img: 'ops-visuals/11_mpt7210a_daylight_setup_and_10x38_fuses.png' }
+    ];
+
+    const SHOPPING_KIT = [
+      { id: 'k_hall', name: 'YHDC HSTS016L-100A Split-Core DC/AC Hall Sensor', detail: '+5 V, 2.5±0.625 V out, Φ16 mm hinged window (Alpha 5-turn + Beta 1-turn · NOT SCT-013)', price: '₱650–₱1,200' },
+      { id: 'k_mc4', name: 'Factory-Crimped MC4 Extension Cable Pair (4–6 mm²)', detail: 'Cut cleanly in half so factory MC4s plug into PV and cut ends land in TOMZN breaker', price: '₱250–₱450' },
+      { id: 'k_fuses', name: '2× 10×38 mm 1000 VDC gPV Solar Fuse + 1P DIN Holders', detail: 'One 2 A fuse (PZEM VB+) and one 5 A or 6 A fuse (DC-DC IN+)', price: '₱260–₱400' },
+      { id: 'k_mcb', name: 'TOMZN 2P 16 A / 20 A DC MCB (+ Optional XT90-S Solder Plug)', detail: 'Dedicated 48 V bench battery ON/OFF switch before W1/W2 (XT90-S is SOLDERED — see Guide #9)', price: '₱160–₱400' },
+      { id: 'k_lugs', name: 'Bootlace Ferrules + Copper Ring Lugs (Shunt Big Screws)', detail: 'Measure shunt BIG SCREW thread (M6/M8) · shop crimps for ₱20–₱50 OR DIY pliers (Guide #8)', price: '₱150–₱300' }
+    ];
+
+    const TITLES = [
+      { id: 'S', tag: 'OFFICIAL LOCKED TITLE (Group Vote · 9 Dec 2026)', main: 'SOLTRIKE: SOLAR ENERGY HARVESTING WITH PREDICTIVE BATTERY ANALYTICS AND EDGE-COMPUTED ANTI-TAMPER IOT MONITORING FOR MANILA COMMUTER E-TRIKES', note: 'Approved final thesis title & acronym! Propagated across all 4 diagrams, User Manual PDF v1.1, Beta packet, and manuscript-app briefs.' },
+      { id: 'A', tag: 'Previous Option A · Keep SOLAIR', main: 'SOLAIR: SOLAR ENERGY HARVESTING WITH EMPIRICAL MICRO-WIND FEASIBILITY, PREDICTIVE BATTERY DEPLETION ANALYTICS, AND EDGE-COMPUTED ANTI-TAMPER IOT SYSTEM FOR MANILA COMMUTER E-TRIKES', note: 'Retired in favor of SOLTRIKE (kept here only as historical voting record).' },
+      { id: 'B', tag: 'Previous Option B · SOLGUARD', main: 'SOLGUARD: SOLAR ENERGY HARVESTING, PREDICTIVE BATTERY DEPLETION ANALYTICS, AND EDGE-COMPUTED ANTI-TAMPER IOT MONITORING SYSTEM FOR MANILA COMMUTER E-TRIKES', note: 'Retired in favor of SOLTRIKE.' },
+      { id: 'C', tag: 'Previous Option C · SOLTRAC', main: 'SOLTRAC: SOLAR-ASSISTED ENERGY MONITORING, PREDICTIVE BATTERY DEPLETION, AND EDGE-COMPUTED ANTI-TAMPER IOT SYSTEM FOR COMMUTER E-TRIKES IN MANILA', note: 'Retired in favor of SOLTRIKE.' },
+      { id: 'D', tag: 'Previous Option D · Direct Academic', main: 'DESIGN AND EVALUATION OF A SOLAR ENERGY HARVESTING AND EDGE-COMPUTED ANTI-TAMPER IOT SYSTEM WITH PREDICTIVE BATTERY DEPLETION ANALYTICS FOR MANILA COMMUTER E-TRIKES', note: 'Retired in favor of SOLTRIKE.' }
+    ];
+
+    const BEMAC_SPECS = [
+      { k: 'mass', l: 'Total Prototype Mass (kg on scale)', p: 'Panels 20 kg + rails + boxes' },
+      { k: 'height', l: 'Installed Overall Height (mm)', p: 'Stock 1,820 mm + rack/box' },
+      { k: 'canopy', l: 'BEMAC Canopy Load Rating (kg)', p: 'Confirm w/ Motorpool tech' },
+      { k: 'clamps', l: 'Clamp Ledge Depth (FL/FR/RL/RR mm)', p: 'Measure all 4–6 clamp spots' },
+      { k: 'edge_type', l: 'Canopy Edge Backing (Steel vs Hollow)', p: 'Tap test before fabricating clamps' },
+      { k: 'battbox', l: 'Underseat Battery Box L×W×H (mm)', p: 'Interior clearance & 10 mm bolt thread' },
+      { k: 'drop', l: 'Pillar Conduit Drop Length (mm)', p: 'Roof Power Box → Battery' },
+      { k: 'lto', l: 'LTO Office, Date & Reference #', p: 'Log after BEMAC dry-fit' }
+    ];
+
+    function initState() {
+      const ov = {};
+      TASKS.forEach(t => { ov[t.id] = { status: t.status, owner: t.owner, notes: '' }; });
+      return { ov, custom: [], title: 'S', panelNotes: '', bemac: {}, stepDone: {}, kit: {} };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return initState();
+        const p = JSON.parse(raw);
+        const base = initState();
+        return {
+          ...base,
+          ...p,
+          ov: { ...base.ov, ...(p.ov || {}) },
+          bemac: { ...(p.bemac || {}) },
+          stepDone: { ...(p.stepDone || {}) },
+          kit: { ...(p.kit || {}) },
+          custom: Array.isArray(p.custom) ? p.custom : []
+        };
+      } catch { return initState(); }
+    })();
+
+    let activePhase = 'all';
+    let activeStatus = 'all';
+    let activeMember = 'all';
+    let searchQuery = '';
+    let activeTaskId = null;
+
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      document.getElementById('saveStamp').textContent = 'Saved locally · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getTasks() {
+      return [...TASKS, ...state.custom].map(t => {
+        const o = state.ov[t.id] || {};
+        return { ...t, status: o.status || t.status, owner: o.owner || t.owner, notes: o.notes || '' };
+      });
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function getStepProgress(task) {
+      const total = (task.steps || []).length;
+      const flags = state.stepDone[task.id] || [];
+      let done = 0;
+      for (let i = 0; i < total; i++) {
+        if (flags[i] || (flags[i] === undefined && /^DONE\b/i.test(task.steps[i] || ''))) done++;
+      }
+      return { done, total };
+    }
+
+    function setTaskStatus(id, nextStatus, e) {
+      if (e) e.stopPropagation();
+      state.ov[id] = { ...(state.ov[id] || {}), status: nextStatus };
+      persist();
+      renderTasks();
+      if (activeTaskId === id) {
+        document.getElementById('mStatus').value = nextStatus;
+        syncModalStatusPill(nextStatus);
+      }
+    }
+    window.setTaskStatus = setTaskStatus;
+
+    function switchTab(tabName, scrollId) {
+      document.querySelectorAll('.nav-tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tabName));
+      document.querySelectorAll('.panel').forEach(x => x.classList.toggle('active', x.id === 'tab-' + tabName));
+      if (scrollId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(scrollId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    window.switchTab = switchTab;
+
+    function resetFilters() {
+      activePhase = 'all';
+      activeStatus = 'all';
+      activeMember = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x.dataset.phase === 'all'));
+      renderTasks();
+    }
+    window.resetFilters = resetFilters;
+
+    window.pickMember = m => { activeMember = m; renderTasks(); };
+
+    function renderTasks() {
+      const all = getTasks();
+      const total = all.length;
+      const counts = {
+        all: total,
+        in_progress: all.filter(t => t.status === 'in_progress').length,
+        todo: all.filter(t => t.status === 'todo').length,
+        blocked: all.filter(t => t.status === 'blocked').length,
+        done: all.filter(t => t.status === 'done').length
+      };
+      const pct = total ? Math.round((counts.done / total) * 100) : 0;
+
+      document.getElementById('progressPill').textContent = `${counts.done} / ${total} done`;
+      document.getElementById('navTaskCount').textContent = String(total);
+      document.getElementById('progressDetail').textContent = `${pct}% complete · ${counts.done} / ${total} tasks`;
+      document.getElementById('segDone').style.width = `${total ? (counts.done / total) * 100 : 0}%`;
+      document.getElementById('segActive').style.width = `${total ? (counts.in_progress / total) * 100 : 0}%`;
+      document.getElementById('segBlocked').style.width = `${total ? (counts.blocked / total) * 100 : 0}%`;
+
+      const statusDefs = [
+        { k: 'all', label: 'All', dot: 'dot-all' },
+        { k: 'in_progress', label: 'In Progress', dot: 'dot-in_progress' },
+        { k: 'todo', label: 'Ready', dot: 'dot-todo' },
+        { k: 'blocked', label: 'Blocked', dot: 'dot-blocked' },
+        { k: 'done', label: 'Done', dot: 'dot-done' }
+      ];
+      document.getElementById('statusStrip').innerHTML = statusDefs.map(s => `
+        <button class="stat-btn ${activeStatus === s.k ? 'active' : ''}" type="button" onclick="pickStatus('${s.k}')">
+          <span class="stat-dot ${s.dot}"></span>
+          <span>${s.label}</span>
+          <span class="tabular" style="opacity:0.8;">${counts[s.k]}</span>
+        </button>
+      `).join('');
+
+      const members = ['all', 'Ralph', 'John Carlo', 'Diana Mae', 'Diane Jasmine', 'All Team'];
+      document.getElementById('memberBar').innerHTML = members.map(m => {
+        const label = m === 'all' ? 'Everyone' : m;
+        const cnt = m === 'all'
+          ? total
+          : m === 'All Team'
+            ? all.filter(t => t.owner === 'All Team').length
+            : all.filter(t => t.owner === m).length;
+        return `
+          <button class="member-pill ${activeMember === m ? 'active' : ''}" type="button" onclick="pickMember('${esc(m)}')">
+            <span>${esc(label)}</span>
+            <span class="member-pill-count">${cnt}</span>
+          </button>`;
+      }).join('');
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = all.filter(t => {
+        if (activePhase !== 'all' && t.phase !== activePhase) return false;
+        if (activeStatus !== 'all' && t.status !== activeStatus) return false;
+        if (activeMember !== 'all') {
+          if (activeMember === 'All Team') {
+            if (t.owner !== 'All Team') return false;
+          } else {
+            if (t.owner !== activeMember && t.owner !== 'All Team') return false;
+          }
+        }
+        if (q) {
+          const hay = [t.id, t.title, t.summary || '', t.owner, t.diskarte || '', ...(t.steps || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const phases = [
+        { id: 'phase1', name: 'Phase 1 · Remote & Paper', cap: 'No bench hardware needed' },
+        { id: 'phase2', name: 'Phase 2 · Alpha Bench', cap: 'Off-vehicle 48 V prototype' },
+        { id: 'phase3', name: 'Phase 3 · Beta BEMAC + LTO', cap: 'On-vehicle Manila trials & Chapters 4–5' }
+      ];
+
+      let html = '';
+      for (const ph of phases) {
+        const list = filtered.filter(t => t.phase === ph.id);
+        if (!list.length) continue;
+        const phDone = list.filter(t => t.status === 'done').length;
+        html += `
+          <div class="phase-section">
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h2>${esc(ph.name)}</h2>
+                <span class="phase-caption">${esc(ph.cap)}</span>
+              </div>
+              <span class="phase-ratio tabular">${phDone} / ${list.length} done</span>
+            </div>
+            <div class="task-grid">`;
+
+        for (const t of list) {
+          const meta = STATUS_META[t.status] || STATUS_META.todo;
+          const sp = getStepProgress(t);
+          const stepPct = sp.total ? Math.round((sp.done / sp.total) * 100) : 0;
+          const summary = t.summary || (t.steps && t.steps[0]) || '';
+
+          html += `
+            <article class="task-card ${t.status === 'done' ? 'is-done' : ''}">
+              <div class="task-card-top">
+                <div class="card-meta-row">
+                  <div class="card-badges">
+                    <span class="id-code">${esc(t.id)}</span>
+                    <span class="status-badge ${meta.cls}">${STATUS_ICON[t.status] || ''}${meta.label}</span>
+                  </div>
+                  <span class="owner-pill">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    ${esc(t.owner)}
+                  </span>
+                </div>
+
+                <h3 class="task-title" onclick="openTask('${esc(t.id)}')">${esc(t.title)}</h3>
+                <p class="task-summary">${esc(summary)}</p>
+
+                ${t.visual ? `
+                  <button class="card-thumb-btn" type="button" onclick="openZoom('${esc(t.visual)}')">
+                    <img class="card-thumb-img" src="${esc(t.visual)}" alt="${esc(t.visualLabel || t.title)}" loading="lazy" />
+                    <span class="card-thumb-copy">
+                      <span class="card-thumb-title">${esc(t.visualLabel || 'Visual Reference')}</span>
+                      <span class="card-thumb-sub">Click thumbnail to zoom diagram</span>
+                    </span>
+                  </button>` : ''}
+
+                <div class="card-indicators">
+                  <span class="ind-item tabular">
+                    <span class="ind-steps-bar"><span class="ind-steps-fill" style="width:${stepPct}%"></span></span>
+                    ${sp.done}/${sp.total} steps
+                  </span>
+                  ${t.diskarte ? `<span class="ind-item ind-tip"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Budget Tip</span>` : ''}
+                  ${t.notes && t.notes.trim() ? `<span class="ind-item ind-note"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Has Notes</span>` : ''}
+                </div>
+              </div>
+
+              <div class="task-card-foot">
+                <div class="card-actions-left">
+                  <button class="btn btn-sm" type="button" onclick="openTask('${esc(t.id)}')">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    Steps &amp; Details
+                  </button>
+                  ${t.visual ? `<button class="btn btn-sm btn-quiet" type="button" onclick="openZoom('${esc(t.visual)}')">Zoom Visual</button>` : ''}
+                  ${t.extraVisual ? `<button class="btn btn-sm btn-quiet" type="button" onclick="openZoom('${esc(t.extraVisual)}')">${esc(t.extraVisualLabel ? t.extraVisualLabel.replace(/^Visual Guide #\d+\s*·\s*/, '') : 'Guide #2')}</button>` : ''}
+                </div>
+                <button class="btn btn-sm ${meta.next === 'done' ? 'btn-success' : ''}" type="button" onclick="setTaskStatus('${esc(t.id)}', '${meta.next}', event)">
+                  ${meta.nextBtn}
+                </button>
+              </div>
+            </article>`;
+        }
+        html += '</div></div>';
+      }
+
+      document.getElementById('taskGroups').innerHTML = html || `
+        <div class="empty-state">
+          <p>No tasks match the current phase, status, member, or search filters.</p>
+          <button class="btn btn-primary" type="button" onclick="resetFilters()">Show All Tasks</button>
+        </div>`;
+    }
+
+    window.pickStatus = s => { activeStatus = s; renderTasks(); };
+
+    function syncModalStatusPill(status) {
+      const m = STATUS_META[status] || STATUS_META.todo;
+      const el = document.getElementById('mStatusPill');
+      el.className = 'status-badge ' + m.cls;
+      el.innerHTML = (STATUS_ICON[status] || '') + m.label;
+    }
+
+    function renderModalSteps(task) {
+      const flags = state.stepDone[task.id] || [];
+      document.getElementById('mSteps').innerHTML = (task.steps || []).map((s, idx) => {
+        const checked = flags[idx] !== undefined ? Boolean(flags[idx]) : /^DONE\b/i.test(s);
+        return `
+          <li>
+            <label class="step-row ${checked ? 'done' : ''}">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${esc(task.id)}', ${idx}, this.checked)" />
+              <span class="step-idx">${String(idx + 1).padStart(2, '0')}</span>
+              <span>${esc(s)}</span>
+            </label>
+          </li>`;
+      }).join('');
+    }
+
+    window.toggleStep = (taskId, idx, checked) => {
+      const task = getTasks().find(x => x.id === taskId);
+      if (!task) return;
+      if (!Array.isArray(state.stepDone[taskId])) {
+        state.stepDone[taskId] = (task.steps || []).map(s => /^DONE\b/i.test(s));
+      }
+      state.stepDone[taskId][idx] = checked;
+      persist();
+      renderModalSteps(task);
+      renderTasks();
+    };
+
+    window.openTask = function(id) {
+      const t = getTasks().find(x => x.id === id);
+      if (!t) return;
+      activeTaskId = id;
+      document.getElementById('mId').textContent = t.id;
+      syncModalStatusPill(t.status);
+      document.getElementById('mPhaseLabel').textContent = t.phase === 'phase1' ? 'Phase 1 · Remote' : t.phase === 'phase2' ? 'Phase 2 · Alpha Bench' : 'Phase 3 · Beta BEMAC';
+      document.getElementById('mTitle').textContent = t.title;
+      const mv = document.getElementById('mVisualWrap');
+      let vHtml = '';
+      if (t.visual) vHtml += `<img class="modal-visual" src="${esc(t.visual)}" alt="${esc(t.visualLabel || t.title)}" onclick="openZoom('${esc(t.visual)}')" />`;
+      if (t.extraVisual) vHtml += `<img class="modal-visual" src="${esc(t.extraVisual)}" alt="${esc(t.extraVisualLabel || t.title)}" onclick="openZoom('${esc(t.extraVisual)}')" />`;
+      mv.innerHTML = vHtml;
+      const md = document.getElementById('mDiskarte');
+      if (t.diskarte) { md.textContent = t.diskarte; md.style.display = 'block'; } else { md.style.display = 'none'; }
+      renderModalSteps(t);
+      document.getElementById('mGood').textContent = t.good || '';
+      document.getElementById('mBad').textContent = t.bad || '';
+      document.getElementById('mOwner').value = t.owner;
+      document.getElementById('mStatus').value = t.status;
+      document.getElementById('mNotes').value = t.notes || '';
+      document.getElementById('taskModal').classList.add('open');
+    };
+
+    function closeTaskModal() {
+      document.getElementById('taskModal').classList.remove('open');
+      activeTaskId = null;
+    }
+    document.getElementById('mClose').onclick = closeTaskModal;
+    document.getElementById('taskModal').onclick = e => { if (e.target.id === 'taskModal') closeTaskModal(); };
+
+    ['mOwner', 'mStatus', 'mNotes'].forEach(fid => {
+      document.getElementById(fid).addEventListener(fid === 'mNotes' ? 'input' : 'change', () => {
+        if (!activeTaskId) return;
+        const st = document.getElementById('mStatus').value;
+        state.ov[activeTaskId] = {
+          ...(state.ov[activeTaskId] || {}),
+          owner: document.getElementById('mOwner').value,
+          status: st,
+          notes: document.getElementById('mNotes').value
+        };
+        syncModalStatusPill(st);
+        persist();
+        renderTasks();
+      });
+    });
+
+    function renderVisuals() {
+      document.getElementById('visualGrid').innerHTML = VISUAL_GUIDES.map(g => `
+        <article class="visual-card">
+          <div class="visual-img-wrap" onclick="openZoom('${esc(g.img)}')">
+            <img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy" />
+          </div>
+          <div class="visual-card-body">
+            <h3>${esc(g.title)}</h3>
+            <p>${esc(g.sub)}</p>
+          </div>
+          <div class="visual-card-foot">
+            <span class="id-code">${esc(g.taskId)}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" type="button" onclick="openZoom('${esc(g.img)}')">Zoom Fullscreen</button>
+              <button class="btn btn-sm btn-primary" type="button" onclick="openTask('${esc(g.taskId)}')">Open Steps</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderBemac() {
+      document.getElementById('bemacForm').innerHTML = BEMAC_SPECS.map(f => `
+        <div class="field">
+          <label for="bf_${f.k}">${esc(f.l)}</label>
+          <input id="bf_${f.k}" value="${esc(state.bemac[f.k] || '')}" placeholder="${esc(f.p)}" oninput="saveBemac('${f.k}', this.value)" />
+        </div>
+      `).join('');
+    }
+    window.saveBemac = (k, v) => { state.bemac[k] = v; persist(); };
+
+    function renderKit() {
+      const done = SHOPPING_KIT.filter(k => state.kit[k.id]).length;
+      document.getElementById('kitCountBadge').textContent = `${done} / ${SHOPPING_KIT.length} acquired`;
+      document.getElementById('kitSummaryTag').textContent = `${done}/${SHOPPING_KIT.length} kit · ≤₱10k cap`;
+      document.getElementById('kitList').innerHTML = SHOPPING_KIT.map(item => {
+        const checked = Boolean(state.kit[item.id]);
+        return `
+          <label class="kit-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleKit('${item.id}', this.checked)" />
+            <div style="min-width:0;flex:1;">
+              <span class="kit-name">${esc(item.name)}</span>
+              <span class="kit-detail">${esc(item.detail)}</span>
+            </div>
+            <span class="kit-price tabular">${esc(item.price)}</span>
+          </label>`;
+      }).join('');
+    }
+    window.toggleKit = (id, checked) => { state.kit[id] = checked; persist(); renderKit(); };
+
+    function renderPaper() {
+      renderKit();
+      document.getElementById('titleList').innerHTML = TITLES.map(o => `
+        <div class="title-card ${state.title === o.id ? 'selected' : ''}" onclick="pickTitle('${o.id}')">
+          <div class="title-card-tag">${state.title === o.id ? 'ACTIVE · ' : ''}${esc(o.tag)}</div>
+          <div class="title-card-main">${esc(o.main)}</div>
+          <div class="title-card-note">${esc(o.note)}</div>
+        </div>
+      `).join('');
+      const pn = document.getElementById('panelNotes');
+      pn.value = state.panelNotes || '';
+      pn.oninput = () => { state.panelNotes = pn.value; persist(); };
+    }
+    window.pickTitle = id => { state.title = id; persist(); renderPaper(); };
+
+    document.getElementById('btnCopyTitle').onclick = async () => {
+      const chosen = TITLES.find(x => x.id === state.title) || TITLES[0];
+      try {
+        await navigator.clipboard.writeText(chosen.main);
+        const b = document.getElementById('btnCopyTitle');
+        b.textContent = 'Copied!';
+        setTimeout(() => { b.textContent = 'Copy Locked Title'; }, 1600);
+      } catch {
+        prompt('Copy title:', chosen.main);
+      }
+    };
+
+    window.openZoom = src => {
+      document.getElementById('zoomImgWrap').innerHTML = `<img src="${esc(src)}" alt="Fullscreen technical reference" />`;
+      document.getElementById('lightbox').classList.add('open');
+    };
+    window.closeZoom = () => {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('zoomImgWrap').innerHTML = '';
+    };
+
+    // Navigation & filters
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      b.onclick = () => switchTab(b.dataset.tab);
+    });
+    document.querySelectorAll('.filter-pill').forEach(p => {
+      p.onclick = () => {
+        document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activePhase = p.dataset.phase;
+        renderTasks();
+      };
+    });
+    document.getElementById('searchInput').oninput = e => { searchQuery = e.target.value; renderTasks(); };
+
+    // Add task modal
+    document.getElementById('btnNewTaskModal').onclick = () => document.getElementById('addModal').classList.add('open');
+    document.getElementById('addClose').onclick = () => document.getElementById('addModal').classList.remove('open');
+    document.getElementById('addModal').onclick = e => { if (e.target.id === 'addModal') document.getElementById('addModal').classList.remove('open'); };
+    document.getElementById('btnSaveNew').onclick = () => {
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) return;
+      const summary = document.getElementById('newSummary').value.trim();
+      const id = 'C-' + (state.custom.length + 1);
+      const phase = document.getElementById('newPhase').value;
+      const owner = document.getElementById('newOwner').value;
+      const steps = document.getElementById('newSteps').value.trim().split('\n').map(s => s.trim()).filter(Boolean);
+      state.custom.push({
+        id, phase, owner, status: 'todo', title,
+        summary: summary || (steps[0] || 'Custom team follow-up task.'),
+        steps: steps.length ? steps : ['Complete task with recorded evidence.'],
+        good: 'Verified with real evidence.',
+        bad: 'Marked done without proof.'
+      });
+      state.ov[id] = { status: 'todo', owner, notes: '' };
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newSummary').value = '';
+      document.getElementById('newSteps').value = '';
+      document.getElementById('addModal').classList.remove('open');
+      persist();
+      renderTasks();
+    };
+
+    // Export / Import
+    document.getElementById('btnExport').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'soltrike-ops-hub-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    document.getElementById('btnImport').onclick = () => document.getElementById('fileImport').click();
+    document.getElementById('fileImport').onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const imp = JSON.parse(String(r.result));
+          const base = initState();
+          state = {
+            ...base,
+            ...imp,
+            ov: { ...base.ov, ...(imp.ov || {}) },
+            bemac: { ...(imp.bemac || {}) },
+            stepDone: { ...(imp.stepDone || {}) },
+            kit: { ...(imp.kit || {}) },
+            custom: Array.isArray(imp.custom) ? imp.custom : []
+          };
+          persist(); renderTasks(); renderBemac(); renderPaper();
+        } catch { alert('Invalid JSON file.'); }
+      };
+      r.readAsText(f);
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeZoom();
+        closeTaskModal();
+        document.getElementById('addModal').classList.remove('open');
+      }
+    });
+
+    renderTasks();
+    renderVisuals();
+    renderBemac();
+    renderPaper();
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="35%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="g-blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="g-xt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="g-dmm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="700" fill="#ffffff"/>
+  <rect width="1600" height="82" fill="#ffffff"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="34" y="22" width="42" height="38" rx="10" fill="#0f172a"/>
+  <text x="55" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">9</text>
+  <text x="92" y="41" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" fill="#0f172a">XT90-S ANTI-SPARK PLUG — SOLDERING GUIDE (NEVER CRIMP AN XT90!)</text>
+  <text x="92" y="65" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748b">XT90-S connectors use solid brass SOLDER CUPS (not crimp barrels). You already own the soldering iron, heat-shrink &amp; lighter!</text>
+
+  <!-- CARD 1: POLARITY & SAFETY RULE -->
+  <rect x="34" y="106" width="354" height="556" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2.2"/>
+  <text x="211" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#b91c1c">1 · STOP: Solder Only + Polarity</text>
+  <rect x="64" y="164" width="294" height="28" rx="14" fill="#fee2e2"/>
+  <text x="211" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#991b1b">FEMALE on Battery · MALE on System</text>
+
+  <!-- Battery Side (FEMALE - Safe Recessed Holes) -->
+  <g filter="url(#sh)">
+    <rect x="58" y="220" width="128" height="74" rx="10" fill="url(#g-xt)" stroke="#a16207" stroke-width="2"/>
+    <circle cx="96" cy="257" r="14" fill="#1e293b" stroke="#854d0e" stroke-width="2"/>
+    <circle cx="148" cy="257" r="14" fill="#1e293b" stroke="#854d0e" stroke-width="2"/>
+    <text x="96" y="261" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#ef4444">+</text>
+    <text x="148" y="261" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">−</text>
+  </g>
+  <text x="122" y="314" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#15803d">FEMALE (Recessed)</text>
+  <text x="122" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" fill="#166534">→ 48 V BATTERY SIDE</text>
+
+  <!-- Load/Breaker Side (MALE - Green Anti-Spark Tip) -->
+  <g filter="url(#sh)">
+    <rect x="234" y="220" width="118" height="74" rx="10" fill="url(#g-xt)" stroke="#a16207" stroke-width="2"/>
+    <rect x="214" y="224" width="22" height="66" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+    <text x="293" y="261" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#713f12">XT90-S</text>
+  </g>
+  <text x="284" y="314" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#1d4ed8">MALE (Green Tip)</text>
+  <text x="284" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" fill="#1e40af">→ BREAKER / WAGO SIDE</text>
+
+  <rect x="56" y="362" width="310" height="276" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+  <text x="211" y="394" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">
+    <tspan x="211" dy="0">3 Rules Before Heating Iron:</tspan>
+    <tspan x="211" dy="27" font-weight="400" fill="#1e293b">1. NEVER crimp XT90 cups with pliers!</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">   Crushing ruins alignment &amp; overheats.</tspan>
+    <tspan x="211" dy="25" font-weight="400" fill="#1e293b">2. ALWAYS put FEMALE (covered holes)</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">   on the 48 V Battery so live pins</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">   can never touch metal and short!</tspan>
+    <tspan x="211" dy="25" font-weight="400" fill="#1e293b">3. Check molded (+) &amp; (−) on housing:</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">   Flat edge = (+) RED</tspan>
+    <tspan x="211" dy="19" font-weight="400" fill="#1e293b">   Pointed/beveled edge = (−) BLACK</tspan>
+    <tspan x="211" dy="25" fill="#b91c1c">4. Slide heat-shrink on wire FIRST!</tspan>
+  </text>
+
+  <line x1="393" y1="360" x2="421" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 2: PREP, MATE HEAT-SINK & PRE-TIN -->
+  <rect x="426" y="106" width="354" height="556" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="603" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#1d4ed8">2 · Prep &amp; Pre-Tin Wire + Cup</text>
+  <rect x="458" y="164" width="290" height="28" rx="14" fill="#dbeafe"/>
+  <text x="603" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#1e40af">Pro Diskarte: Plug Mate In While Hot!</text>
+
+  <!-- Spare mated XT90 + brass solder cup exposed -->
+  <g filter="url(#sh)">
+    <!-- Spare plug on left (heat sink) -->
+    <rect x="452" y="232" width="70" height="66" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="487" y="262" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">Mated</text>
+    <text x="487" y="276" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#475569">Helper</text>
+    <!-- Active yellow XT90 body -->
+    <rect x="522" y="230" width="84" height="70" rx="8" fill="url(#g-xt)" stroke="#a16207" stroke-width="2"/>
+    <text x="564" y="269" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#713f12">+  /  −</text>
+    <!-- Two exposed half-moon brass solder cups -->
+    <path d="M 606 238 L 650 238 Q 656 247 650 256 L 606 256 Z" fill="url(#g-brass)" stroke="#854d0e" stroke-width="1.6"/>
+    <rect x="614" y="242" width="32" height="10" rx="3" fill="#cbd5e1"/>
+    <path d="M 606 274 L 650 274 Q 656 283 650 292 L 606 292 Z" fill="url(#g-brass)" stroke="#854d0e" stroke-width="1.6"/>
+    <rect x="614" y="278" width="32" height="10" rx="3" fill="#cbd5e1"/>
+  </g>
+  <!-- Pre-tinned red & black wires approaching -->
+  <rect x="688" y="239" width="72" height="16" rx="3" fill="url(#g-red)"/>
+  <rect x="670" y="241" width="20" height="12" rx="2" fill="url(#g-metal)" stroke="#475569" stroke-width="1"/>
+  <rect x="688" y="275" width="72" height="16" rx="3" fill="url(#g-blk)"/>
+  <rect x="670" y="277" width="20" height="12" rx="2" fill="url(#g-metal)" stroke="#475569" stroke-width="1"/>
+
+  <text x="679" y="224" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">Strip 6–7 mm &amp; Pre-Tin</text>
+  <text x="630" y="324" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#854d0e">Half-fill brass cups with solder</text>
+
+  <rect x="448" y="362" width="310" height="276" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="603" y="394" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">
+    <tspan x="603" dy="0">Prep Steps (Before Joining):</tspan>
+    <tspan x="603" dy="27" font-weight="400" fill="#1e293b">1. Plug the mating XT90 into the one</tspan>
+    <tspan x="603" dy="19" font-weight="400" fill="#1e293b">   you're soldering so hot pins NEVER</tspan>
+    <tspan x="603" dy="19" font-weight="400" fill="#1e293b">   melt crooked inside the yellow body!</tspan>
+    <tspan x="603" dy="25" font-weight="400" fill="#1e293b">2. Slide rear snap-cap + 25 mm heat-</tspan>
+    <tspan x="603" dy="19" font-weight="400" fill="#1e293b">   shrink tube onto BOTH wires NOW.</tspan>
+    <tspan x="603" dy="25" font-weight="400" fill="#1e293b">3. Strip 6–7 mm copper (exact cup</tspan>
+    <tspan x="603" dy="19" font-weight="400" fill="#1e293b">   length) &amp; pre-tin until glossy silver.</tspan>
+    <tspan x="603" dy="25" font-weight="400" fill="#1e293b">4. Heat cup 3–5 s &amp; half-fill with</tspan>
+    <tspan x="603" dy="19" font-weight="400" fill="#1e293b">   rosin-core solder (60/40 or 63/37).</tspan>
+  </text>
+
+  <line x1="785" y1="360" x2="813" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 3: JOIN, COOL & HEAT-SHRINK SEAL -->
+  <rect x="818" y="106" width="354" height="556" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="995" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#15803d">3 · Fuse Wire Into Cup &amp; Seal</text>
+  <rect x="850" y="164" width="290" height="28" rx="14" fill="#dcfce7"/>
+  <text x="995" y="182" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#166534">Hold Still 5 Sec · Cover 100% of Brass</text>
+
+  <!-- Finished sealed XT90-S -->
+  <g filter="url(#sh)">
+    <rect x="854" y="232" width="90" height="70" rx="8" fill="url(#g-xt)" stroke="#a16207" stroke-width="2"/>
+    <text x="899" y="272" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#713f12">XT90-S</text>
+    <!-- Red heat shrink tightly over + cup -->
+    <rect x="942" y="237" width="60" height="22" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.6"/>
+    <rect x="1002" y="240" width="132" height="16" rx="3" fill="url(#g-red)"/>
+    <!-- Black heat shrink tightly over - cup -->
+    <rect x="942" y="274" width="60" height="22" rx="4" fill="#0f172a" stroke="#020617" stroke-width="1.6"/>
+    <rect x="1002" y="277" width="132" height="16" rx="3" fill="url(#g-blk)"/>
+  </g>
+  <text x="954" y="218" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="700" fill="#15803d">Heat-shrink flush to body!</text>
+  <text x="1096" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">(+) RED</text>
+  <text x="1096" y="314" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#1e293b">(−) BLACK</text>
+
+  <rect x="840" y="362" width="310" height="276" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+  <text x="995" y="394" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#14532d">
+    <tspan x="995" dy="0">Joining &amp; Sealing Steps:</tspan>
+    <tspan x="995" dy="27" font-weight="400" fill="#1e293b">1. Touch hot iron tip to the OUTSIDE</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">   of the (+) cup until solder melts.</tspan>
+    <tspan x="995" dy="25" font-weight="400" fill="#1e293b">2. Press pre-tinned RED wire cleanly</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">   into cup; lift iron &amp; hold STILL 5 s.</tspan>
+    <tspan x="995" dy="25" font-weight="400" fill="#1e293b">3. Repeat for (−) BLACK wire. Let cool</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">   30 s so nylon stays rock-solid.</tspan>
+    <tspan x="995" dy="25" font-weight="400" fill="#1e293b">4. Slide heat-shrink right up against</tspan>
+    <tspan x="995" dy="19" font-weight="400" fill="#1e293b">   yellow housing &amp; shrink with lighter.</tspan>
+    <tspan x="995" dy="25" fill="#15803d">5. Snap rear cap shut (if included)!</tspan>
+  </text>
+
+  <line x1="1177" y1="360" x2="1205" y2="360" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr-dark)"/>
+
+  <!-- CARD 4: DMM POLARITY CHECK + PASS/FAIL -->
+  <rect x="1210" y="106" width="356" height="556" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="1388" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.2" font-weight="700" fill="#0f172a">4 · DMM Check Before Mating</text>
+
+  <rect x="1234" y="170" width="308" height="218" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1388" y="200" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#15803d">
+    <tspan x="1388" dy="0">✓ READY TO PLUG IN</tspan>
+    <tspan x="1388" dy="26" font-size="11.5" fill="#14532d">• Smooth shiny solder fillet in cup</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">• Zero exposed brass or bare copper</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">• Female on 48 V Battery; Male on load</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">• DMM (DCV 200) on Female (+) &amp; (−)</tspan>
+    <tspan x="1388" dy="20" font-size="11.5" fill="#14532d">  reads POSITIVE +48 to +54.6 V!</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#14532d">• 2P DC Breaker is OFF before mating</tspan>
+  </text>
+
+  <rect x="1234" y="406" width="308" height="232" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="1388" y="436" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">
+    <tspan x="1388" dy="0">✗ STOP — DO NOT PLUG IN!</tspan>
+    <tspan x="1388" dy="26" font-size="11.5" fill="#7f1d1d">• DMM shows NEGATIVE (−54.6 V)!</tspan>
+    <tspan x="1388" dy="20" font-size="11.5" fill="#7f1d1d">  (Reversed wires will fry converters!)</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Crushed cup with pliers (loose fit)</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Dull/cracked cold solder joint</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">• Forgot heat-shrink or exposed pins</tspan>
+    <tspan x="1388" dy="24" font-size="11.5" fill="#7f1d1d">  on live 48 V battery side</tspan>
+  </text>
+</svg>
