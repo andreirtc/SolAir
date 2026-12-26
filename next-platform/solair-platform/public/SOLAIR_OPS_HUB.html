@@ -639,10 +639,10 @@
       <div class="kit-layout">
         <div class="surface-card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-            <h2>Shopping Checklist (≤₱10,000 Remaining Cap)</h2>
-            <span class="pill num" id="kitCounter">0 / 11</span>
+            <h2>Verified Shopping Checklist (≤₱10,000 Remaining Cap)</h2>
+            <span class="pill num" id="kitCounter">0 / 12</span>
           </div>
-          <p class="surface-sub">Estimated parts + soldering gear: ~₱2,200–₱4,000 total (leaves plenty for JLCPCB express + BEMAC clamps).</p>
+          <p class="surface-sub">Grand total for ALL parts + genuine Yihua soldering setup: <strong>~₱2,160–₱3,320</strong> (leaves ₱6,600+ for JLCPCB express &amp; BEMAC clamps).</p>
           <div id="kitList"></div>
         </div>
 
@@ -751,18 +751,19 @@
       {
         id: 'P1-5', phase: 'phase1', owner: 'John Carlo', status: 'todo',
         title: 'Order remaining Alpha parts + soldering gear (Do First!)',
-        goal: 'Place orders before/during break so holiday shipping arrives by Week 1 of January. Open the Buy List tab for live verified links & photo checks.',
+        goal: 'Place overseas sensor & solar orders first (before CNY Feb 6, 2027), and bundle Manila local items to save shipping. Open Buy List for live-verified prices & official stores.',
         openKitBtn: true,
         steps: [
-          'Open the "Buy List & Specs" tab — check the exact green variation tag and "What to look for" notes on each item.',
-          'Order the 7 solar/wiring items via live Shopee PH search links (HSTS016L-100A, 1M/2M MC4 pair, 1P fuse holders, 2A+6A 10x38 fuses, TOMZN 2P MCB, E4012 ferrules, SC6-6/SC6-8 lugs).',
-          'Measure your 50 A shunt big bolt with your digital caliper BEFORE checking out ring lugs (6 mm = SC6-6, 8 mm = SC6-8).',
-          'Order the soldering gear (80W adjustable iron, 0.8mm 60/40 solder, RMA-223 flux, brass sponge, solder wick) in one Manila checkout from Makerlab PH.'
+          'ORDER FIRST (Overseas 12–25 days): YHDC HSTS016L-100A (or 150A) in +5V, 2.5V±0.625V from Official YHDC AliExpress Store (~₱834–₱943) or verified Shopee search. SKIP 15A/50A — they clip on BEMAC!',
+          'Order Solar Protection (1–2 carts): TOMZN 2P 16A/20A DC MCB + 2× 1P 10×38 1000V DC holders + 2× 2A & 2× 6A gPV fuse links (bundle all 3 in TAXNELE Lazada Official Store to save shipping!) + SEFIE 1M 4mm² MC4 pair (₱248).',
+          'Measure your 50 A shunt BIG bolt & SMALL sense screw with your digital caliper, then order SC4-6 (₱40/10pcs) + RV1.25-4 (₱6/10pcs) from Power Central Manila + E4012 ferrules (₱3/pc) from Electx Quiapo.',
+          'Order your complete genuine Yihua soldering kit in ONE Manila checkout from Makerlab PH (₱1,036 w/ Yihua 928D-I 100W LCD or ₱807 w/ Yihua 947-III 60W — or ₱0 pickup in Sta. Cruz, Manila!).'
         ],
         details: [
-          'Budget check: Parts + soldering gear total ~₱2,200–₱4,000, leaving ~₱6,000+ for JLCPCB express (~₱1,200–₱2,000) and BEMAC clamps (~₱600–₱1,500) — all inside your ≤₱10,000 remaining cap.',
-          'Fuse safety note: 10×38 mm 1000 VDC gPV fuses are sand-filled high-interrupt DC fuses (safe on 54.6 V/60 V, unlike 250 VAC glass or 32 V car fuses). Two 1P holders need ~36 mm DIN rail width.',
-          'Skip XT90-S anti-spark plug unless you unplug the pack often — the TOMZN 2P DC breaker alone already stops WAGO sparks.'
+          'Verified Grand Total: Hall (~₱500–₱950) + Solar/MC4 (~₱730–₱1,200) + Terminals (~₱121–₱136) + Makerlab Yihua Soldering Kit (₱807–₱1,036) = ~₱2,160–₱3,320 total.',
+          'CRITICAL Hall Sensor Rule: BEMAC 5 kW / 55.2 V draws 90.6 A nominal (130–180 A peaks). HSTS016L-"15A" is actually 10A (saturates at 15A) and 50A clips at 75–80A — buy ONLY 100A (±150A max) or 150A (±200A max), +5V 2.5±0.625V!',
+          'Express 3–6 day Plan B if overseas shipping is too slow: LEM HASS 100-S (~₱1,373) + Molex 0022011042 on DigiKey PH (free DHL/FedEx ≥ ₱2,000; solid-core 20.4×10.4mm).',
+          'Wire-fit catch: SC4-6 (4mm² barrel) fits 12 AWG tightly — avoid SC6-6 on single 12 AWG (too loose!). If shunt bolt is M8 and you must use SC6-8, fold stripped 12 AWG 180° double before crimping.'
         ],
         good: 'All parcels ordered before January with verified specs and zero 250 VAC / AC-only SCT-013 mistakes.',
         bad: 'Waiting until January to order (loses a week to shipping) or buying AC-only SCT-013 / 250 VAC glass fuses.'
@@ -1116,176 +1117,208 @@
     ];
 
     const SHOPPING_KIT = [
-      // Group 1: Solar & Bench Wiring (Live Shopee PH Search — never 404s!)
+      // ── GROUP 1: HALL CURRENT SENSOR (ORDER FIRST — OVERSEAS) ──
       {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
+        group: '1 · Hall Current Sensor (Order First — 12–25 Days Overseas)',
         id: 'k_hall',
-        name: '1 · YHDC HSTS016L Hall Current Sensor',
-        variation: 'Pick: ±100A (Qty 1)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱650–₱1,200',
-        lookFor: 'Photo MUST show hinged split-core clamp with 4 wires (Red/Black/Yellow/White), "+5V" supply, and "2.5±0.625V" DC/AC Hall. REJECT "SCT-013" (blue/2-wire AC-only!).',
-        whenArrives: 'Wire 4 leads to existing 5V/GND/OU1, loop 12 AWG 5×, calibrate with DT830B 10A jack.',
+        name: '1 · YHDC HSTS016L-100A or 150A Split-Core DC Hall Sensor',
+        variation: 'Pick: ±100A (or ±150A) · +5V · 2.5V±0.625V',
+        sourceTag: 'Official YHDC Store (AliExpress · HTTP 200)',
+        price: '₱500–₱945',
+        lookFor: 'MUST be ±100A (±150A max) or ±150A (±200A max), +5V supply, 2.5V±0.625V, 4 wires (Red/Blk/Yel/Wht), Φ16mm hinged clamp. REJECT 15A/50A (clips on BEMAC 90.6A!), +3.3V, /A variants, and AC-only SCT-013!',
+        whenArrives: 'Wire 4 leads to existing 5V/GND/OU1, loop 12 AWG 5× in Alpha, calibrate with DT830B 10A jack (1 clip turn on BEMAC Beta).',
         taskId: 'P2-5', guideLabel: 'Guide #5',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=YHDC%20HSTS016L%20100A',
-        altLabel: 'Alt Search',
-        altUrl: 'https://shopee.ph/search?keyword=HSTS016L%20hall%20current%20sensor'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_mc4',
-        name: '2 · Factory-Crimped MC4 Solar Extension Cable Pair (1M or 2M)',
-        variation: 'Pick: 1M or 2M · 4mm² (1 Pair = Red + Black)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱130–₱260',
-        lookFor: 'Must be 4mm² (12 AWG) or 6mm² (10 AWG), 1 pair (1 Red + 1 Black) with factory-crimped MC4 plugs. Skip pricey 3M/6M bundles with wrenches — 1M/2M cut in half is plenty!',
-        whenArrives: 'Cut cleanly in half, probe bare cut tails FIRST in sunlight (+42–48 V), then land in TOMZN PV breaker.',
-        taskId: 'P2-1', guideLabel: 'Guide #1',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=MC4%20solar%20extension%20cable%201m%204mm2%20pair',
-        altLabel: '2M Search',
-        altUrl: 'https://shopee.ph/search?keyword=MC4%20solar%20extension%20cable%202m%204mm2%20pair'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_fuse_holder',
-        name: '3 · 10×38 mm 1000V DC Solar Fuse Holder (DIN-Rail Base)',
-        variation: 'Pick: 1P (Qty 2)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱140–₱240',
-        lookFor: 'Must say "10x38mm", "1000V DC" (or gPV), "1P" (single pole). Check whether listing is base-only (usually yes) and make sure you have ~36 mm free DIN rail width in your box.',
-        whenArrives: 'Snap onto DIN rail after WAGO W1 (+); wire one holder to PZEM VB+ and one to 48→12 V DC-DC IN+.',
-        taskId: 'P2-6', guideLabel: 'Guide #11',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=10x38%201000V%20DC%20solar%20fuse%20holder%201P',
-        altLabel: 'Alt Search',
-        altUrl: 'https://shopee.ph/search?keyword=gPV%2010x38%20fuse%20holder%201P%201000V'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_fuses',
-        name: '4 · 10×38 mm 1000V DC Solar Fuse Links (Cartridges)',
-        variation: 'Pick: 2A (Qty 2) + 6A or 5A (Qty 2)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱100–₱200',
-        lookFor: 'White ceramic cylinder marked "10×38", "DC 1000V", "gPV" (e.g. ZHPV32). Double-check dropdown says 2A and 5A/6A — many sellers default to 15A–30A! NEVER buy glass 250 VAC fuses.',
-        whenArrives: 'Insert 2A into PZEM VB+ holder and 6A (or 5A) into DC-DC IN+ holder; keep 1 spare of each.',
-        taskId: 'P2-6', guideLabel: 'Guide #11',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=10x38%201000V%20DC%20solar%20fuse%202A%206A',
-        altLabel: 'ZHPV32 Search',
-        altUrl: 'https://shopee.ph/search?keyword=ZHPV32%201000V%20DC%20fuse%2010x38'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_mcb',
-        name: '5 · TOMZN 2P DC MCB (48 V Bench Battery ON/OFF Switch)',
-        variation: 'Pick: 2P · 16A or 20A (Qty 1)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱160–₱260',
-        lookFor: 'Must explicitly say "DC" (250V–500V DC, model TOB1Z-63 or TOB7Z-63) and "2P" (2-pole). REJECT cheaper AC-only breakers (230/400V AC) or 12 V car switches.',
-        whenArrives: 'Mount right before WAGOs W1/W2 (follow +/- polarity marks on breaker face) to kill WAGO sparks forever.',
-        taskId: 'P2-0', guideLabel: 'Guide #6',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=TOMZN%202P%20DC%20MCB%2016A%2020A',
-        altLabel: 'TOB1Z-63',
-        altUrl: 'https://shopee.ph/search?keyword=TOMZN%20TOB1Z-63%202P%2016A'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_ferrules',
-        name: '6 · Bootlace Ferrules (4mm² / 12 AWG, 12mm Pin)',
-        variation: 'Pick: E4012 (1 pack)',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱60–₱140',
-        lookFor: 'Code "E4012" (4.0 mm² wire, 12 mm metal tube length — fits 12 AWG cleanly). Long 12 mm metal barrel reaches deep inside TOMZN & CNLONQ cage clamps.',
-        whenArrives: 'Slide onto stripped 12 AWG, crimp 2 sides with long-nose pliers (never solder-tin), seat inside breaker cage.',
-        taskId: 'P2-2', guideLabel: 'Guide #2 & #8',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=E4012%20bootlace%20ferrule%204mm2',
-        altLabel: 'Kit Search',
-        altUrl: 'https://shopee.ph/search?keyword=VE%20ferrule%20terminal%20kit%20E4012'
-      },
-      {
-        group: 'Bench Power & Sensing (Shopee PH · Live Search Links)',
-        id: 'k_lugs',
-        name: '7 · Copper Ring Lugs (For 50 A Shunt BIG Bolts)',
-        variation: 'Pick: SC6-6 (M6) or SC6-8 (M8) · Qty 4',
-        sourceTag: 'Shopee PH Live Search',
-        price: '₱50–₱130',
-        lookFor: 'Measure shunt BIG bolt with your digital caliper FIRST: 6 mm bolt = SC6-6 (or SC4-6), 8 mm bolt = SC6-8. Solid tinned-copper tube lug with peek hole.',
-        whenArrives: 'Have an auto-electrical shop crimp for ₱20–₱50 OR DIY crimp w/ pliers + heat-shrink, then bolt flat on brass pad.',
-        taskId: 'P2-3', guideLabel: 'Guide #3 & #8',
-        buyLabel: 'Search Shopee PH →',
-        buyUrl: 'https://shopee.ph/search?keyword=SC6-6%20SC6-8%20copper%20ring%20lug',
-        altLabel: 'SC4-6 Search',
-        altUrl: 'https://shopee.ph/search?keyword=SC4-6%20copper%20cable%20lug'
+        buyLabel: 'Official YHDC Store →',
+        buyUrl: 'https://www.aliexpress.com/store/1100701760',
+        altLabel: 'Shopee PH Search',
+        altUrl: 'https://shopee.ph/search?keyword=YHDC%20HSTS016L%20100A',
+        shopeeUrl: 'https://www.digikey.ph/en/products/detail/lem-usa-inc/HASS-100-S/1680529',
+        shopeeLabel: 'Plan B: DigiKey 3–6d'
       },
 
-      // Group 2: Soldering Gear for JLCPCB (Verified Live HTTP 200 Makerlab PH + Shopee PH backup!)
+      // ── GROUP 2: SOLAR PROTECTION & MC4 (OFFICIAL BRAND STORES) ──
       {
-        group: 'PCB Soldering Gear (Verified Live Manila Store: Makerlab PH · HTTP 200)',
+        group: '2 · Solar Protection & MC4 (Official TOMZN / TAXNELE Stores)',
+        id: 'k_mcb',
+        name: '2 · TOMZN 2P DC MCB (48 V Bench Battery ON/OFF Switch)',
+        variation: 'Pick: 2P · 16A or 20A · DC (TOB1Z-63 or TOB7Z-63)',
+        sourceTag: 'TOMZN Official Store (Shopee / Lazada)',
+        price: '₱200–₱350',
+        lookFor: 'Model MUST have "Z" (TOB1Z-63 440–600V DC or TOB7Z-63 1000V DC) and "2P". REJECT TOB1-63 (no Z = AC!), 1P 125V breakers, or 12 V car switches. Note: TAXNELE Lazada lets you bundle MCB + Holders + 2A/6A Fuses in 1 cart!',
+        whenArrives: 'Mount right before WAGOs W1/W2 (obey +/- polarity marks on breaker face) to kill WAGO sparks forever.',
+        taskId: 'P2-0', guideLabel: 'Guide #6',
+        buyLabel: 'TOMZN Official Shopee →',
+        buyUrl: 'https://shopee.ph/tomzn007.ph',
+        altLabel: 'TOMZN Lazada',
+        altUrl: 'https://www.lazada.com.ph/lazada8872005608_tomzn-127996476/',
+        shopeeUrl: 'https://shopee.ph/search?keyword=TOMZN%20TOB1Z-63%202P%20DC%20MCB%2016A',
+        shopeeLabel: 'Search MCB'
+      },
+      {
+        group: '2 · Solar Protection & MC4 (Official TOMZN / TAXNELE Stores)',
+        id: 'k_fuse_holder',
+        name: '3 · 10×38 mm 1000V DC 1P Solar Fuse Holders (DIN-Rail Base)',
+        variation: 'Pick: 1P · 10×38mm · 1000V/1100V DC (Qty 2)',
+        sourceTag: 'TAXNELE Official (1-Cart w/ Fuses!)',
+        price: '₱120–₱260 (for 2)',
+        lookFor: 'Body MUST say "1000V DC" or "1100V DC" (gPV solar). REJECT AC industrial holders (RT18-32 / WRT2-32). Two 1P holders need ~36 mm DIN rail width. Bundle with Item #4 in TAXNELE Lazada!',
+        whenArrives: 'Snap onto DIN rail after WAGO W1 (+): one holder feeds PZEM VB+, one feeds 48→12 V DC-DC IN+.',
+        taskId: 'P2-6', guideLabel: 'Guide #11',
+        buyLabel: 'TAXNELE Official Lazada →',
+        buyUrl: 'https://www.lazada.com.ph/products/taxnele-1p-dc-fuse-holders-solar-pv-10x38mm-1000v-photovoltaic-system-protection-short-circuit-protector-i15588041541.html',
+        altLabel: 'Shopee Bulacan',
+        altUrl: 'https://shopee.ph/taxneleshop',
+        shopeeUrl: 'https://shopee.ph/search?keyword=TAXNELE%201P%20DC%20fuse%20holder%2010x38%201000V',
+        shopeeLabel: 'Search Shopee'
+      },
+      {
+        group: '2 · Solar Protection & MC4 (Official TOMZN / TAXNELE Stores)',
+        id: 'k_fuses',
+        name: '4 · 10×38 mm 1000V DC gPV Solar Fuse Links (2A & 6A)',
+        variation: 'Pick: 2A (Qty 2) + 6A or 5A (Qty 2)',
+        sourceTag: 'TAXNELE Official / Mingrong PV10',
+        price: '₱120–₱260 (for 4)',
+        lookFor: 'White ceramic marked "10×38", "DC 1000V", "gPV" (IEC 60269-6). CRITICAL: REJECT 500V AC ceramic fuses (RO15/RT18/gG) and 250VAC glass! Verify dropdown has 2A & 6A (many shops start at 10A/15A).',
+        whenArrives: 'Insert 2A in PZEM VB+ holder & 6A (or 5A) in DC-DC IN+ holder; keep 1 spare of each.',
+        taskId: 'P2-6', guideLabel: 'Guide #11',
+        buyLabel: 'TAXNELE 2A & 6A Lazada →',
+        buyUrl: 'https://www.lazada.com.ph/products/taxnele-1000v-dc-pv-solar-fuse-10x38mm-2a-6a-8a-10a-12a-15a-20a-30a-metal-alloys-for-power-system-protection-i15588532889.html',
+        altLabel: 'Shopee 2A/6A Search',
+        altUrl: 'https://shopee.ph/search?keyword=10x38mm%20DC%20PV%20solar%20fuse%201000VDC%202A%206A',
+        shopeeUrl: 'https://anakaraw.com/index.php?rt=product/product&product_id=246',
+        shopeeLabel: 'Local 5A (₱50)'
+      },
+      {
+        group: '2 · Solar Protection & MC4 (Official TOMZN / TAXNELE Stores)',
+        id: 'k_mc4',
+        name: '5 · SEFIE 1M Factory-Crimped MC4 Cable Pair (True 4mm²)',
+        variation: 'Pick: 1M · 4mm² (12 AWG / 30A) · 1 Pair (Red + Black)',
+        sourceTag: 'Verified Budget Pick (₱248)',
+        price: '₱165–₱260',
+        lookFor: 'Must be 1 PAIR (Red + Black), true 4mm² = 12 AWG (tinned pure copper, PV1-F/H1Z2Z2-K). REJECT listings saying "4mm² / 14AWG" together, single-wire ₱90 traps, or pricey 3M+wrench bundles.',
+        whenArrives: 'Cut cleanly in half, probe bare cut tails FIRST in sunlight (+42–48 V), then land in TOMZN PV breaker.',
+        taskId: 'P2-1', guideLabel: 'Guide #1',
+        buyLabel: 'SEFIE 1M Pair Shopee →',
+        buyUrl: 'https://shopee.ph/SEFIE-MC4-Extension-Cable-1M-Solar-PV-Cable-4mm%C2%B2-30A---6mm%C2%B2-50A-1000V-Red--Black-Pair-i.1649754078.57266328333',
+        altLabel: 'Shopee Search',
+        altUrl: 'https://shopee.ph/search?keyword=MC4%20solar%20extension%20cable%201M%204mm2%2012AWG%20pair'
+      },
+
+      // ── GROUP 3: WIRE TERMINALS (VERIFIED LIVE MANILA LOCAL SHOPS — ~₱121 TOTAL!) ──
+      {
+        group: '3 · Wire Terminals (Live Manila Local Stock · ~₱121–₱136 Total!)',
+        id: 'k_ferrules',
+        name: '6 · Wixim E4012 Bootlace Ferrules (4mm² / 12 AWG, 12mm Pin)',
+        variation: 'Pick: E4012 (25–30 pcs @ ₱3/pc = ₱75–₱90)',
+        sourceTag: 'Electx Manila · Live HTTP 200',
+        price: '₱75–₱90',
+        lookFor: 'Exact code "E4012" (4mm² barrel, 12mm metal tube for 12 AWG). Buy exact count (₱3/pc) at Electx Quiapo (619 Gonzalo Puyat St.) or via Electx Shopee/Lazada — no need for 1000-pc bulk boxes.',
+        whenArrives: 'Slide onto stripped 12 AWG, crimp 2 sides cleanly with long-nose pliers (never solder-tin!), seat inside breaker cage.',
+        taskId: 'P2-2', guideLabel: 'Guide #2 & #8',
+        buyLabel: 'Electx Web (₱3/pc) →',
+        buyUrl: 'https://www.electxelectricalsupply.com/products/insulated-cord-end-sleeve-ferrule-terminal-connectors-4mm-awg-12-grey',
+        altLabel: 'Electx Shopee',
+        altUrl: 'https://shopee.ph/electxelectricalsupply',
+        shopeeUrl: 'https://www.lazada.com.ph/shop/electx-electrical-supply/',
+        shopeeLabel: 'Electx Lazada'
+      },
+      {
+        group: '3 · Wire Terminals (Live Manila Local Stock · ~₱121–₱136 Total!)',
+        id: 'k_lugs',
+        name: '7 · Tinned Copper Ring Lugs SC4-6 (Exact 12 AWG Fit!) + RV1.25-4',
+        variation: 'Pick: 10× SC4-6 (₱40) + 10× RV1.25-4 (₱6) — Measure Bolts First!',
+        sourceTag: 'Power Central Manila · Live HTTP 200',
+        price: '₱46 (1 Cart!)',
+        lookFor: 'MEASURE SHUNT FIRST: SC4-6 (4mm² barrel) fits 12 AWG tightly (SC6-6 is TOO LOOSE!). If big bolt is M8 and you use SC6-8, fold bare 12 AWG 180° double before crimping! RV1.25-4 (M4 Red Ring) beats Fork on vibrating e-trike.',
+        whenArrives: 'Have any local auto-electrical shop crimp the 2 SC4 lugs for ₱20–₱50 (gas-tight!) or DIY w/ Guide #8, then bolt flat on brass pad.',
+        taskId: 'P2-3', guideLabel: 'Guide #3 & #8',
+        buyLabel: 'Power Central SC4-6 (₱40) →',
+        buyUrl: 'https://www.powercentral.ph/products/1-pc-tinned-copper-terminal-lugs-sc-series-connector-ring-solar-lifepo4-sc2-5-sc4-sc150-14-to-0-awg',
+        altLabel: 'RV1.25-4 (₱6)',
+        altUrl: 'https://www.powercentral.ph/products/10-pcs-insulated-ring-connector-terminal-lugs-rv1-25-4-rv1-25-6-rv1-25-8-awg22-to-awg16',
+        shopeeUrl: 'https://shopee.ph/Tinned-Copper-Terminal-lugs-SC-Series-ring-connector-Solar-lifepo4-SC2.5-SC4-SC150-14-to-250-300AWG-i.16612090.18593877491',
+        shopeeLabel: 'Shopee Store'
+      },
+
+      // ── GROUP 4: PCB SOLDERING KIT (1-CART MANILA BUNDLE AT MAKERLAB PH — ₱807–₱1,036!) ──
+      {
+        group: '4 · Genuine Yihua PCB Soldering Bundle (Makerlab PH · Live HTTP 200 · ₱0 Sta. Cruz Pickup)',
         id: 'k_iron',
-        name: '8 · Adjustable Soldering Iron (60W 15-in-1 Kit OR Yihua 80W)',
-        variation: 'Pick: 60W Kit w/ 5 Tips OR Yihua 929D-VI 80W',
-        sourceTag: 'Makerlab PH · Live 200',
-        price: '₱280–₱650',
-        lookFor: 'Must be 220V, adjustable temperature (200–450°C/500°C), ceramic heater, and accept standard 900M tips (fine conical/chisel for PCB pins + knife/chisel for ground pads).',
-        whenArrives: 'Dial 340°C for JLCPCB headers (375°C for wires) — follow Guide #12 for shiny concave joints.',
+        name: '8 · Yihua 928D-I 100W LCD Iron (₱529) OR Yihua 947-III 60W (₱300)',
+        variation: 'Pick: Yihua 928D-I 100W LCD (Best) OR 947-III 60W (Budget)',
+        sourceTag: 'Makerlab PH · Live IN STOCK',
+        price: '₱300 or ₱529',
+        lookFor: 'Genuine Yihua PID/thermostat ceramic heater (220V, takes 900M tips, includes stand). SKIP Yihua 929D-VI (₱1,279 OOS & Shopee mixes it with a desoldering gun!) and skip generic blue dimmer irons that overheat tips.',
+        whenArrives: 'Dial 340°C for JLCPCB headers (375°C for 12–18 AWG wires) — follow Guide #12.',
         taskId: 'P2-10', guideLabel: 'Guide #12',
-        buyLabel: 'Makerlab 60W Kit (w/ 5 Tips) →',
-        buyUrl: 'https://makerlab.ph/products/15-in-1-60w-220v-soldering-iron-handy-kit-200-450-c-adjustable-temperature-tools-and-equipment-set',
-        altLabel: 'Makerlab Yihua 80W',
-        altUrl: 'https://makerlab.ph/products/yihua929d-vi-80w-high-power-soldering-iron',
-        shopeeUrl: 'https://shopee.ph/search?keyword=80W%20LCD%20digital%20soldering%20iron%20kit%205%20tips'
+        buyLabel: 'Yihua 928D-I (₱529) →',
+        buyUrl: 'https://makerlab.ph/products/yihua-928d-i-100w-digital-electric-soldering-iron-kit-temperature-adjustable-with-s-type-iron-holder',
+        altLabel: '947-III 60W (₱300)',
+        altUrl: 'https://makerlab.ph/products/adjustable-soldering-iron-60w',
+        shopeeUrl: 'https://shopee.ph/makerlabelectronics',
+        shopeeLabel: 'Makerlab Shopee Mall'
       },
       {
-        group: 'PCB Soldering Gear (Verified Live Manila Store: Makerlab PH · HTTP 200)',
+        group: '4 · Genuine Yihua PCB Soldering Bundle (Makerlab PH · Live HTTP 200 · ₱0 Sta. Cruz Pickup)',
+        id: 'k_tips',
+        name: '9 · 2× Genuine Yihua 900M-T Tips (Chisel 2.4D + Knife K)',
+        variation: 'Pick: 900M-T-2.4D (₱49) + 900M-T-K (₱49)',
+        sourceTag: 'Makerlab PH · Live IN STOCK',
+        price: '₱98 (for 2)',
+        lookFor: 'Cheaper per tip than the ₱299 5-pack! 2.4D Chisel is the workhorse for ESP32/ADS1115 headers; K Knife handles ground planes & drag-unbridging. REJECT Yihua 902 tips (incompatible 5mm bore!).',
+        whenArrives: 'Swap out the stock needle tip for 2.4D before soldering your JLCPCB female headers.',
+        taskId: 'P2-10', guideLabel: 'Guide #12',
+        buyLabel: 'Makerlab 900M Tips (₱49) →',
+        buyUrl: 'https://makerlab.ph/products/yihua-900m-t-series-type-i-type-b-type-k-type-3c-type-2-4d-soldering-iron-tip',
+        altLabel: 'Makerlab Shopee Mall',
+        altUrl: 'https://shopee.ph/makerlabelectronics'
+      },
+      {
+        group: '4 · Genuine Yihua PCB Soldering Bundle (Makerlab PH · Live HTTP 200 · ₱0 Sta. Cruz Pickup)',
         id: 'k_solder',
-        name: '9 · Ishikawa 60/40 Rosin-Core Solder Wire (0.8mm)',
-        variation: 'Pick: 0.8mm · 60/40 (Qty 1)',
-        sourceTag: 'Makerlab PH · Live 200',
-        price: '₱150–₱320',
-        lookFor: 'Must say "60/40" (or 63/37) leaded rosin-core and "0.8mm" diameter. Avoid lead-free solder (melts hotter and makes dull frustrating joints on DIY boards).',
-        whenArrives: 'Feed 0.8mm solder from the opposite side of the iron tip after heating pad + pin for 2 seconds.',
+        name: '10 · Rosin-Core Leaded Solder (Ishikawa 60/40 Tubes OR 63/37 0.8mm)',
+        variation: 'Pick: 2Pcs Ishikawa 60/40 Tubes (₱104) OR Shopee 50g 63/37 0.8mm (~₱135)',
+        sourceTag: 'Makerlab PH · Live IN STOCK',
+        price: '₱104–₱140',
+        lookFor: '63/37 eutectic (freezes instantly at 183°C — fewest cold joints!) or 60/40 rosin-core. Makerlab’s ₱104 2-tube pack (~34g, 1.0mm) saves ₱595 vs. the giant ₱699 245g spool! Avoid lead-free solder.',
+        whenArrives: 'Heat pad + pin for 2 sec, feed solder from opposite side for shiny concave volcano fillets.',
         taskId: 'P2-10', guideLabel: 'Guide #12',
-        buyLabel: 'Makerlab PH (Verified) →',
-        buyUrl: 'https://makerlab.ph/products/ishikawa-quick-melt-0-6mm-0-8mm-1-0mm-1-2mm-soldering-lead-solder-wire-210g-60-40',
-        altLabel: 'Shopee PH',
-        altUrl: 'https://shopee.ph/search?keyword=Ishikawa%2060%2F40%20solder%20wire%200.8mm'
+        buyLabel: 'Makerlab 2Pcs Tubes (₱104) →',
+        buyUrl: 'https://makerlab.ph/products/2pcs-ishikawa-quick-melt-soldering-lead-solder-wire-in-tube-60-40',
+        altLabel: 'Shopee 0.8mm 63/37',
+        altUrl: 'https://shopee.ph/search?keyword=Kaina%20Mechanic%2063%2F37%200.8mm%2050g%20solder%20wire'
       },
       {
-        group: 'PCB Soldering Gear (Verified Live Manila Store: Makerlab PH · HTTP 200)',
+        group: '4 · Genuine Yihua PCB Soldering Bundle (Makerlab PH · Live HTTP 200 · ₱0 Sta. Cruz Pickup)',
         id: 'k_flux',
-        name: '10 · RMA-223 Rosin Soldering Flux Paste (10cc)',
-        variation: 'Pick: RMA-223 10cc (Qty 1)',
-        sourceTag: 'Makerlab PH · Live 200',
-        price: '₱50–₱120',
-        lookFor: 'Non-corrosive electronic/PCB rosin flux paste (RMA-223 or Ishikawa). NEVER buy acidic plumbing paste!',
-        whenArrives: 'Dab a tiny dot onto stubborn pads or header pins so solder flows smoothly into a volcano fillet.',
+        name: '11 · Ishikawa Rosin Flux Grease (₱40) + YIHUA-08B Brass Cup (₱90)',
+        variation: 'Pick: Ishikawa 20g Flux (₱40) + YIHUA-08B Cup (₱90)',
+        sourceTag: 'Makerlab PH · Live IN STOCK',
+        price: '₱130 (Both)',
+        lookFor: 'WATCH OUT: Makerlab’s ₱50 brass ball has NO cup — get YIHUA-08B (₱90) which includes brass wool inside a metal tin cup w/ lid + rosin base! Skip corrosive tip tinner paste (just coat tip w/ solder before turning off).',
+        whenArrives: 'Stab tip in brass cup between joints; dab tiny flux with a toothpick only for rework/wires (wipe residue w/ IPA).',
         taskId: 'P2-10', guideLabel: 'Guide #12',
-        buyLabel: 'Makerlab PH (Verified) →',
-        buyUrl: 'https://makerlab.ph/products/bga-smd-soldering-paste-flux-greasevolume-10cc-rma-223',
-        altLabel: 'Ishikawa Flux',
+        buyLabel: 'YIHUA-08B Brass Cup (₱90) →',
+        buyUrl: 'https://makerlab.ph/products/yh-08b-soldering-iron-tip-cleaner',
+        altLabel: 'Ishikawa Flux (₱40)',
         altUrl: 'https://makerlab.ph/products/ishikawa-soldering-flux-grease-solder-paste',
-        shopeeUrl: 'https://shopee.ph/search?keyword=RMA-223%20soldering%20flux%20paste'
+        shopeeUrl: 'https://shopee.ph/search?keyword=951%20no%20clean%20flux%20pen',
+        shopeeLabel: 'Opt: 951 Flux Pen'
       },
       {
-        group: 'PCB Soldering Gear (Verified Live Manila Store: Makerlab PH · HTTP 200)',
+        group: '4 · Genuine Yihua PCB Soldering Bundle (Makerlab PH · Live HTTP 200 · ₱0 Sta. Cruz Pickup)',
         id: 'k_clean',
-        name: '11 · Brass Wool Tip Cleaner + Desoldering Wick',
-        variation: 'Pick: Brass Sponge (1) + Solder Wick (1)',
-        sourceTag: 'Makerlab PH · Live 200',
-        price: '₱90–₱180',
-        lookFor: 'Brass curly wire sponge in a cup (beats wet sponge — no thermal shock) + 2.0mm braided copper solder wick (fixes accidental header bridges). Skip tip tinner paste!',
-        whenArrives: 'Stab tip into brass wool between joints; lay wick + flux over any bridged pins to suck excess solder cleanly.',
+        name: '12 · Solder Wick CP-2015 2.0mm (₱100) + Desoldering Pump (₱75)',
+        variation: 'Pick: CP-2015 2.0mm Wick (₱100) + Aluminum Pump (₱75)',
+        sourceTag: 'Makerlab PH · Live IN STOCK',
+        price: '₱175 (Both)',
+        lookFor: 'Verified 2.0mm × 1.5m fluxed copper braid (unbridges tight ESP32/ADS1115 pins) + aluminum manual solder sucker (clears crooked through-hole header pins cleanly before wicking).',
+        whenArrives: 'Use pump for bulk through-hole removal and wick + tiny flux to cleanly erase any accidental solder bridge.',
         taskId: 'P2-10', guideLabel: 'Guide #12',
-        buyLabel: 'Makerlab Brass Sponge →',
-        buyUrl: 'https://makerlab.ph/products/brass-sponge-soldering-tip-cleaner',
-        altLabel: 'Makerlab Solder Wick',
-        altUrl: 'https://makerlab.ph/products/solder-wick',
-        shopeeUrl: 'https://shopee.ph/search?keyword=brass%20soldering%20tip%20cleaner%20solder%20wick'
+        buyLabel: 'CP-2015 Wick (₱100) →',
+        buyUrl: 'https://makerlab.ph/products/solder-wick',
+        altLabel: 'Solder Pump (₱75)',
+        altUrl: 'https://makerlab.ph/products/desoldering-pump'
       }
     ];
 
@@ -1711,7 +1744,7 @@
                     <div class="kit-links">
                       <a class="kit-btn-buy" href="${escapeHtml(item.buyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.buyLabel)}</a>
                       ${item.altUrl ? `<a class="kit-btn-alt" href="${escapeHtml(item.altUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.altLabel || 'More')}</a>` : ''}
-                      ${item.shopeeUrl ? `<a class="kit-btn-alt" href="${escapeHtml(item.shopeeUrl)}" target="_blank" rel="noopener noreferrer">Shopee PH</a>` : ''}
+                      ${item.shopeeUrl ? `<a class="kit-btn-alt" href="${escapeHtml(item.shopeeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.shopeeLabel || 'Shopee PH')}</a>` : ''}
                     </div>
                     <button class="kit-btn-alt" data-kit-task="${item.taskId}" type="button">How to install (${escapeHtml(item.guideLabel)}) →</button>
                   </div>
