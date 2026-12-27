@@ -1,0 +1,53 @@
+name: Deploy SOLTRIKE Ops Hub to GitHub Pages
+
+on:
+  push:
+    branches:
+      - andreirtc/soltrike-sync
+      - main
+    paths:
+      - 'next-platform/solair-platform/public/SOLAIR_OPS_HUB.html'
+      - 'next-platform/solair-platform/public/ops-visuals/**'
+      - 'next-platform/solair-platform/public/fonts/**'
+      - '.github/workflows/ops-hub-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage SOLTRIKE Ops Hub static site
+        run: |
+          mkdir -p _site
+          cp next-platform/solair-platform/public/SOLAIR_OPS_HUB.html _site/index.html
+          cp next-platform/solair-platform/public/SOLAIR_OPS_HUB.html _site/SOLAIR_OPS_HUB.html
+          cp -r next-platform/solair-platform/public/ops-visuals _site/ops-visuals
+          cp -r next-platform/solair-platform/public/fonts _site/fonts
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
