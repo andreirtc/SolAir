@@ -736,6 +736,8 @@
 
   <script>
     const KEY = 'solair_hub_clean_v2';
+    const INLINE_ASSETS = /*__INLINE_ASSETS__*/{};
+    const resolveAsset = (src) => (src && INLINE_ASSETS[src]) || src;
 
     const PHASES = [
       { id: 'phase1', name: '1 · Orders, PC & Letters', sub: 'Buy list, walk-in letters, manuscript & permanent URL' },
@@ -1123,6 +1125,7 @@
         id: 'k_hall',
         name: '1 · YHDC HSTS016L-100A or 150A Split-Core DC Hall Sensor',
         variation: 'Pick: ±100A (or ±150A) · +5V · 2.5V±0.625V',
+        searchTerm: 'YHDC HSTS016L 100A 5V hall current sensor',
         sourceTag: 'Official YHDC Store (AliExpress · HTTP 200)',
         price: '₱500–₱945',
         lookFor: 'MUST be ±100A (±150A max) or ±150A (±200A max), +5V supply, 2.5V±0.625V, 4 wires (Red/Blk/Yel/Wht), Φ16mm hinged clamp. REJECT 15A/50A (clips on BEMAC 90.6A!), +3.3V, /A variants, and AC-only SCT-013!',
@@ -1142,6 +1145,7 @@
         id: 'k_mcb',
         name: '2 · TOMZN 2P DC MCB (48 V Bench Battery ON/OFF Switch)',
         variation: 'Pick: 2P · 16A or 20A · DC (TOB1Z-63 or TOB7Z-63)',
+        searchTerm: 'TOMZN TOB1Z-63 2P DC MCB 16A 20A',
         sourceTag: 'TOMZN Official Store (Shopee / Lazada)',
         price: '₱200–₱350',
         lookFor: 'Model MUST have "Z" (TOB1Z-63 440–600V DC or TOB7Z-63 1000V DC) and "2P". REJECT TOB1-63 (no Z = AC!), 1P 125V breakers, or 12 V car switches. Note: TAXNELE Lazada lets you bundle MCB + Holders + 2A/6A Fuses in 1 cart!',
@@ -1159,6 +1163,7 @@
         id: 'k_fuse_holder',
         name: '3 · 10×38 mm 1000V DC 1P Solar Fuse Holders (DIN-Rail Base)',
         variation: 'Pick: 1P · 10×38mm · 1000V/1100V DC (Qty 2)',
+        searchTerm: 'TAXNELE 1P 10x38 1000V DC solar fuse holder',
         sourceTag: 'TAXNELE Official (1-Cart w/ Fuses!)',
         price: '₱120–₱260 (for 2)',
         lookFor: 'Body MUST say "1000V DC" or "1100V DC" (gPV solar). REJECT AC industrial holders (RT18-32 / WRT2-32). Two 1P holders need ~36 mm DIN rail width. Bundle with Item #4 in TAXNELE Lazada!',
@@ -1176,6 +1181,7 @@
         id: 'k_fuses',
         name: '4 · 10×38 mm 1000V DC gPV Solar Fuse Links (2A & 6A)',
         variation: 'Pick: 2A (Qty 2) + 6A or 5A (Qty 2)',
+        searchTerm: '10x38mm 1000V DC gPV solar fuse 2A 6A',
         sourceTag: 'TAXNELE Official / Mingrong PV10',
         price: '₱120–₱260 (for 4)',
         lookFor: 'White ceramic marked "10×38", "DC 1000V", "gPV" (IEC 60269-6). CRITICAL: REJECT 500V AC ceramic fuses (RO15/RT18/gG) and 250VAC glass! Verify dropdown has 2A & 6A (many shops start at 10A/15A).',
@@ -1193,6 +1199,7 @@
         id: 'k_mc4',
         name: '5 · SEFIE 1M Factory-Crimped MC4 Cable Pair (True 4mm²)',
         variation: 'Pick: 1M · 4mm² (12 AWG / 30A) · 1 Pair (Red + Black)',
+        searchTerm: 'MC4 solar extension cable 1M 4mm2 12AWG pair',
         sourceTag: 'Verified Budget Pick (₱248)',
         price: '₱165–₱260',
         lookFor: 'Must be 1 PAIR (Red + Black), true 4mm² = 12 AWG (tinned pure copper, PV1-F/H1Z2Z2-K). REJECT listings saying "4mm² / 14AWG" together, single-wire ₱90 traps, or pricey 3M+wrench bundles.',
@@ -1210,6 +1217,7 @@
         id: 'k_ferrules',
         name: '6 · Wixim E4012 Bootlace Ferrules (4mm² / 12 AWG, 12mm Pin)',
         variation: 'Pick: E4012 (25–30 pcs @ ₱3/pc = ₱75–₱90)',
+        searchTerm: 'E4012 bootlace ferrule 4mm2 12AWG',
         sourceTag: 'Electx Manila · Live HTTP 200',
         price: '₱75–₱90',
         lookFor: 'Exact code "E4012" (4mm² barrel, 12mm metal tube for 12 AWG). Buy exact count (₱3/pc) at Electx Quiapo (619 Gonzalo Puyat St.) or via Electx Shopee/Lazada — no need for 1000-pc bulk boxes.',
@@ -1227,6 +1235,7 @@
         id: 'k_lugs',
         name: '7 · Tinned Copper Ring Lugs SC4-6 (Exact 12 AWG Fit!) + RV1.25-4',
         variation: 'Pick: 10× SC4-6 (₱40) + 10× RV1.25-4 (₱6) — Measure Bolts First!',
+        searchTerm: 'SC4-6 tinned copper ring lug RV1.25-4',
         sourceTag: 'Power Central Manila · Live HTTP 200',
         price: '₱46 (1 Cart!)',
         lookFor: 'MEASURE SHUNT FIRST: SC4-6 (4mm² barrel) fits 12 AWG tightly (SC6-6 is TOO LOOSE!). If big bolt is M8 and you use SC6-8, fold bare 12 AWG 180° double before crimping! RV1.25-4 (M4 Red Ring) beats Fork on vibrating e-trike.',
@@ -1246,6 +1255,7 @@
         id: 'k_iron',
         name: '8 · Yihua 928D-I 100W LCD Iron (₱529) OR Yihua 947-III 60W (₱300)',
         variation: 'Pick: Yihua 928D-I 100W LCD (Best) OR 947-III 60W (Budget)',
+        searchTerm: 'Yihua 928D-I 100W OR Yihua 947-III 60W soldering iron',
         sourceTag: 'Makerlab PH · Live IN STOCK',
         price: '₱300 or ₱529',
         lookFor: 'Genuine Yihua PID/thermostat ceramic heater (220V, takes 900M tips, includes stand). SKIP Yihua 929D-VI (₱1,279 OOS & Shopee mixes it with a desoldering gun!) and skip generic blue dimmer irons that overheat tips.',
@@ -1263,6 +1273,7 @@
         id: 'k_tips',
         name: '9 · 2× Genuine Yihua 900M-T Tips (Chisel 2.4D + Knife K)',
         variation: 'Pick: 900M-T-2.4D (₱49) + 900M-T-K (₱49)',
+        searchTerm: 'Yihua 900M-T-2.4D 900M-T-K soldering tip',
         sourceTag: 'Makerlab PH · Live IN STOCK',
         price: '₱98 (for 2)',
         lookFor: 'Cheaper per tip than the ₱299 5-pack! 2.4D Chisel is the workhorse for ESP32/ADS1115 headers; K Knife handles ground planes & drag-unbridging. REJECT Yihua 902 tips (incompatible 5mm bore!).',
@@ -1278,6 +1289,7 @@
         id: 'k_solder',
         name: '10 · Rosin-Core Leaded Solder (Ishikawa 60/40 Tubes OR 63/37 0.8mm)',
         variation: 'Pick: 2Pcs Ishikawa 60/40 Tubes (₱104) OR Shopee 50g 63/37 0.8mm (~₱135)',
+        searchTerm: '63/37 0.8mm 50g rosin core solder wire',
         sourceTag: 'Makerlab PH · Live IN STOCK',
         price: '₱104–₱140',
         lookFor: '63/37 eutectic (freezes instantly at 183°C — fewest cold joints!) or 60/40 rosin-core. Makerlab’s ₱104 2-tube pack (~34g, 1.0mm) saves ₱595 vs. the giant ₱699 245g spool! Avoid lead-free solder.',
@@ -1293,6 +1305,7 @@
         id: 'k_flux',
         name: '11 · Ishikawa Rosin Flux Grease (₱40) + YIHUA-08B Brass Cup (₱90)',
         variation: 'Pick: Ishikawa 20g Flux (₱40) + YIHUA-08B Cup (₱90)',
+        searchTerm: 'YIHUA-08B brass tip cleaner cup rosin flux',
         sourceTag: 'Makerlab PH · Live IN STOCK',
         price: '₱130 (Both)',
         lookFor: 'WATCH OUT: Makerlab’s ₱50 brass ball has NO cup — get YIHUA-08B (₱90) which includes brass wool inside a metal tin cup w/ lid + rosin base! Skip corrosive tip tinner paste (just coat tip w/ solder before turning off).',
@@ -1310,6 +1323,7 @@
         id: 'k_clean',
         name: '12 · Solder Wick CP-2015 2.0mm (₱100) + Desoldering Pump (₱75)',
         variation: 'Pick: CP-2015 2.0mm Wick (₱100) + Aluminum Pump (₱75)',
+        searchTerm: 'desoldering wick 2.0mm CP-2015 solder sucker pump',
         sourceTag: 'Makerlab PH · Live IN STOCK',
         price: '₱175 (Both)',
         lookFor: 'Verified 2.0mm × 1.5m fluxed copper braid (unbridges tight ESP32/ADS1115 pins) + aluminum manual solder sucker (clears crooked through-hole header pins cleanly before wicking).',
@@ -1390,7 +1404,7 @@
       const dlg = document.getElementById('lightbox');
       document.getElementById('lightboxTitle').textContent = title || 'Visual Reference';
       const img = document.getElementById('lightboxImg');
-      img.src = src;
+      img.src = resolveAsset(src);
       img.alt = title || 'Visual Reference';
       dlg.showModal();
     }
@@ -1540,7 +1554,7 @@
         <div class="visual-stage">
           ${visuals.map(v => `
             <button class="visual-tile" data-zoom="${escapeHtml(v.src)}" data-zoom-title="${escapeHtml(v.label)}" type="button">
-              <img src="${escapeHtml(v.src)}" alt="${escapeHtml(v.label)}" />
+              <img src="${escapeHtml(resolveAsset(v.src))}" alt="${escapeHtml(v.label)}" />
               <span class="visual-tile-cap">
                 <span>${escapeHtml(v.label)}</span>
                 <span class="zoom-hint">Zoom</span>
@@ -1693,7 +1707,7 @@
       grid.innerHTML = VISUAL_GUIDES.map(g => `
         <article class="guide-card">
           <button class="guide-img-btn" data-zoom="${escapeHtml(g.img)}" data-zoom-title="${escapeHtml(g.title)}" type="button">
-            <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)}" loading="lazy" />
+            <img src="${escapeHtml(resolveAsset(g.img))}" alt="${escapeHtml(g.title)}" />
           </button>
           <div class="guide-body">
             <div>
@@ -1745,6 +1759,7 @@
                       <a class="kit-btn-buy" href="${escapeHtml(item.buyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.buyLabel)}</a>
                       ${item.altUrl ? `<a class="kit-btn-alt" href="${escapeHtml(item.altUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.altLabel || 'More')}</a>` : ''}
                       ${item.shopeeUrl ? `<a class="kit-btn-alt" href="${escapeHtml(item.shopeeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.shopeeLabel || 'Shopee PH')}</a>` : ''}
+                      ${item.searchTerm ? `<button class="kit-btn-alt" data-copy-term="${escapeHtml(item.searchTerm)}" type="button">Copy Search</button>` : ''}
                     </div>
                     <button class="kit-btn-alt" data-kit-task="${item.taskId}" type="button">How to install (${escapeHtml(item.guideLabel)}) →</button>
                   </div>
@@ -1766,6 +1781,17 @@
       kitEl.querySelectorAll('[data-kit-task]').forEach(b => {
         b.addEventListener('click', () => jumpToTask(b.dataset.kitTask));
       });
+      kitEl.querySelectorAll('[data-copy-term]').forEach(b => {
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(b.dataset.copyTerm);
+            b.textContent = 'Copied!';
+            setTimeout(() => { b.textContent = 'Copy Search'; }, 1300);
+          } catch {
+            window.prompt('Copy search terms:', b.dataset.copyTerm);
+          }
+        });
+      });
 
       const specEl = document.getElementById('specGrid');
       specEl.innerHTML = BEMAC_SPECS.map(s => `
@@ -1782,7 +1808,7 @@
       const diagEl = document.getElementById('diagramStrip');
       diagEl.innerHTML = DIAGRAMS.map(d => `
         <button class="diagram-card" data-zoom="${escapeHtml(d.img)}" data-zoom-title="${escapeHtml(d.title)}" type="button">
-          <img src="${escapeHtml(d.img)}" alt="${escapeHtml(d.title)}" loading="lazy" />
+          <img src="${escapeHtml(resolveAsset(d.img))}" alt="${escapeHtml(d.title)}" />
           <span>${escapeHtml(d.title)}</span>
         </button>
       `).join('');
